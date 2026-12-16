@@ -56,6 +56,32 @@ public sealed class LighterOrderBook
             cancellationToken);
 
     /// <summary>
+    /// Get Lighter order book
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBook"/> of <see cref="GetLighterOrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest order book snapshot for a coin, or at a specific timestamp. Returns L2 depth with price, size, and order count at each level. Tick-level resolution.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBook, GetLighterOrderbookError>> GetLighterOrderbookAsResult(GetLighterOrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/orderbook/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBook>(),
+            GetLighterOrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter order book history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -79,6 +105,48 @@ public sealed class LighterOrderBook
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/orderbook/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("depth", request.Depth),
+                new Param("granularity", request.Granularity),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBookArray>(),
+            GetLighterOrderbookHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter order book history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBookArray"/> of <see cref="GetLighterOrderbookHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical order book snapshots within a time range with configurable resolution. Checkpoint history starts January 29, 2026; 30s/10s/1s start January 30, 2026. Use 'granularity' parameter to control data resolution.
+    /// <para>
+    /// <b>Tick-Level Data:</b>
+    /// When <c>granularity=tick</c>, the response format changes. Instead of returning snapshots in the <c>data</c> array, it returns:
+    /// - <c>checkpoint</c>: Full orderbook state at the start of the time range
+    /// - <c>deltas</c>: Array of incremental changes to apply to the checkpoint
+    /// </para>
+    /// <para>
+    /// This is the most efficient format for reconstructing high-frequency orderbook states. Use the SDK's <c>OrderBookReconstructor</c> class for client-side reconstruction.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBookArray, GetLighterOrderbookHistoryError>> GetLighterOrderbookHistoryAsResult(GetLighterOrderbookHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/orderbook/{symbol}/history"),
             [new TemplateParam("symbol", request.Symbol)],
             [

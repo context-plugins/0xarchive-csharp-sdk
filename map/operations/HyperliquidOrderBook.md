@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidOrderBook` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook`
+- **Result**: `Task<ApiResult<ApiResponseOrderBook, GetHyperliquidOrderbookError>> GetHyperliquidOrderbookAsResult(GetHyperliquidOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidOrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.HyperliquidOrderBook` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseOrderBookArray, GetHyperliquidOrderbookHistoryError>> GetHyperliquidOrderbookHistoryAsResult(GetHyperliquidOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidOrderbookHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

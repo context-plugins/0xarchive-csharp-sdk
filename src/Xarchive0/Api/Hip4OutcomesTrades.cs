@@ -56,6 +56,32 @@ public sealed class Hip4OutcomesTrades
             cancellationToken);
 
     /// <summary>
+    /// Get recent HIP-4 trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetHip4RecentTradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get the most recent trades for a HIP-4 outcome side, ordered by timestamp descending. Data available from May 2026.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetHip4RecentTradesError>> GetHip4RecentTradesAsResult(GetHip4RecentTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/trades/{symbol}/recent"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetHip4RecentTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -73,6 +99,40 @@ public sealed class Hip4OutcomesTrades
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/trades/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetHip4TradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetHip4TradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical trades (fills) for a HIP-4 outcome side within a time range. Data available from May 2026.
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c> for efficient pagination.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetHip4TradesError>> GetHip4TradesAsResult(GetHip4TradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/trades/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

@@ -12,6 +12,7 @@ Accessor: `client.Hip3BuilderPerpsOracle` · Source: `src/Xarchive0/Api/Hip3Buil
 - **Signature**: `GetHip3OracleDiscoveryBounds(GetHip3OracleDiscoveryBoundsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseHip3OracleDiscoveryBounds`
+- **Result**: `Task<ApiResult<ApiResponseHip3OracleDiscoveryBounds, GetHip3OracleDiscoveryBoundsError>> GetHip3OracleDiscoveryBoundsAsResult(GetHip3OracleDiscoveryBoundsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OracleDiscoveryBoundsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Hip3BuilderPerpsOracle` · Source: `src/Xarchive0/Api/Hip3Buil
 - **Signature**: `GetHip3OracleExternalPrice(GetHip3OracleExternalPriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseHip3OracleExternalPrice`
+- **Result**: `Task<ApiResult<ApiResponseHip3OracleExternalPrice, GetHip3OracleExternalPriceError>> GetHip3OracleExternalPriceAsResult(GetHip3OracleExternalPriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OracleExternalPriceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

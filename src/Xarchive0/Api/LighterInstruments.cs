@@ -56,6 +56,32 @@ public sealed class LighterInstruments
             cancellationToken);
 
     /// <summary>
+    /// Get Lighter instrument
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLighterInstrument"/> of <see cref="GetLighterInstrumentError"/> instance.</returns>
+    /// <remarks>
+    /// Get details for a specific Lighter trading instrument. Returns a <c>LighterInstrument</c> object which includes fees, market ID, and minimum order amounts.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLighterInstrument, GetLighterInstrumentError>> GetLighterInstrumentAsResult(GetLighterInstrumentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/instruments/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLighterInstrument>(),
+            GetLighterInstrumentError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Lighter instruments
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -68,6 +94,30 @@ public sealed class LighterInstruments
     public Task<ApiResponseLighterInstrumentArray> ListLighterInstruments(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/instruments"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLighterInstrumentArray>(),
+            ListLighterInstrumentsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Lighter instruments
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLighterInstrumentArray"/> of <see cref="ListLighterInstrumentsError"/> instance.</returns>
+    /// <remarks>
+    /// Get all available Lighter trading instruments with their specifications. Returns <c>LighterInstrument</c> objects which include fees, market IDs, and minimum order amounts.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLighterInstrumentArray, ListLighterInstrumentsError>> ListLighterInstrumentsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/instruments"),
             [],
             [],

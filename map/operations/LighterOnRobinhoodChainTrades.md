@@ -13,6 +13,7 @@ Accessor: `client.LighterOnRobinhoodChainTrades` · Source: `src/Xarchive0/Api/L
   - required: `Symbol`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `side` ← `Side`
 - **Returns**: `ApiResponseLighterTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseLighterTradeArray, GetRhLighterRecentTradesError>> GetRhLighterRecentTradesAsResult(GetRhLighterRecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterRecentTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.LighterOnRobinhoodChainTrades` · Source: `src/Xarchive0/Api/L
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `side` ← `Side`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLighterTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseLighterTradeArray, GetRhLighterTradesError>> GetRhLighterTradesAsResult(GetRhLighterTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

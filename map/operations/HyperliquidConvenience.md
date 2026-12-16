@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidConvenience` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`
 - **Returns**: `ApiResponseCvdBucketArray`
+- **Result**: `Task<ApiResult<ApiResponseCvdBucketArray, GetHyperliquidCvdError>> GetHyperliquidCvdAsResult(GetHyperliquidCvdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidCvdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.HyperliquidConvenience` · Source: `src/Xarchive0/Api/Hyperliq
 - **Signature**: `GetHyperliquidFreshness(GetHyperliquidFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinFreshness`
+- **Result**: `Task<ApiResult<ApiResponseCoinFreshness, GetHyperliquidFreshnessError>> GetHyperliquidFreshnessAsResult(GetHyperliquidFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidFreshnessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.HyperliquidConvenience` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseLiquidationVolumeArray`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationVolumeArray, GetHyperliquidLiquidationVolumeError>> GetHyperliquidLiquidationVolumeAsResult(GetHyperliquidLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidLiquidationVolumeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -65,6 +68,7 @@ Accessor: `client.HyperliquidConvenience` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePriceSnapshotArray`
+- **Result**: `Task<ApiResult<ApiResponsePriceSnapshotArray, GetHyperliquidPriceHistoryError>> GetHyperliquidPriceHistoryAsResult(GetHyperliquidPriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidPriceHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +86,7 @@ Accessor: `client.HyperliquidConvenience` · Source: `src/Xarchive0/Api/Hyperliq
 - **Signature**: `GetHyperliquidSummary(GetHyperliquidSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinSummary`
+- **Result**: `Task<ApiResult<ApiResponseCoinSummary, GetHyperliquidSummaryError>> GetHyperliquidSummaryAsResult(GetHyperliquidSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

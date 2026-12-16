@@ -5,6 +5,7 @@ using Xarchive0.Core;
 using Xarchive0.Core.Authentication;
 using Xarchive0.Core.ErrorResponse;
 using Xarchive0.Core.Exceptions;
+using Xarchive0.Core.Models;
 using Xarchive0.Core.Request;
 using Xarchive0.Core.Response;
 using Xarchive0.Errors;
@@ -52,6 +53,30 @@ public sealed class SystemApi
             cancellationToken);
 
     /// <summary>
+    /// Get public coverage status
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CoverageResponse"/> of <see cref="GetPublicCoverageStatusError"/> instance.</returns>
+    /// <remarks>
+    /// Get the public coverage summary used by status and discovery surfaces. Response is cached by the API for five minutes. This no-auth public utility route reuses the data-quality coverage shape and is not a legacy alias.
+    /// </remarks>
+    public Task<ApiResult<CoverageResponse, GetPublicCoverageStatusError>> GetPublicCoverageStatusAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/status/coverage"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CoverageResponse>(),
+            GetPublicCoverageStatusError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get public API stats
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -64,6 +89,30 @@ public sealed class SystemApi
     public Task<StatsResponse> GetPublicStats(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/stats"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<StatsResponse>(),
+            GetPublicStatsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get public API stats
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StatsResponse"/> of <see cref="GetPublicStatsError"/> instance.</returns>
+    /// <remarks>
+    /// Get lightweight public statistics used by website/product surfaces. This is a no-auth public utility route, not a legacy alias.
+    /// </remarks>
+    public Task<ApiResult<StatsResponse, GetPublicStatsError>> GetPublicStatsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/stats"),
             [],
             [],
@@ -102,6 +151,30 @@ public sealed class SystemApi
             cancellationToken);
 
     /// <summary>
+    /// Health check
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="HealthResponse"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Check API health status. No authentication required.
+    /// </remarks>
+    public Task<ApiResult<HealthResponse, RawError>> HealthCheckAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/health"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<HealthResponse>(),
+            RawErrorResponse.Instance,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List public symbols
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -114,6 +187,30 @@ public sealed class SystemApi
     public Task<SymbolsResponse> ListSymbols(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/symbols"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SymbolsResponse>(),
+            ListSymbolsError.Response,
+            AuthScheme.None,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List public symbols
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SymbolsResponse"/> of <see cref="ListSymbolsError"/> instance.</returns>
+    /// <remarks>
+    /// List the public market symbol universe across supported 0xArchive venue families. This no-auth feed powers website discovery and can be used before choosing a venue-specific route. It is a public utility route, not a legacy alias.
+    /// </remarks>
+    public Task<ApiResult<SymbolsResponse, ListSymbolsError>> ListSymbolsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/symbols"),
             [],
             [],

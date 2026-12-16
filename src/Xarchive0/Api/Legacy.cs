@@ -59,6 +59,35 @@ public sealed class Legacy
             cancellationToken);
 
     /// <summary>
+    /// Get current funding rate (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRate"/> of <see cref="GetCurrentFundingError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/funding/{symbol}/current</c> or <c>/v1/lighter/funding/{symbol}/current</c> instead.
+    /// <para>
+    /// Get the latest funding rate for a coin.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRate, GetCurrentFundingError>> GetCurrentFundingAsResult(GetCurrentFundingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/funding/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRate>(),
+            GetCurrentFundingError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get current open interest (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -76,6 +105,35 @@ public sealed class Legacy
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/openinterest/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterest>(),
+            GetCurrentOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get current open interest (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterest"/> of <see cref="GetCurrentOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/openinterest/{symbol}/current</c> or <c>/v1/lighter/openinterest/{symbol}/current</c> instead.
+    /// <para>
+    /// Get the latest open interest value and market context.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterest, GetCurrentOpenInterestError>> GetCurrentOpenInterestAsResult(GetCurrentOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/openinterest/{symbol}/current"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
@@ -124,6 +182,40 @@ public sealed class Legacy
             cancellationToken);
 
     /// <summary>
+    /// Get funding rate history (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRateArray"/> of <see cref="GetFundingHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/funding/{symbol}</c> or <c>/v1/lighter/funding/{symbol}</c> instead.
+    /// <para>
+    /// Get historical funding rates. Funding is settled every 8 hours on Hyperliquid.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRateArray, GetFundingHistoryError>> GetFundingHistoryAsResult(GetFundingHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/funding/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRateArray>(),
+            GetFundingHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get instrument (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -141,6 +233,35 @@ public sealed class Legacy
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/instruments/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseInstrument>(),
+            GetInstrumentError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get instrument (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseInstrument"/> of <see cref="GetInstrumentError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/instruments/{symbol}</c> or <c>/v1/lighter/instruments/{symbol}</c> instead.
+    /// <para>
+    /// Get details for a specific trading instrument.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseInstrument, GetInstrumentError>> GetInstrumentAsResult(GetInstrumentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/instruments/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],
@@ -189,6 +310,40 @@ public sealed class Legacy
             cancellationToken);
 
     /// <summary>
+    /// Get open interest history (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterestArray"/> of <see cref="GetOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/openinterest/{symbol}</c> or <c>/v1/lighter/openinterest/{symbol}</c> instead.
+    /// <para>
+    /// Get historical open interest data with associated market context (mark price, oracle price, volume, etc.).
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterestArray, GetOpenInterestError>> GetOpenInterestAsResult(GetOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/openinterest/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterestArray>(),
+            GetOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get order book (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -219,6 +374,35 @@ public sealed class Legacy
             cancellationToken);
 
     /// <summary>
+    /// Get order book (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBook"/> of <see cref="GetOrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/orderbook/{symbol}</c> for the native 20-level Hyperliquid snapshot or <c>/v1/hyperliquid/orderbook/{symbol}/l2</c> for full-depth aggregated L2. Use <c>/v1/lighter/orderbook/{symbol}</c> for Lighter.
+    /// <para>
+    /// Get the latest deprecated compatibility order book snapshot for a coin, or at a specific timestamp. This Hyperliquid compatibility route is capped at the native 20 price levels per side.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBook, GetOrderbookError>> GetOrderbookAsResult(GetOrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/orderbook/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBook>(),
+            GetOrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get order book history (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -236,6 +420,41 @@ public sealed class Legacy
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/orderbook/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("depth", request.Depth),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBookArray>(),
+            GetOrderbookHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get order book history (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBookArray"/> of <see cref="GetOrderbookHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/orderbook/{symbol}/history</c> for native 20-level Hyperliquid history or <c>/v1/hyperliquid/orderbook/{symbol}/l2/history</c> for full-depth L2 checkpoint history. Use <c>/v1/lighter/orderbook/{symbol}/history</c> for Lighter.
+    /// <para>
+    /// Get historical deprecated compatibility order book snapshots within a time range. Historical windows use <c>start</c> and <c>end</c> Unix-millisecond query parameters. This Hyperliquid compatibility route is capped at 20 levels per side.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBookArray, GetOrderbookHistoryError>> GetOrderbookHistoryAsResult(GetOrderbookHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/orderbook/{symbol}/history"),
             [new TemplateParam("symbol", request.Symbol)],
             [
@@ -293,6 +512,43 @@ public sealed class Legacy
             cancellationToken);
 
     /// <summary>
+    /// Get trades (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetTradesError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/trades/{symbol}</c> or <c>/v1/lighter/trades/{symbol}</c> instead.
+    /// <para>
+    /// Get historical trades (fills) for a coin within a time range. Includes full execution details like fees, PnL, and position direction.
+    /// </para>
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the timestamp from the previous response's <c>next_cursor</c> for efficient pagination through large datasets.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetTradesError>> GetTradesAsResult(GetTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/trades/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get trades with cursor pagination (Deprecated)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -328,6 +584,40 @@ public sealed class Legacy
             cancellationToken);
 
     /// <summary>
+    /// Get trades with cursor pagination (Deprecated)
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetTradesCursorError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/trades/{symbol}</c> or <c>/v1/lighter/trades/{symbol}</c> instead.
+    /// <para>
+    /// Get historical trades using cursor-based pagination. This is the same as <c>/v1/trades/{symbol}</c> with cursor pagination (which is now the default). This endpoint is maintained for backwards compatibility and explicit cursor-only usage.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetTradesCursorError>> GetTradesCursorAsResult(GetTradesCursorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/trades/{symbol}/cursor"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetTradesCursorError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List instruments (Deprecated)
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -343,6 +633,33 @@ public sealed class Legacy
     public Task<ApiResponseInstrumentArray> ListInstruments(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/instruments"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseInstrumentArray>(),
+            ListInstrumentsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List instruments (Deprecated)
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseInstrumentArray"/> of <see cref="ListInstrumentsError"/> instance.</returns>
+    /// <remarks>
+    /// <b>Deprecated:</b> Use <c>/v1/hyperliquid/instruments</c> or <c>/v1/lighter/instruments</c> instead.
+    /// <para>
+    /// Get all available trading instruments with their specifications.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseInstrumentArray, ListInstrumentsError>> ListInstrumentsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/instruments"),
             [],
             [],

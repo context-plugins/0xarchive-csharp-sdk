@@ -12,6 +12,7 @@ Accessor: `client.WebhooksWatchedAddresses` · Source: `src/Xarchive0/Api/Webhoo
 - **Signature**: `AddWebhookWatchedAddress(AddWebhookWatchedAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ApiResponseWebhookWatchedAddress`
+- **Result**: `Task<ApiResult<ApiResponseWebhookWatchedAddress, AddWebhookWatchedAddressError>> AddWebhookWatchedAddressAsResult(AddWebhookWatchedAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddWebhookWatchedAddressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.WebhooksWatchedAddresses` · Source: `src/Xarchive0/Api/Webhoo
 - **Signature**: `DeleteWebhookWatchedAddress(DeleteWebhookWatchedAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookAck`
+- **Result**: `Task<ApiResult<ApiResponseWebhookAck, DeleteWebhookWatchedAddressError>> DeleteWebhookWatchedAddressAsResult(DeleteWebhookWatchedAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWebhookWatchedAddressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.WebhooksWatchedAddresses` · Source: `src/Xarchive0/Api/Webhoo
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListWebhookWatchedAddresses(ListWebhookWatchedAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseWebhookWatchedAddressArray`
+- **Result**: `Task<ApiResult<ApiResponseWebhookWatchedAddressArray, ListWebhookWatchedAddressesError>> ListWebhookWatchedAddressesAsResult(ListWebhookWatchedAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookWatchedAddressesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

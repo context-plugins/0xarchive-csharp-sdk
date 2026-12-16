@@ -56,6 +56,32 @@ public sealed class Hip3BuilderPerpsTrades
             cancellationToken);
 
     /// <summary>
+    /// Get recent HIP-3 trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetHip3RecentTradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get the most recent trades for a HIP-3 Builder Perps coin, ordered by timestamp descending. Coverage is symbol-specific; inspect <c>/v1/symbols</c> <c>coverage_by_type.trades</c> before relying on availability.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetHip3RecentTradesError>> GetHip3RecentTradesAsResult(GetHip3RecentTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/trades/{symbol}/recent"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetHip3RecentTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -73,6 +99,40 @@ public sealed class Hip3BuilderPerpsTrades
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/trades/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetHip3TradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetHip3TradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical trades (fills) for a HIP-3 Builder Perps coin within a time range. Coverage is symbol-specific; inspect <c>/v1/symbols</c> <c>coverage_by_type.trades</c> before choosing a time range.
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c> for efficient pagination.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetHip3TradesError>> GetHip3TradesAsResult(GetHip3TradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/trades/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

@@ -62,6 +62,38 @@ public sealed class Hip3BuilderPerpsBreadth
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 breadth above session VWAP history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseBreadthSnapshotArray"/> of <see cref="GetHip3BreadthAboveVwapError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical aggregate HIP-3 breadth snapshots. Each row reports the percentage of eligible instruments above their current UTC-session VWAP and its auditable counts. Eligibility excludes instruments with no session volume or a last completed candle older than 5 minutes, so coverage varies by market hours. <c>start</c> and <c>end</c> are Unix timestamps in milliseconds and default to the last 24 hours. The optional <c>interval</c> downsamples by selecting the last stored snapshot in each bucket; percentages are never averaged because the denominator can vary. The optional <c>cursor</c> is an epoch-millisecond timestamp from <c>meta.next_cursor</c> and is exclusive. Snapshots are written every minute. Data collection begins August 28, 2026.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseBreadthSnapshotArray, GetHip3BreadthAboveVwapError>> GetHip3BreadthAboveVwapAsResult(GetHip3BreadthAboveVwapRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/breadth/above-vwap"),
+            [],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseBreadthSnapshotArray>(),
+            GetHip3BreadthAboveVwapError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get current HIP-3 breadth above session VWAP
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -74,6 +106,30 @@ public sealed class Hip3BuilderPerpsBreadth
     public Task<ApiResponseBreadthSnapshot> GetHip3BreadthAboveVwapCurrent(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/breadth/above-vwap/current"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseBreadthSnapshot>(),
+            GetHip3BreadthAboveVwapCurrentError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get current HIP-3 breadth above session VWAP
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseBreadthSnapshot"/> of <see cref="GetHip3BreadthAboveVwapCurrentError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest aggregate percentage of eligible HIP-3 instruments trading above their current UTC-session VWAP. Each instrument contributes one vote; VWAP uses candle quote volume divided by base volume and compares the last completed 1-minute candle close. The session resets at 00:00 UTC. Instruments with no session volume or a last completed candle older than 5 minutes are excluded, so coverage varies by market hours. <c>value_pct</c> is null when no instruments are eligible, never 0. This route is aggregate-only and does not expose per-symbol VWAPs. Snapshots are written every minute. Data collection begins August 28, 2026.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseBreadthSnapshot, GetHip3BreadthAboveVwapCurrentError>> GetHip3BreadthAboveVwapCurrentAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/breadth/above-vwap/current"),
             [],
             [],

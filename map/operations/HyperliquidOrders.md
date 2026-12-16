@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidOrders` · Source: `src/Xarchive0/Api/HyperliquidOr
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `granularity` ← `Granularity`
 - **Returns**: `V1HyperliquidOrdersFlowResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidOrdersFlowResponse, GetHyperliquidOrderFlowError>> GetHyperliquidOrderFlowAsResult(GetHyperliquidOrderFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidOrderFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.HyperliquidOrders` · Source: `src/Xarchive0/Api/HyperliquidOr
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `status` ← `Status`, `order_type` ← `OrderType`, `triggered` ← `Triggered`, `user` ← `User`
 - **Returns**: `V1HyperliquidOrdersHistoryResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidOrdersHistoryResponse, GetHyperliquidOrderHistoryError>> GetHyperliquidOrderHistoryAsResult(GetHyperliquidOrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidOrderHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.HyperliquidOrders` · Source: `src/Xarchive0/Api/HyperliquidOr
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `user` ← `User`
 - **Returns**: `V1HyperliquidOrdersTpslResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidOrdersTpslResponse, GetHyperliquidTpslError>> GetHyperliquidTpslAsResult(GetHyperliquidTpslRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidTpslError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +70,7 @@ Accessor: `client.HyperliquidOrders` · Source: `src/Xarchive0/Api/HyperliquidOr
   - required: `Symbol`
 - **Query params (wire ← C#)**: `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`
 - **Returns**: `ApiResponseTriggerLevels`
+- **Result**: `Task<ApiResult<ApiResponseTriggerLevels, GetHyperliquidTriggerLevelsError>> GetHyperliquidTriggerLevelsAsResult(GetHyperliquidTriggerLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidTriggerLevelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +89,7 @@ Accessor: `client.HyperliquidOrders` · Source: `src/Xarchive0/Api/HyperliquidOr
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `summary` ← `Summary`, `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`
 - **Returns**: `ApiResponseTriggerLevelsHistory`
+- **Result**: `Task<ApiResult<ApiResponseTriggerLevelsHistory, GetHyperliquidTriggerLevelsHistoryError>> GetHyperliquidTriggerLevelsHistoryAsResult(GetHyperliquidTriggerLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidTriggerLevelsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

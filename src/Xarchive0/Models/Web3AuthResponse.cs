@@ -22,8 +22,9 @@ public record Web3AuthResponse
     /// <summary>
     /// Always false. SIWE verification does not create wallet accounts.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("is_new_user")]
-    public bool IsNewUser { get; } = false;
+    public bool IsNewUser { get; private init; } = false;
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

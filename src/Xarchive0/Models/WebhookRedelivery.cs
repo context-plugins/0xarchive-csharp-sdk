@@ -34,8 +34,9 @@ public record WebhookRedelivery
     /// <summary>
     /// Always <c>pending</c> immediately after a repeat delivery is queued.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("state")]
-    public string State { get; } = "pending";
+    public string State { get; private init; } = "pending";
 
     /// <summary>
     /// Attempt counter, restarted from zero.

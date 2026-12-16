@@ -12,6 +12,7 @@ Accessor: `client.Hip4OutcomesQuestions` · Source: `src/Xarchive0/Api/Hip4Outco
 - **Signature**: `GetHip4Question(GetHip4QuestionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `QuestionId`
 - **Returns**: `ApiResponseHip4Question`
+- **Result**: `Task<ApiResult<ApiResponseHip4Question, GetHip4QuestionError>> GetHip4QuestionAsResult(GetHip4QuestionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4QuestionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Hip4OutcomesQuestions` · Source: `src/Xarchive0/Api/Hip4Outco
 - **Signature**: `ListHip4Questions(ListHip4QuestionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseHip4QuestionArray`
+- **Result**: `Task<ApiResult<ApiResponseHip4QuestionArray, ListHip4QuestionsError>> ListHip4QuestionsAsResult(ListHip4QuestionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListHip4QuestionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

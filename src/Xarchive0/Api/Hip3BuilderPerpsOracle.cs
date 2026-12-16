@@ -53,6 +53,32 @@ public sealed class Hip3BuilderPerpsOracle
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 oracle discovery bounds
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip3OracleDiscoveryBounds"/> of <see cref="GetHip3OracleDiscoveryBoundsError"/> instance.</returns>
+    /// <remarks>
+    /// Get the instantaneous discovery bounds for a HIP-3 market using the current reference price and max leverage. The full ratcheted range can be wider when deployer-specific reset config applies. Live responses currently meter this route at 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip3OracleDiscoveryBounds, GetHip3OracleDiscoveryBoundsError>> GetHip3OracleDiscoveryBoundsAsResult(GetHip3OracleDiscoveryBoundsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/oracle/discovery-bounds/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip3OracleDiscoveryBounds>(),
+            GetHip3OracleDiscoveryBoundsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 oracle external price
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class Hip3BuilderPerpsOracle
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/oracle/external-price/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip3OracleExternalPrice>(),
+            GetHip3OracleExternalPriceError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 oracle external price
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip3OracleExternalPrice"/> of <see cref="GetHip3OracleExternalPriceError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest deployer-pushed external reference price and mark price for a HIP-3 market. Live responses currently meter this route at 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip3OracleExternalPrice, GetHip3OracleExternalPriceError>> GetHip3OracleExternalPriceAsResult(GetHip3OracleExternalPriceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/oracle/external-price/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],

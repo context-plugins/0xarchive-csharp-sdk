@@ -12,6 +12,7 @@ Accessor: `client.HyperliquidInstruments` · Source: `src/Xarchive0/Api/Hyperliq
 - **Signature**: `GetHyperliquidInstrument(GetHyperliquidInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseInstrument`
+- **Result**: `Task<ApiResult<ApiResponseInstrument, GetHyperliquidInstrumentError>> GetHyperliquidInstrumentAsResult(GetHyperliquidInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidInstrumentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.HyperliquidInstruments` · Source: `src/Xarchive0/Api/Hyperliq
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListHyperliquidInstruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseInstrumentArray`
+- **Result**: `Task<ApiResult<ApiResponseInstrumentArray, ListHyperliquidInstrumentsError>> ListHyperliquidInstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListHyperliquidInstrumentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

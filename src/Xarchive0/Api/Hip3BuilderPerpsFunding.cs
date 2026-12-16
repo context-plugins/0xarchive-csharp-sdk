@@ -56,6 +56,32 @@ public sealed class Hip3BuilderPerpsFunding
             cancellationToken);
 
     /// <summary>
+    /// Get current HIP-3 funding rate
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRate"/> of <see cref="GetCurrentHip3FundingError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest funding rate for a HIP-3 Builder Perps coin. Availability is symbol-specific; inspect <c>/v1/symbols</c> <c>coverage_by_type.funding</c> before relying on the route.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRate, GetCurrentHip3FundingError>> GetCurrentHip3FundingAsResult(GetCurrentHip3FundingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/funding/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRate>(),
+            GetCurrentHip3FundingError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 funding rate history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class Hip3BuilderPerpsFunding
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/funding/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRateArray>(),
+            GetHip3FundingHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 funding rate history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRateArray"/> of <see cref="GetHip3FundingHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical funding rates for a HIP-3 Builder Perps coin. Coverage is symbol-specific; inspect <c>/v1/symbols</c> <c>coverage_by_type.funding</c> before choosing a time range.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRateArray, GetHip3FundingHistoryError>> GetHip3FundingHistoryAsResult(GetHip3FundingHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/funding/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

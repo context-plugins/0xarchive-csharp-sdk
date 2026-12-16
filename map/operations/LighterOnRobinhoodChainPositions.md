@@ -13,6 +13,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
   - required: `AccountIndex`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePositionChangeArray`
+- **Result**: `Task<ApiResult<ApiResponsePositionChangeArray, GetRhLighterAccountPositionChangesError>> GetRhLighterAccountPositionChangesAsResult(GetRhLighterAccountPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterAccountPositionChangesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
   - required: `AccountIndex`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseWalletPositions`
+- **Result**: `Task<ApiResult<ApiResponseWalletPositions, GetRhLighterAccountPositionsError>> GetRhLighterAccountPositionsAsResult(GetRhLighterAccountPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterAccountPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
   - required: `AccountIndex`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePositionArray`
+- **Result**: `Task<ApiResult<ApiResponsePositionArray, GetRhLighterAccountPositionsHistoryError>> GetRhLighterAccountPositionsHistoryAsResult(GetRhLighterAccountPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterAccountPositionsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
 - **Signature**: `GetRhLighterAccountSummary(GetRhLighterAccountSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountIndex`
 - **Returns**: `ApiResponseAccountSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseAccountSummaryArray, GetRhLighterAccountSummaryError>> GetRhLighterAccountSummaryAsResult(GetRhLighterAccountSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterAccountSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +91,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
   - required: `AccountIndex`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseAccountSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseAccountSummaryArray, GetRhLighterAccountSummaryHistoryError>> GetRhLighterAccountSummaryHistoryAsResult(GetRhLighterAccountSummaryHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterAccountSummaryHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -105,6 +110,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
 - **Signature**: `GetRhLighterAllPositions(GetRhLighterAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `hour` ← `Hour`, `include_system` ← `IncludeSystem`, `limit` ← `Limit`, `cursor` ← `Cursor`, `format` ← `Format`
 - **Returns**: `ApiResponseMarketPositionArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionArray, GetRhLighterAllPositionsError>> GetRhLighterAllPositionsAsResult(GetRhLighterAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterAllPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -124,6 +130,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
   - required: `Symbol`
 - **Query params (wire ← C#)**: `hour` ← `Hour`, `side` ← `Side`, `min_value` ← `MinValue`, `include_system` ← `IncludeSystem`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseMarketPositionArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionArray, GetRhLighterMarketPositionsError>> GetRhLighterMarketPositionsAsResult(GetRhLighterMarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterMarketPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +150,7 @@ Accessor: `client.LighterOnRobinhoodChainPositions` · Source: `src/Xarchive0/Ap
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `include_system` ← `IncludeSystem`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseMarketPositionsSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionsSummaryArray, GetRhLighterMarketPositionsSummaryError>> GetRhLighterMarketPositionsSummaryAsResult(GetRhLighterMarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterMarketPositionsSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

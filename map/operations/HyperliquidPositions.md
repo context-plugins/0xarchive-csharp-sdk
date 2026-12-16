@@ -12,6 +12,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
 - **Signature**: `GetHyperliquidAllPositions(GetHyperliquidAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `hour` ← `Hour`, `limit` ← `Limit`, `cursor` ← `Cursor`, `format` ← `Format`
 - **Returns**: `ApiResponseMarketPositionArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionArray, GetHyperliquidAllPositionsError>> GetHyperliquidAllPositionsAsResult(GetHyperliquidAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidAllPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Symbol`
 - **Query params (wire ← C#)**: `hour` ← `Hour`, `side` ← `Side`, `min_value` ← `MinValue`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseMarketPositionArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionArray, GetHyperliquidMarketPositionsError>> GetHyperliquidMarketPositionsAsResult(GetHyperliquidMarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidMarketPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseMarketPositionsSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionsSummaryArray, GetHyperliquidMarketPositionsSummaryError>> GetHyperliquidMarketPositionsSummaryAsResult(GetHyperliquidMarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidMarketPositionsSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
 - **Signature**: `GetHyperliquidWalletAccount(GetHyperliquidWalletAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Address`
 - **Returns**: `ApiResponseAccountSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseAccountSummaryArray, GetHyperliquidWalletAccountError>> GetHyperliquidWalletAccountAsResult(GetHyperliquidWalletAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidWalletAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +90,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Address`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseAccountSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseAccountSummaryArray, GetHyperliquidWalletAccountHistoryError>> GetHyperliquidWalletAccountHistoryAsResult(GetHyperliquidWalletAccountHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidWalletAccountHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -105,6 +110,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Address`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePositionChangeArray`
+- **Result**: `Task<ApiResult<ApiResponsePositionChangeArray, GetHyperliquidWalletPositionChangesError>> GetHyperliquidWalletPositionChangesAsResult(GetHyperliquidWalletPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidWalletPositionChangesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -124,6 +130,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Address`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseWalletPositions`
+- **Result**: `Task<ApiResult<ApiResponseWalletPositions, GetHyperliquidWalletPositionsError>> GetHyperliquidWalletPositionsAsResult(GetHyperliquidWalletPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidWalletPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +150,7 @@ Accessor: `client.HyperliquidPositions` · Source: `src/Xarchive0/Api/Hyperliqui
   - required: `Address`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePositionArray`
+- **Result**: `Task<ApiResult<ApiResponsePositionArray, GetHyperliquidWalletPositionsHistoryError>> GetHyperliquidWalletPositionsHistoryAsResult(GetHyperliquidWalletPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidWalletPositionsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

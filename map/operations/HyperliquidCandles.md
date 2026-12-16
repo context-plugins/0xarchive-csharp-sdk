@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidCandles` · Source: `src/Xarchive0/Api/HyperliquidC
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseCandleArray`
+- **Result**: `Task<ApiResult<ApiResponseCandleArray, GetHyperliquidCandlesError>> GetHyperliquidCandlesAsResult(GetHyperliquidCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidCandlesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

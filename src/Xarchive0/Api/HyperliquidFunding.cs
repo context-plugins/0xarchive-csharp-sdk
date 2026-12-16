@@ -56,6 +56,32 @@ public sealed class HyperliquidFunding
             cancellationToken);
 
     /// <summary>
+    /// Get current Hyperliquid funding rate
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRate"/> of <see cref="GetCurrentHyperliquidFundingError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest funding rate for a coin.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRate, GetCurrentHyperliquidFundingError>> GetCurrentHyperliquidFundingAsResult(GetCurrentHyperliquidFundingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/funding/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRate>(),
+            GetCurrentHyperliquidFundingError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid funding rate history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class HyperliquidFunding
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/funding/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRateArray>(),
+            GetHyperliquidFundingHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid funding rate history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRateArray"/> of <see cref="GetHyperliquidFundingHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical funding rates. Funding is settled every 8 hours on Hyperliquid. Data available from May 2023.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRateArray, GetHyperliquidFundingHistoryError>> GetHyperliquidFundingHistoryAsResult(GetHyperliquidFundingHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/funding/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

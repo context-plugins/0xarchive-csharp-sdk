@@ -12,6 +12,7 @@ Accessor: `client.LighterOnRobinhoodChainConvenience` · Source: `src/Xarchive0/
 - **Signature**: `GetRhLighterFreshness(GetRhLighterFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi`
+- **Result**: `Task<ApiResult<ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi, GetRhLighterFreshnessError>> GetRhLighterFreshnessAsResult(GetRhLighterFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterFreshnessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.LighterOnRobinhoodChainConvenience` · Source: `src/Xarchive0/
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi`
+- **Result**: `Task<ApiResult<ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi, GetRhLighterPriceHistoryError>> GetRhLighterPriceHistoryAsResult(GetRhLighterPriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterPriceHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.LighterOnRobinhoodChainConvenience` · Source: `src/Xarchive0/
 - **Signature**: `GetRhLighterSummary(GetRhLighterSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi`
+- **Result**: `Task<ApiResult<ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi, GetRhLighterSummaryError>> GetRhLighterSummaryAsResult(GetRhLighterSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.LighterOpenInterest` · Source: `src/Xarchive0/Api/LighterOpen
 - **Signature**: `GetCurrentLighterOpenInterest(GetCurrentLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseOpenInterest`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterest, GetCurrentLighterOpenInterestError>> GetCurrentLighterOpenInterestAsResult(GetCurrentLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentLighterOpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.LighterOpenInterest` · Source: `src/Xarchive0/Api/LighterOpen
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseOpenInterestArray`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterestArray, GetLighterOpenInterestError>> GetLighterOpenInterestAsResult(GetLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterOpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

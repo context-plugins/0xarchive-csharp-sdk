@@ -15,8 +15,9 @@ public record ErrorResponseError
     /// <summary>
     /// Always <c>false</c> on an error.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("success")]
-    public bool Success { get; } = false;
+    public bool Success { get; private init; } = false;
 
     /// <summary>
     /// HTTP status code.

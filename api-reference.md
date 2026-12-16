@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<GetDataQualityCoverageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetDataQualityCoverageAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -57,6 +81,8 @@ catch (ApiException<GetDataQualityCoverageError> ex)
 **OnSuccess**: <code>[CoverageResponse](src/Xarchive0/Models/CoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetDataQualityCoverageError](src/Xarchive0/Errors/GetDataQualityCoverageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoverageResponse, GetDataQualityCoverageError&gt;&gt; GetDataQualityCoverageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -105,6 +131,30 @@ catch (ApiException<GetDataQualityStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetDataQualityStatusAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -113,6 +163,8 @@ catch (ApiException<GetDataQualityStatusError> ex)
 **OnSuccess**: <code>[StatusResponse](src/Xarchive0/Models/StatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetDataQualityStatusError](src/Xarchive0/Errors/GetDataQualityStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatusResponse, GetDataQualityStatusError&gt;&gt; GetDataQualityStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -164,6 +216,33 @@ catch (ApiException<GetExchangeCoverageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetExchangeCoverageAsResult(new GetExchangeCoverageRequest
+{
+    Exchange = Exchange.Hyperliquid,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExchangeCoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -182,6 +261,8 @@ catch (ApiException<GetExchangeCoverageError> ex)
 **OnSuccess**: <code>[ExchangeCoverageResponse](src/Xarchive0/Models/ExchangeCoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetExchangeCoverageError](src/Xarchive0/Errors/GetExchangeCoverageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExchangeCoverageResponse, GetExchangeCoverageError&gt;&gt; GetExchangeCoverageAsResult(GetExchangeCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -230,6 +311,30 @@ catch (ApiException<GetIncidentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetIncidentAsResult(new GetIncidentRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Incident
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -248,6 +353,8 @@ catch (ApiException<GetIncidentError> ex)
 **OnSuccess**: <code>[Incident](src/Xarchive0/Models/Incident.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetIncidentError](src/Xarchive0/Errors/GetIncidentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Incident, GetIncidentError&gt;&gt; GetIncidentAsResult(GetIncidentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -296,6 +403,30 @@ catch (ApiException<GetLatencyMetricsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetLatencyMetricsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type LatencyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -304,6 +435,8 @@ catch (ApiException<GetLatencyMetricsError> ex)
 **OnSuccess**: <code>[LatencyResponse](src/Xarchive0/Models/LatencyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLatencyMetricsError](src/Xarchive0/Errors/GetLatencyMetricsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;LatencyResponse, GetLatencyMetricsError&gt;&gt; GetLatencyMetricsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -352,6 +485,30 @@ catch (ApiException<GetSlaMetricsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetSlaMetricsAsResult(new GetSlaMetricsRequest { Year = 2026, Month = 1 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SlaResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -370,6 +527,8 @@ catch (ApiException<GetSlaMetricsError> ex)
 **OnSuccess**: <code>[SlaResponse](src/Xarchive0/Models/SlaResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetSlaMetricsError](src/Xarchive0/Errors/GetSlaMetricsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SlaResponse, GetSlaMetricsError&gt;&gt; GetSlaMetricsAsResult(GetSlaMetricsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -424,6 +583,36 @@ catch (ApiException<GetSymbolCoverageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.GetSymbolCoverageAsResult(new GetSymbolCoverageRequest
+{
+    Exchange = Exchange.Hyperliquid,
+    Symbol = "BTC",
+    From = 1704067200000L,
+    To = 1706745600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SymbolCoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -442,6 +631,8 @@ catch (ApiException<GetSymbolCoverageError> ex)
 **OnSuccess**: <code>[SymbolCoverageResponse](src/Xarchive0/Models/SymbolCoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetSymbolCoverageError](src/Xarchive0/Errors/GetSymbolCoverageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SymbolCoverageResponse, GetSymbolCoverageError&gt;&gt; GetSymbolCoverageAsResult(GetSymbolCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -490,6 +681,30 @@ catch (ApiException<ListIncidentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataQuality.ListIncidentsAsResult(new ListIncidentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IncidentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -508,6 +723,8 @@ catch (ApiException<ListIncidentsError> ex)
 **OnSuccess**: <code>[IncidentsResponse](src/Xarchive0/Models/IncidentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListIncidentsError](src/Xarchive0/Errors/ListIncidentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IncidentsResponse, ListIncidentsError&gt;&gt; ListIncidentsAsResult(ListIncidentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -563,6 +780,33 @@ catch (ApiException<GetHip3LiquidationLevelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3Liquidations.GetHip3LiquidationLevelsAsResult(new GetHip3LiquidationLevelsRequest
+{
+    Symbol = "xyz:TSLA",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationLevels
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -581,6 +825,8 @@ catch (ApiException<GetHip3LiquidationLevelsError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationLevels](src/Xarchive0/Models/ApiResponseLiquidationLevels.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3LiquidationLevelsError](src/Xarchive0/Errors/GetHip3LiquidationLevelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationLevels, GetHip3LiquidationLevelsError&gt;&gt; GetHip3LiquidationLevelsAsResult(GetHip3LiquidationLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -630,6 +876,31 @@ catch (ApiException<GetHip3LiquidationLevelsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3Liquidations.GetHip3LiquidationLevelsHistoryAsResult(
+    new GetHip3LiquidationLevelsHistoryRequest { Symbol = "xyz:TSLA" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationLevelsHistory
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -648,6 +919,8 @@ catch (ApiException<GetHip3LiquidationLevelsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationLevelsHistory](src/Xarchive0/Models/ApiResponseLiquidationLevelsHistory.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3LiquidationLevelsHistoryError](src/Xarchive0/Errors/GetHip3LiquidationLevelsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationLevelsHistory, GetHip3LiquidationLevelsHistoryError&gt;&gt; GetHip3LiquidationLevelsHistoryAsResult(GetHip3LiquidationLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -703,6 +976,33 @@ catch (ApiException<GetHip3TriggerLevelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3Orders.GetHip3TriggerLevelsAsResult(new GetHip3TriggerLevelsRequest
+{
+    Symbol = "xyz:TSLA",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTriggerLevels
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -721,6 +1021,8 @@ catch (ApiException<GetHip3TriggerLevelsError> ex)
 **OnSuccess**: <code>[ApiResponseTriggerLevels](src/Xarchive0/Models/ApiResponseTriggerLevels.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3TriggerLevelsError](src/Xarchive0/Errors/GetHip3TriggerLevelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTriggerLevels, GetHip3TriggerLevelsError&gt;&gt; GetHip3TriggerLevelsAsResult(GetHip3TriggerLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -772,6 +1074,33 @@ catch (ApiException<GetHip3TriggerLevelsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3Orders.GetHip3TriggerLevelsHistoryAsResult(new GetHip3TriggerLevelsHistoryRequest
+{
+    Symbol = "xyz:TSLA",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTriggerLevelsHistory
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -790,6 +1119,8 @@ catch (ApiException<GetHip3TriggerLevelsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseTriggerLevelsHistory](src/Xarchive0/Models/ApiResponseTriggerLevelsHistory.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3TriggerLevelsHistoryError](src/Xarchive0/Errors/GetHip3TriggerLevelsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTriggerLevelsHistory, GetHip3TriggerLevelsHistoryError&gt;&gt; GetHip3TriggerLevelsHistoryAsResult(GetHip3TriggerLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -842,6 +1173,30 @@ catch (ApiException<GetHip3BreadthAboveVwapError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsBreadth.GetHip3BreadthAboveVwapAsResult(new GetHip3BreadthAboveVwapRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseBreadthSnapshotArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -860,6 +1215,8 @@ catch (ApiException<GetHip3BreadthAboveVwapError> ex)
 **OnSuccess**: <code>[ApiResponseBreadthSnapshotArray](src/Xarchive0/Models/ApiResponseBreadthSnapshotArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3BreadthAboveVwapError](src/Xarchive0/Errors/GetHip3BreadthAboveVwapError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseBreadthSnapshotArray, GetHip3BreadthAboveVwapError&gt;&gt; GetHip3BreadthAboveVwapAsResult(GetHip3BreadthAboveVwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -908,6 +1265,30 @@ catch (ApiException<GetHip3BreadthAboveVwapCurrentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsBreadth.GetHip3BreadthAboveVwapCurrentAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseBreadthSnapshot
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -916,6 +1297,8 @@ catch (ApiException<GetHip3BreadthAboveVwapCurrentError> ex)
 **OnSuccess**: <code>[ApiResponseBreadthSnapshot](src/Xarchive0/Models/ApiResponseBreadthSnapshot.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3BreadthAboveVwapCurrentError](src/Xarchive0/Errors/GetHip3BreadthAboveVwapCurrentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseBreadthSnapshot, GetHip3BreadthAboveVwapCurrentError&gt;&gt; GetHip3BreadthAboveVwapCurrentAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -975,6 +1358,33 @@ catch (ApiException<GetHip3CandlesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsCandles.GetHip3CandlesAsResult(new GetHip3CandlesRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCandleArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -993,6 +1403,8 @@ catch (ApiException<GetHip3CandlesError> ex)
 **OnSuccess**: <code>[ApiResponseCandleArray](src/Xarchive0/Models/ApiResponseCandleArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3CandlesError](src/Xarchive0/Errors/GetHip3CandlesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCandleArray, GetHip3CandlesError&gt;&gt; GetHip3CandlesAsResult(GetHip3CandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1045,6 +1457,30 @@ catch (ApiException<GetHip3CvdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsConvenience.GetHip3CvdAsResult(new GetHip3CvdRequest { Symbol = "km:US500" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCvdBucketArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1063,6 +1499,8 @@ catch (ApiException<GetHip3CvdError> ex)
 **OnSuccess**: <code>[ApiResponseCvdBucketArray](src/Xarchive0/Models/ApiResponseCvdBucketArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3CvdError](src/Xarchive0/Errors/GetHip3CvdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCvdBucketArray, GetHip3CvdError&gt;&gt; GetHip3CvdAsResult(GetHip3CvdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1114,6 +1552,33 @@ catch (ApiException<GetHip3FreshnessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsConvenience.GetHip3FreshnessAsResult(new GetHip3FreshnessRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinFreshness
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1132,6 +1597,8 @@ catch (ApiException<GetHip3FreshnessError> ex)
 **OnSuccess**: <code>[ApiResponseCoinFreshness](src/Xarchive0/Models/ApiResponseCoinFreshness.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3FreshnessError](src/Xarchive0/Errors/GetHip3FreshnessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinFreshness, GetHip3FreshnessError&gt;&gt; GetHip3FreshnessAsResult(GetHip3FreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1183,6 +1650,33 @@ catch (ApiException<GetHip3PriceHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsConvenience.GetHip3PriceHistoryAsResult(new GetHip3PriceHistoryRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePriceSnapshotArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1201,6 +1695,8 @@ catch (ApiException<GetHip3PriceHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePriceSnapshotArray](src/Xarchive0/Models/ApiResponsePriceSnapshotArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3PriceHistoryError](src/Xarchive0/Errors/GetHip3PriceHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePriceSnapshotArray, GetHip3PriceHistoryError&gt;&gt; GetHip3PriceHistoryAsResult(GetHip3PriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1252,6 +1748,33 @@ catch (ApiException<GetHip3SummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsConvenience.GetHip3SummaryAsResult(new GetHip3SummaryRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinSummary
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1270,6 +1793,8 @@ catch (ApiException<GetHip3SummaryError> ex)
 **OnSuccess**: <code>[ApiResponseCoinSummary](src/Xarchive0/Models/ApiResponseCoinSummary.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3SummaryError](src/Xarchive0/Errors/GetHip3SummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinSummary, GetHip3SummaryError&gt;&gt; GetHip3SummaryAsResult(GetHip3SummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1329,6 +1854,37 @@ catch (ApiException<GetHip3FullDepthL2DiffsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsFullDepthL2OrderBook.GetHip3FullDepthL2DiffsAsResult(
+    new GetHip3FullDepthL2DiffsRequest
+    {
+        Symbol = "km:US500",
+        Start = 1767225600000L,
+        End = 1767229200000L,
+        Cursor = "1767225600000_1023882395",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL2OrderBookDiffArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1347,6 +1903,8 @@ catch (ApiException<GetHip3FullDepthL2DiffsError> ex)
 **OnSuccess**: <code>[ApiResponseL2OrderBookDiffArray](src/Xarchive0/Models/ApiResponseL2OrderBookDiffArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3FullDepthL2DiffsError](src/Xarchive0/Errors/GetHip3FullDepthL2DiffsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL2OrderBookDiffArray, GetHip3FullDepthL2DiffsError&gt;&gt; GetHip3FullDepthL2DiffsAsResult(GetHip3FullDepthL2DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1396,6 +1954,31 @@ catch (ApiException<GetHip3FullDepthL2HistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsFullDepthL2OrderBook.GetHip3FullDepthL2HistoryAsResult(
+    new GetHip3FullDepthL2HistoryRequest { Symbol = "km:US500", Start = 1767225600000L, End = 1767229200000L });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFullDepthL2OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1414,6 +1997,8 @@ catch (ApiException<GetHip3FullDepthL2HistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFullDepthL2OrderBookArray](src/Xarchive0/Models/ApiResponseFullDepthL2OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3FullDepthL2HistoryError](src/Xarchive0/Errors/GetHip3FullDepthL2HistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFullDepthL2OrderBookArray, GetHip3FullDepthL2HistoryError&gt;&gt; GetHip3FullDepthL2HistoryAsResult(GetHip3FullDepthL2HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1463,6 +2048,31 @@ catch (ApiException<GetHip3FullDepthL2OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsFullDepthL2OrderBook.GetHip3FullDepthL2OrderbookAsResult(
+    new GetHip3FullDepthL2OrderbookRequest { Symbol = "km:US500", Timestamp = 1767225600000L, Depth = 200 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFullDepthL2OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1481,6 +2091,8 @@ catch (ApiException<GetHip3FullDepthL2OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseFullDepthL2OrderBook](src/Xarchive0/Models/ApiResponseFullDepthL2OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3FullDepthL2OrderbookError](src/Xarchive0/Errors/GetHip3FullDepthL2OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFullDepthL2OrderBook, GetHip3FullDepthL2OrderbookError&gt;&gt; GetHip3FullDepthL2OrderbookAsResult(GetHip3FullDepthL2OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1536,6 +2148,33 @@ catch (ApiException<GetCurrentHip3FundingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsFunding.GetCurrentHip3FundingAsResult(new GetCurrentHip3FundingRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1554,6 +2193,8 @@ catch (ApiException<GetCurrentHip3FundingError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRate](src/Xarchive0/Models/ApiResponseFundingRate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentHip3FundingError](src/Xarchive0/Errors/GetCurrentHip3FundingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRate, GetCurrentHip3FundingError&gt;&gt; GetCurrentHip3FundingAsResult(GetCurrentHip3FundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1605,6 +2246,33 @@ catch (ApiException<GetHip3FundingHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsFunding.GetHip3FundingHistoryAsResult(new GetHip3FundingHistoryRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRateArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1623,6 +2291,8 @@ catch (ApiException<GetHip3FundingHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRateArray](src/Xarchive0/Models/ApiResponseFundingRateArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3FundingHistoryError](src/Xarchive0/Errors/GetHip3FundingHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRateArray, GetHip3FundingHistoryError&gt;&gt; GetHip3FundingHistoryAsResult(GetHip3FundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1678,6 +2348,33 @@ catch (ApiException<GetHip3InstrumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsInstruments.GetHip3InstrumentAsResult(new GetHip3InstrumentRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip3Instrument
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1696,6 +2393,8 @@ catch (ApiException<GetHip3InstrumentError> ex)
 **OnSuccess**: <code>[ApiResponseHip3Instrument](src/Xarchive0/Models/ApiResponseHip3Instrument.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3InstrumentError](src/Xarchive0/Errors/GetHip3InstrumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip3Instrument, GetHip3InstrumentError&gt;&gt; GetHip3InstrumentAsResult(GetHip3InstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1744,6 +2443,30 @@ catch (ApiException<ListHip3InstrumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsInstruments.ListHip3InstrumentsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip3InstrumentArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1752,6 +2475,8 @@ catch (ApiException<ListHip3InstrumentsError> ex)
 **OnSuccess**: <code>[ApiResponseHip3InstrumentArray](src/Xarchive0/Models/ApiResponseHip3InstrumentArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListHip3InstrumentsError](src/Xarchive0/Errors/ListHip3InstrumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip3InstrumentArray, ListHip3InstrumentsError&gt;&gt; ListHip3InstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1809,6 +2534,35 @@ catch (ApiException<GetHip3L4DiffsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsL4OrderBook.GetHip3L4DiffsAsResult(new GetHip3L4DiffsRequest
+{
+    Symbol = "km:US500",
+    Start = 1767225600000L,
+    End = 1767312000000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip3OrderbookL4DiffsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1827,6 +2581,8 @@ catch (ApiException<GetHip3L4DiffsError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip3OrderbookL4DiffsResponse](src/Xarchive0/Models/V1HyperliquidHip3OrderbookL4DiffsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3L4DiffsError](src/Xarchive0/Errors/GetHip3L4DiffsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip3OrderbookL4DiffsResponse, GetHip3L4DiffsError&gt;&gt; GetHip3L4DiffsAsResult(GetHip3L4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1880,6 +2636,35 @@ catch (ApiException<GetHip3L4HistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsL4OrderBook.GetHip3L4HistoryAsResult(new GetHip3L4HistoryRequest
+{
+    Symbol = "km:US500",
+    Start = 1767225600000L,
+    End = 1767312000000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1898,6 +2683,8 @@ catch (ApiException<GetHip3L4HistoryError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBookArray](src/Xarchive0/Models/ApiResponseL4OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3L4HistoryError](src/Xarchive0/Errors/GetHip3L4HistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBookArray, GetHip3L4HistoryError&gt;&gt; GetHip3L4HistoryAsResult(GetHip3L4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1951,6 +2738,35 @@ catch (ApiException<GetHip3L4OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsL4OrderBook.GetHip3L4OrderbookAsResult(new GetHip3L4OrderbookRequest
+{
+    Symbol = "km:US500",
+    Timestamp = 1767225600000L,
+    Depth = 20L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1969,6 +2785,8 @@ catch (ApiException<GetHip3L4OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBook](src/Xarchive0/Models/ApiResponseL4OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3L4OrderbookError](src/Xarchive0/Errors/GetHip3L4OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBook, GetHip3L4OrderbookError&gt;&gt; GetHip3L4OrderbookAsResult(GetHip3L4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2022,6 +2840,31 @@ catch (ApiException<GetHip3LiquidationVolumeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsLiquidations.GetHip3LiquidationVolumeAsResult(
+    new GetHip3LiquidationVolumeRequest { Symbol = "hyna:BTC", Start = 1769922000000L });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationVolumeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2040,6 +2883,8 @@ catch (ApiException<GetHip3LiquidationVolumeError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationVolumeArray](src/Xarchive0/Models/ApiResponseLiquidationVolumeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3LiquidationVolumeError](src/Xarchive0/Errors/GetHip3LiquidationVolumeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationVolumeArray, GetHip3LiquidationVolumeError&gt;&gt; GetHip3LiquidationVolumeAsResult(GetHip3LiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2092,6 +2937,34 @@ catch (ApiException<GetHip3LiquidationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsLiquidations.GetHip3LiquidationsAsResult(new GetHip3LiquidationsRequest
+{
+    Symbol = "hyna:BTC",
+    Start = 1769922000000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2110,6 +2983,8 @@ catch (ApiException<GetHip3LiquidationsError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationArray](src/Xarchive0/Models/ApiResponseLiquidationArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3LiquidationsError](src/Xarchive0/Errors/GetHip3LiquidationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationArray, GetHip3LiquidationsError&gt;&gt; GetHip3LiquidationsAsResult(GetHip3LiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2163,6 +3038,31 @@ catch (ApiException<GetCurrentHip3OpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOpenInterest.GetCurrentHip3OpenInterestAsResult(
+    new GetCurrentHip3OpenInterestRequest { Symbol = "km:US500" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2181,6 +3081,8 @@ catch (ApiException<GetCurrentHip3OpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterest](src/Xarchive0/Models/ApiResponseOpenInterest.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentHip3OpenInterestError](src/Xarchive0/Errors/GetCurrentHip3OpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterest, GetCurrentHip3OpenInterestError&gt;&gt; GetCurrentHip3OpenInterestAsResult(GetCurrentHip3OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2232,6 +3134,33 @@ catch (ApiException<GetHip3OpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOpenInterest.GetHip3OpenInterestAsResult(new GetHip3OpenInterestRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterestArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2250,6 +3179,8 @@ catch (ApiException<GetHip3OpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterestArray](src/Xarchive0/Models/ApiResponseOpenInterestArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OpenInterestError](src/Xarchive0/Errors/GetHip3OpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterestArray, GetHip3OpenInterestError&gt;&gt; GetHip3OpenInterestAsResult(GetHip3OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2303,6 +3234,31 @@ catch (ApiException<GetHip3OracleDiscoveryBoundsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOracle.GetHip3OracleDiscoveryBoundsAsResult(
+    new GetHip3OracleDiscoveryBoundsRequest { Symbol = "km:US500" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip3OracleDiscoveryBounds
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2321,6 +3277,8 @@ catch (ApiException<GetHip3OracleDiscoveryBoundsError> ex)
 **OnSuccess**: <code>[ApiResponseHip3OracleDiscoveryBounds](src/Xarchive0/Models/ApiResponseHip3OracleDiscoveryBounds.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OracleDiscoveryBoundsError](src/Xarchive0/Errors/GetHip3OracleDiscoveryBoundsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip3OracleDiscoveryBounds, GetHip3OracleDiscoveryBoundsError&gt;&gt; GetHip3OracleDiscoveryBoundsAsResult(GetHip3OracleDiscoveryBoundsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2372,6 +3330,31 @@ catch (ApiException<GetHip3OracleExternalPriceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOracle.GetHip3OracleExternalPriceAsResult(
+    new GetHip3OracleExternalPriceRequest { Symbol = "km:US500" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip3OracleExternalPrice
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2390,6 +3373,8 @@ catch (ApiException<GetHip3OracleExternalPriceError> ex)
 **OnSuccess**: <code>[ApiResponseHip3OracleExternalPrice](src/Xarchive0/Models/ApiResponseHip3OracleExternalPrice.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OracleExternalPriceError](src/Xarchive0/Errors/GetHip3OracleExternalPriceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip3OracleExternalPrice, GetHip3OracleExternalPriceError&gt;&gt; GetHip3OracleExternalPriceAsResult(GetHip3OracleExternalPriceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2447,6 +3432,35 @@ catch (ApiException<GetHip3OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOrderBook.GetHip3OrderbookAsResult(new GetHip3OrderbookRequest
+{
+    Symbol = "km:US500",
+    Timestamp = 1739750400000L,
+    Depth = 20,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2465,6 +3479,8 @@ catch (ApiException<GetHip3OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook](src/Xarchive0/Models/ApiResponseOrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OrderbookError](src/Xarchive0/Errors/GetHip3OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook, GetHip3OrderbookError&gt;&gt; GetHip3OrderbookAsResult(GetHip3OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2516,6 +3532,33 @@ catch (ApiException<GetHip3OrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOrderBook.GetHip3OrderbookHistoryAsResult(new GetHip3OrderbookHistoryRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2534,6 +3577,8 @@ catch (ApiException<GetHip3OrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray](src/Xarchive0/Models/ApiResponseOrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OrderbookHistoryError](src/Xarchive0/Errors/GetHip3OrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray, GetHip3OrderbookHistoryError&gt;&gt; GetHip3OrderbookHistoryAsResult(GetHip3OrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2591,6 +3636,35 @@ catch (ApiException<GetHip3OrderFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOrders.GetHip3OrderFlowAsResult(new GetHip3OrderFlowRequest
+{
+    Symbol = "km:US500",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip3OrdersFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2609,6 +3683,8 @@ catch (ApiException<GetHip3OrderFlowError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip3OrdersFlowResponse](src/Xarchive0/Models/V1HyperliquidHip3OrdersFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OrderFlowError](src/Xarchive0/Errors/GetHip3OrderFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip3OrdersFlowResponse, GetHip3OrderFlowError&gt;&gt; GetHip3OrderFlowAsResult(GetHip3OrderFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2662,6 +3738,35 @@ catch (ApiException<GetHip3OrderHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOrders.GetHip3OrderHistoryAsResult(new GetHip3OrderHistoryRequest
+{
+    Symbol = "km:US500",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip3OrdersHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2680,6 +3785,8 @@ catch (ApiException<GetHip3OrderHistoryError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip3OrdersHistoryResponse](src/Xarchive0/Models/V1HyperliquidHip3OrdersHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3OrderHistoryError](src/Xarchive0/Errors/GetHip3OrderHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip3OrdersHistoryResponse, GetHip3OrderHistoryError&gt;&gt; GetHip3OrderHistoryAsResult(GetHip3OrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2733,6 +3840,35 @@ catch (ApiException<GetHip3TpslError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsOrders.GetHip3TpslAsResult(new GetHip3TpslRequest
+{
+    Symbol = "km:US500",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip3OrdersTpslResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2751,6 +3887,8 @@ catch (ApiException<GetHip3TpslError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip3OrdersTpslResponse](src/Xarchive0/Models/V1HyperliquidHip3OrdersTpslResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3TpslError](src/Xarchive0/Errors/GetHip3TpslError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip3OrdersTpslResponse, GetHip3TpslError&gt;&gt; GetHip3TpslAsResult(GetHip3TpslRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2807,6 +3945,34 @@ catch (ApiException<GetHip3AllPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3AllPositionsAsResult(new GetHip3AllPositionsRequest
+{
+    Hour = 1789999200000L,
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2825,6 +3991,8 @@ catch (ApiException<GetHip3AllPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3AllPositionsError](src/Xarchive0/Errors/GetHip3AllPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetHip3AllPositionsError&gt;&gt; GetHip3AllPositionsAsResult(GetHip3AllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2878,6 +4046,35 @@ catch (ApiException<GetHip3MarketPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3MarketPositionsAsResult(new GetHip3MarketPositionsRequest
+{
+    Symbol = "xyz:TSLA",
+    Hour = 1789999200000L,
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2896,6 +4093,8 @@ catch (ApiException<GetHip3MarketPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3MarketPositionsError](src/Xarchive0/Errors/GetHip3MarketPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetHip3MarketPositionsError&gt;&gt; GetHip3MarketPositionsAsResult(GetHip3MarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2949,6 +4148,31 @@ catch (ApiException<GetHip3MarketPositionsSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3MarketPositionsSummaryAsResult(
+    new GetHip3MarketPositionsSummaryRequest { Symbol = "xyz:TSLA", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionsSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2967,6 +4191,8 @@ catch (ApiException<GetHip3MarketPositionsSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionsSummaryArray](src/Xarchive0/Models/ApiResponseMarketPositionsSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3MarketPositionsSummaryError](src/Xarchive0/Errors/GetHip3MarketPositionsSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionsSummaryArray, GetHip3MarketPositionsSummaryError&gt;&gt; GetHip3MarketPositionsSummaryAsResult(GetHip3MarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3020,6 +4246,35 @@ catch (ApiException<GetHip3WalletAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3WalletAccountAsResult(new GetHip3WalletAccountRequest
+{
+    Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+    Dex = "xyz",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3038,6 +4293,8 @@ catch (ApiException<GetHip3WalletAccountError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3WalletAccountError](src/Xarchive0/Errors/GetHip3WalletAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetHip3WalletAccountError&gt;&gt; GetHip3WalletAccountAsResult(GetHip3WalletAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3092,6 +4349,36 @@ catch (ApiException<GetHip3WalletAccountHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3WalletAccountHistoryAsResult(
+    new GetHip3WalletAccountHistoryRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        Dex = "xyz",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3110,6 +4397,8 @@ catch (ApiException<GetHip3WalletAccountHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3WalletAccountHistoryError](src/Xarchive0/Errors/GetHip3WalletAccountHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetHip3WalletAccountHistoryError&gt;&gt; GetHip3WalletAccountHistoryAsResult(GetHip3WalletAccountHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3164,6 +4453,36 @@ catch (ApiException<GetHip3WalletPositionChangesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3WalletPositionChangesAsResult(
+    new GetHip3WalletPositionChangesRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        Dex = "xyz",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionChangeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3182,6 +4501,8 @@ catch (ApiException<GetHip3WalletPositionChangesError> ex)
 **OnSuccess**: <code>[ApiResponsePositionChangeArray](src/Xarchive0/Models/ApiResponsePositionChangeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3WalletPositionChangesError](src/Xarchive0/Errors/GetHip3WalletPositionChangesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionChangeArray, GetHip3WalletPositionChangesError&gt;&gt; GetHip3WalletPositionChangesAsResult(GetHip3WalletPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3235,6 +4556,35 @@ catch (ApiException<GetHip3WalletPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3WalletPositionsAsResult(new GetHip3WalletPositionsRequest
+{
+    Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+    Dex = "xyz",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWalletPositions
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3253,6 +4603,8 @@ catch (ApiException<GetHip3WalletPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseWalletPositions](src/Xarchive0/Models/ApiResponseWalletPositions.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3WalletPositionsError](src/Xarchive0/Errors/GetHip3WalletPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWalletPositions, GetHip3WalletPositionsError&gt;&gt; GetHip3WalletPositionsAsResult(GetHip3WalletPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3307,6 +4659,36 @@ catch (ApiException<GetHip3WalletPositionsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsPositions.GetHip3WalletPositionsHistoryAsResult(
+    new GetHip3WalletPositionsHistoryRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        Dex = "xyz",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3325,6 +4707,8 @@ catch (ApiException<GetHip3WalletPositionsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePositionArray](src/Xarchive0/Models/ApiResponsePositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3WalletPositionsHistoryError](src/Xarchive0/Errors/GetHip3WalletPositionsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionArray, GetHip3WalletPositionsHistoryError&gt;&gt; GetHip3WalletPositionsHistoryAsResult(GetHip3WalletPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3380,6 +4764,33 @@ catch (ApiException<GetHip3RecentTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsTrades.GetHip3RecentTradesAsResult(new GetHip3RecentTradesRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3398,6 +4809,8 @@ catch (ApiException<GetHip3RecentTradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3RecentTradesError](src/Xarchive0/Errors/GetHip3RecentTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetHip3RecentTradesError&gt;&gt; GetHip3RecentTradesAsResult(GetHip3RecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3448,6 +4861,33 @@ catch (ApiException<GetHip3TradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsTrades.GetHip3TradesAsResult(new GetHip3TradesRequest
+{
+    Symbol = "km:US500",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3466,6 +4906,8 @@ catch (ApiException<GetHip3TradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip3TradesError](src/Xarchive0/Errors/GetHip3TradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetHip3TradesError&gt;&gt; GetHip3TradesAsResult(GetHip3TradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3521,6 +4963,33 @@ catch (ApiException<ClassifyHip3WalletsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip3BuilderPerpsWallets.ClassifyHip3WalletsAsResult(new ClassifyHip3WalletsRequest
+{
+    Date = DateTimeOffset.Parse("2026-06-16T00:00:00Z"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWalletClassifyData
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3539,6 +5008,8 @@ catch (ApiException<ClassifyHip3WalletsError> ex)
 **OnSuccess**: <code>[ApiResponseWalletClassifyData](src/Xarchive0/Models/ApiResponseWalletClassifyData.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ClassifyHip3WalletsError](src/Xarchive0/Errors/ClassifyHip3WalletsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWalletClassifyData, ClassifyHip3WalletsError&gt;&gt; ClassifyHip3WalletsAsResult(ClassifyHip3WalletsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3597,6 +5068,30 @@ catch (ApiException<GetHip4CandlesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesCandles.GetHip4CandlesAsResult(new GetHip4CandlesRequest { Symbol = "0" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCandleArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3615,6 +5110,8 @@ catch (ApiException<GetHip4CandlesError> ex)
 **OnSuccess**: <code>[ApiResponseCandleArray](src/Xarchive0/Models/ApiResponseCandleArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4CandlesError](src/Xarchive0/Errors/GetHip4CandlesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCandleArray, GetHip4CandlesError&gt;&gt; GetHip4CandlesAsResult(GetHip4CandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3667,6 +5164,33 @@ catch (ApiException<GetHip4FreshnessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesConvenience.GetHip4FreshnessAsResult(new GetHip4FreshnessRequest
+{
+    Symbol = "0",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinFreshness
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3685,6 +5209,8 @@ catch (ApiException<GetHip4FreshnessError> ex)
 **OnSuccess**: <code>[ApiResponseCoinFreshness](src/Xarchive0/Models/ApiResponseCoinFreshness.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4FreshnessError](src/Xarchive0/Errors/GetHip4FreshnessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinFreshness, GetHip4FreshnessError&gt;&gt; GetHip4FreshnessAsResult(GetHip4FreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3736,6 +5262,33 @@ catch (ApiException<GetHip4PriceHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesConvenience.GetHip4PriceHistoryAsResult(new GetHip4PriceHistoryRequest
+{
+    Symbol = "0",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePriceSnapshotArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3754,6 +5307,8 @@ catch (ApiException<GetHip4PriceHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePriceSnapshotArray](src/Xarchive0/Models/ApiResponsePriceSnapshotArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4PriceHistoryError](src/Xarchive0/Errors/GetHip4PriceHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePriceSnapshotArray, GetHip4PriceHistoryError&gt;&gt; GetHip4PriceHistoryAsResult(GetHip4PriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3802,6 +5357,30 @@ catch (ApiException<GetHip4SummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesConvenience.GetHip4SummaryAsResult(new GetHip4SummaryRequest { Symbol = "0" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinSummary
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3820,6 +5399,8 @@ catch (ApiException<GetHip4SummaryError> ex)
 **OnSuccess**: <code>[ApiResponseCoinSummary](src/Xarchive0/Models/ApiResponseCoinSummary.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4SummaryError](src/Xarchive0/Errors/GetHip4SummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinSummary, GetHip4SummaryError&gt;&gt; GetHip4SummaryAsResult(GetHip4SummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3875,6 +5456,33 @@ catch (ApiException<GetHip4InstrumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesInstruments.GetHip4InstrumentAsResult(new GetHip4InstrumentRequest
+{
+    Symbol = "0",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4Outcome
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3893,6 +5501,8 @@ catch (ApiException<GetHip4InstrumentError> ex)
 **OnSuccess**: <code>[ApiResponseHip4Outcome](src/Xarchive0/Models/ApiResponseHip4Outcome.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4InstrumentError](src/Xarchive0/Errors/GetHip4InstrumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4Outcome, GetHip4InstrumentError&gt;&gt; GetHip4InstrumentAsResult(GetHip4InstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3941,6 +5551,30 @@ catch (ApiException<ListHip4InstrumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesInstruments.ListHip4InstrumentsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4OutcomeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3949,6 +5583,8 @@ catch (ApiException<ListHip4InstrumentsError> ex)
 **OnSuccess**: <code>[ApiResponseHip4OutcomeArray](src/Xarchive0/Models/ApiResponseHip4OutcomeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListHip4InstrumentsError](src/Xarchive0/Errors/ListHip4InstrumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4OutcomeArray, ListHip4InstrumentsError&gt;&gt; ListHip4InstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4002,6 +5638,31 @@ catch (ApiException<GetCurrentHip4OpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOpenInterest.GetCurrentHip4OpenInterestAsResult(
+    new GetCurrentHip4OpenInterestRequest { Symbol = "0" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4OpenInterest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4020,6 +5681,8 @@ catch (ApiException<GetCurrentHip4OpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseHip4OpenInterest](src/Xarchive0/Models/ApiResponseHip4OpenInterest.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentHip4OpenInterestError](src/Xarchive0/Errors/GetCurrentHip4OpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4OpenInterest, GetCurrentHip4OpenInterestError&gt;&gt; GetCurrentHip4OpenInterestAsResult(GetCurrentHip4OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4071,6 +5734,33 @@ catch (ApiException<GetHip4OpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOpenInterest.GetHip4OpenInterestAsResult(new GetHip4OpenInterestRequest
+{
+    Symbol = "0",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4OpenInterestArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4089,6 +5779,8 @@ catch (ApiException<GetHip4OpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseHip4OpenInterestArray](src/Xarchive0/Models/ApiResponseHip4OpenInterestArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OpenInterestError](src/Xarchive0/Errors/GetHip4OpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4OpenInterestArray, GetHip4OpenInterestError&gt;&gt; GetHip4OpenInterestAsResult(GetHip4OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4146,6 +5838,35 @@ catch (ApiException<GetHip4L4DiffsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrderBook.GetHip4L4DiffsAsResult(new GetHip4L4DiffsRequest
+{
+    Symbol = "0",
+    Start = 1777680000000L,
+    End = 1777766400000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip4OrderbookL4DiffsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4164,6 +5885,8 @@ catch (ApiException<GetHip4L4DiffsError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip4OrderbookL4DiffsResponse](src/Xarchive0/Models/V1HyperliquidHip4OrderbookL4DiffsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4L4DiffsError](src/Xarchive0/Errors/GetHip4L4DiffsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip4OrderbookL4DiffsResponse, GetHip4L4DiffsError&gt;&gt; GetHip4L4DiffsAsResult(GetHip4L4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4217,6 +5940,35 @@ catch (ApiException<GetHip4L4HistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrderBook.GetHip4L4HistoryAsResult(new GetHip4L4HistoryRequest
+{
+    Symbol = "0",
+    Start = 1777680000000L,
+    End = 1777766400000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4235,6 +5987,8 @@ catch (ApiException<GetHip4L4HistoryError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBookArray](src/Xarchive0/Models/ApiResponseL4OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4L4HistoryError](src/Xarchive0/Errors/GetHip4L4HistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBookArray, GetHip4L4HistoryError&gt;&gt; GetHip4L4HistoryAsResult(GetHip4L4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4288,6 +6042,35 @@ catch (ApiException<GetHip4L4OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrderBook.GetHip4L4OrderbookAsResult(new GetHip4L4OrderbookRequest
+{
+    Symbol = "0",
+    Timestamp = 1777680000000L,
+    Depth = 20L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4306,6 +6089,8 @@ catch (ApiException<GetHip4L4OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBook](src/Xarchive0/Models/ApiResponseL4OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4L4OrderbookError](src/Xarchive0/Errors/GetHip4L4OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBook, GetHip4L4OrderbookError&gt;&gt; GetHip4L4OrderbookAsResult(GetHip4L4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4358,6 +6143,34 @@ catch (ApiException<GetHip4OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrderBook.GetHip4OrderbookAsResult(new GetHip4OrderbookRequest
+{
+    Symbol = "0",
+    Depth = 20,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4376,6 +6189,8 @@ catch (ApiException<GetHip4OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook](src/Xarchive0/Models/ApiResponseOrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OrderbookError](src/Xarchive0/Errors/GetHip4OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook, GetHip4OrderbookError&gt;&gt; GetHip4OrderbookAsResult(GetHip4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4427,6 +6242,33 @@ catch (ApiException<GetHip4OrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrderBook.GetHip4OrderbookHistoryAsResult(new GetHip4OrderbookHistoryRequest
+{
+    Symbol = "0",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4445,6 +6287,8 @@ catch (ApiException<GetHip4OrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray](src/Xarchive0/Models/ApiResponseOrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OrderbookHistoryError](src/Xarchive0/Errors/GetHip4OrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray, GetHip4OrderbookHistoryError&gt;&gt; GetHip4OrderbookHistoryAsResult(GetHip4OrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4502,6 +6346,35 @@ catch (ApiException<GetHip4OrderFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrders.GetHip4OrderFlowAsResult(new GetHip4OrderFlowRequest
+{
+    Symbol = "0",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip4OrdersFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4520,6 +6393,8 @@ catch (ApiException<GetHip4OrderFlowError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip4OrdersFlowResponse](src/Xarchive0/Models/V1HyperliquidHip4OrdersFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OrderFlowError](src/Xarchive0/Errors/GetHip4OrderFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip4OrdersFlowResponse, GetHip4OrderFlowError&gt;&gt; GetHip4OrderFlowAsResult(GetHip4OrderFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4573,6 +6448,35 @@ catch (ApiException<GetHip4OrderHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrders.GetHip4OrderHistoryAsResult(new GetHip4OrderHistoryRequest
+{
+    Symbol = "0",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip4OrdersHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4591,6 +6495,8 @@ catch (ApiException<GetHip4OrderHistoryError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip4OrdersHistoryResponse](src/Xarchive0/Models/V1HyperliquidHip4OrdersHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OrderHistoryError](src/Xarchive0/Errors/GetHip4OrderHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip4OrdersHistoryResponse, GetHip4OrderHistoryError&gt;&gt; GetHip4OrderHistoryAsResult(GetHip4OrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4644,6 +6550,35 @@ catch (ApiException<GetHip4TpslError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOrders.GetHip4TpslAsResult(new GetHip4TpslRequest
+{
+    Symbol = "0",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidHip4OrdersTpslResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4662,6 +6597,8 @@ catch (ApiException<GetHip4TpslError> ex)
 **OnSuccess**: <code>[V1HyperliquidHip4OrdersTpslResponse](src/Xarchive0/Models/V1HyperliquidHip4OrdersTpslResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4TpslError](src/Xarchive0/Errors/GetHip4TpslError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidHip4OrdersTpslResponse, GetHip4TpslError&gt;&gt; GetHip4TpslAsResult(GetHip4TpslRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4714,6 +6651,30 @@ catch (ApiException<GetHip4OutcomeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOutcomes.GetHip4OutcomeAsResult(new GetHip4OutcomeRequest { OutcomeId = 0L });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4OutcomeAggregate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4732,6 +6693,8 @@ catch (ApiException<GetHip4OutcomeError> ex)
 **OnSuccess**: <code>[ApiResponseHip4OutcomeAggregate](src/Xarchive0/Models/ApiResponseHip4OutcomeAggregate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OutcomeError](src/Xarchive0/Errors/GetHip4OutcomeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4OutcomeAggregate, GetHip4OutcomeError&gt;&gt; GetHip4OutcomeAsResult(GetHip4OutcomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4783,6 +6746,33 @@ catch (ApiException<GetHip4OutcomeBySlugError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOutcomes.GetHip4OutcomeBySlugAsResult(new GetHip4OutcomeBySlugRequest
+{
+    Slug = "btc-above-78213-may-04-0600",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4OutcomeAggregate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4801,6 +6791,8 @@ catch (ApiException<GetHip4OutcomeBySlugError> ex)
 **OnSuccess**: <code>[ApiResponseHip4OutcomeAggregate](src/Xarchive0/Models/ApiResponseHip4OutcomeAggregate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4OutcomeBySlugError](src/Xarchive0/Errors/GetHip4OutcomeBySlugError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4OutcomeAggregate, GetHip4OutcomeBySlugError&gt;&gt; GetHip4OutcomeBySlugAsResult(GetHip4OutcomeBySlugRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4849,6 +6841,30 @@ catch (ApiException<ListHip4OutcomesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesOutcomes.ListHip4OutcomesAsResult(new ListHip4OutcomesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4OutcomeAggregateArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4867,6 +6883,8 @@ catch (ApiException<ListHip4OutcomesError> ex)
 **OnSuccess**: <code>[ApiResponseHip4OutcomeAggregateArray](src/Xarchive0/Models/ApiResponseHip4OutcomeAggregateArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListHip4OutcomesError](src/Xarchive0/Errors/ListHip4OutcomesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4OutcomeAggregateArray, ListHip4OutcomesError&gt;&gt; ListHip4OutcomesAsResult(ListHip4OutcomesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4919,6 +6937,30 @@ catch (ApiException<GetHip4QuestionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesQuestions.GetHip4QuestionAsResult(new GetHip4QuestionRequest { QuestionId = 0L });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4Question
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4937,6 +6979,8 @@ catch (ApiException<GetHip4QuestionError> ex)
 **OnSuccess**: <code>[ApiResponseHip4Question](src/Xarchive0/Models/ApiResponseHip4Question.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4QuestionError](src/Xarchive0/Errors/GetHip4QuestionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4Question, GetHip4QuestionError&gt;&gt; GetHip4QuestionAsResult(GetHip4QuestionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4985,6 +7029,30 @@ catch (ApiException<ListHip4QuestionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesQuestions.ListHip4QuestionsAsResult(new ListHip4QuestionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseHip4QuestionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5003,6 +7071,8 @@ catch (ApiException<ListHip4QuestionsError> ex)
 **OnSuccess**: <code>[ApiResponseHip4QuestionArray](src/Xarchive0/Models/ApiResponseHip4QuestionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListHip4QuestionsError](src/Xarchive0/Errors/ListHip4QuestionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseHip4QuestionArray, ListHip4QuestionsError&gt;&gt; ListHip4QuestionsAsResult(ListHip4QuestionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5055,6 +7125,33 @@ catch (ApiException<GetHip4RecentTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesTrades.GetHip4RecentTradesAsResult(new GetHip4RecentTradesRequest
+{
+    Symbol = "0",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5073,6 +7170,8 @@ catch (ApiException<GetHip4RecentTradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4RecentTradesError](src/Xarchive0/Errors/GetHip4RecentTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetHip4RecentTradesError&gt;&gt; GetHip4RecentTradesAsResult(GetHip4RecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5123,6 +7222,30 @@ catch (ApiException<GetHip4TradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hip4OutcomesTrades.GetHip4TradesAsResult(new GetHip4TradesRequest { Symbol = "0" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5141,6 +7264,8 @@ catch (ApiException<GetHip4TradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHip4TradesError](src/Xarchive0/Errors/GetHip4TradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetHip4TradesError&gt;&gt; GetHip4TradesAsResult(GetHip4TradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5196,6 +7321,33 @@ catch (ApiException<GetBreadthAboveVwapError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidBreadth.GetBreadthAboveVwapAsResult(new GetBreadthAboveVwapRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5214,6 +7366,8 @@ catch (ApiException<GetBreadthAboveVwapError> ex)
 **OnSuccess**: <code>[ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi](src/Xarchive0/Models/ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetBreadthAboveVwapError](src/Xarchive0/Errors/GetBreadthAboveVwapError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi, GetBreadthAboveVwapError&gt;&gt; GetBreadthAboveVwapAsResult(GetBreadthAboveVwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5265,6 +7419,33 @@ catch (ApiException<GetBreadthAboveVwapCurrentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidBreadth.GetBreadthAboveVwapCurrentAsResult(new GetBreadthAboveVwapCurrentRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5283,6 +7464,8 @@ catch (ApiException<GetBreadthAboveVwapCurrentError> ex)
 **OnSuccess**: <code>[ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi](src/Xarchive0/Models/ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetBreadthAboveVwapCurrentError](src/Xarchive0/Errors/GetBreadthAboveVwapCurrentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi, GetBreadthAboveVwapCurrentError&gt;&gt; GetBreadthAboveVwapCurrentAsResult(GetBreadthAboveVwapCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5342,6 +7525,33 @@ catch (ApiException<GetHyperliquidCandlesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidCandles.GetHyperliquidCandlesAsResult(new GetHyperliquidCandlesRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCandleArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5360,6 +7570,8 @@ catch (ApiException<GetHyperliquidCandlesError> ex)
 **OnSuccess**: <code>[ApiResponseCandleArray](src/Xarchive0/Models/ApiResponseCandleArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidCandlesError](src/Xarchive0/Errors/GetHyperliquidCandlesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCandleArray, GetHyperliquidCandlesError&gt;&gt; GetHyperliquidCandlesAsResult(GetHyperliquidCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5415,6 +7627,33 @@ catch (ApiException<GetHyperliquidCvdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidConvenience.GetHyperliquidCvdAsResult(new GetHyperliquidCvdRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCvdBucketArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5433,6 +7672,8 @@ catch (ApiException<GetHyperliquidCvdError> ex)
 **OnSuccess**: <code>[ApiResponseCvdBucketArray](src/Xarchive0/Models/ApiResponseCvdBucketArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidCvdError](src/Xarchive0/Errors/GetHyperliquidCvdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCvdBucketArray, GetHyperliquidCvdError&gt;&gt; GetHyperliquidCvdAsResult(GetHyperliquidCvdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5484,6 +7725,33 @@ catch (ApiException<GetHyperliquidFreshnessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidConvenience.GetHyperliquidFreshnessAsResult(new GetHyperliquidFreshnessRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinFreshness
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5502,6 +7770,8 @@ catch (ApiException<GetHyperliquidFreshnessError> ex)
 **OnSuccess**: <code>[ApiResponseCoinFreshness](src/Xarchive0/Models/ApiResponseCoinFreshness.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidFreshnessError](src/Xarchive0/Errors/GetHyperliquidFreshnessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinFreshness, GetHyperliquidFreshnessError&gt;&gt; GetHyperliquidFreshnessAsResult(GetHyperliquidFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5551,6 +7821,31 @@ catch (ApiException<GetHyperliquidLiquidationVolumeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidConvenience.GetHyperliquidLiquidationVolumeAsResult(
+    new GetHyperliquidLiquidationVolumeRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationVolumeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5569,6 +7864,8 @@ catch (ApiException<GetHyperliquidLiquidationVolumeError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationVolumeArray](src/Xarchive0/Models/ApiResponseLiquidationVolumeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationVolumeError](src/Xarchive0/Errors/GetHyperliquidLiquidationVolumeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationVolumeArray, GetHyperliquidLiquidationVolumeError&gt;&gt; GetHyperliquidLiquidationVolumeAsResult(GetHyperliquidLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5620,6 +7917,31 @@ catch (ApiException<GetHyperliquidPriceHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidConvenience.GetHyperliquidPriceHistoryAsResult(
+    new GetHyperliquidPriceHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePriceSnapshotArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5638,6 +7960,8 @@ catch (ApiException<GetHyperliquidPriceHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePriceSnapshotArray](src/Xarchive0/Models/ApiResponsePriceSnapshotArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidPriceHistoryError](src/Xarchive0/Errors/GetHyperliquidPriceHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePriceSnapshotArray, GetHyperliquidPriceHistoryError&gt;&gt; GetHyperliquidPriceHistoryAsResult(GetHyperliquidPriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5689,6 +8013,33 @@ catch (ApiException<GetHyperliquidSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidConvenience.GetHyperliquidSummaryAsResult(new GetHyperliquidSummaryRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinSummary
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5707,6 +8058,8 @@ catch (ApiException<GetHyperliquidSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseCoinSummary](src/Xarchive0/Models/ApiResponseCoinSummary.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSummaryError](src/Xarchive0/Errors/GetHyperliquidSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinSummary, GetHyperliquidSummaryError&gt;&gt; GetHyperliquidSummaryAsResult(GetHyperliquidSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5766,6 +8119,37 @@ catch (ApiException<GetHyperliquidFullDepthL2DiffsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidFullDepthL2OrderBook.GetHyperliquidFullDepthL2DiffsAsResult(
+    new GetHyperliquidFullDepthL2DiffsRequest
+    {
+        Symbol = "BTC",
+        Start = 1767225600000L,
+        End = 1767229200000L,
+        Cursor = "1767225600000_1023882395",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL2OrderBookDiffArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5784,6 +8168,8 @@ catch (ApiException<GetHyperliquidFullDepthL2DiffsError> ex)
 **OnSuccess**: <code>[ApiResponseL2OrderBookDiffArray](src/Xarchive0/Models/ApiResponseL2OrderBookDiffArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidFullDepthL2DiffsError](src/Xarchive0/Errors/GetHyperliquidFullDepthL2DiffsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL2OrderBookDiffArray, GetHyperliquidFullDepthL2DiffsError&gt;&gt; GetHyperliquidFullDepthL2DiffsAsResult(GetHyperliquidFullDepthL2DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5833,6 +8219,31 @@ catch (ApiException<GetHyperliquidFullDepthL2HistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidFullDepthL2OrderBook.GetHyperliquidFullDepthL2HistoryAsResult(
+    new GetHyperliquidFullDepthL2HistoryRequest { Symbol = "BTC", Start = 1767225600000L, End = 1767229200000L });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFullDepthL2OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5851,6 +8262,8 @@ catch (ApiException<GetHyperliquidFullDepthL2HistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFullDepthL2OrderBookArray](src/Xarchive0/Models/ApiResponseFullDepthL2OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidFullDepthL2HistoryError](src/Xarchive0/Errors/GetHyperliquidFullDepthL2HistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFullDepthL2OrderBookArray, GetHyperliquidFullDepthL2HistoryError&gt;&gt; GetHyperliquidFullDepthL2HistoryAsResult(GetHyperliquidFullDepthL2HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5900,6 +8313,31 @@ catch (ApiException<GetHyperliquidFullDepthL2OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidFullDepthL2OrderBook.GetHyperliquidFullDepthL2OrderbookAsResult(
+    new GetHyperliquidFullDepthL2OrderbookRequest { Symbol = "BTC", Timestamp = 1767225600000L, Depth = 200 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFullDepthL2OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5918,6 +8356,8 @@ catch (ApiException<GetHyperliquidFullDepthL2OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseFullDepthL2OrderBook](src/Xarchive0/Models/ApiResponseFullDepthL2OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidFullDepthL2OrderbookError](src/Xarchive0/Errors/GetHyperliquidFullDepthL2OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFullDepthL2OrderBook, GetHyperliquidFullDepthL2OrderbookError&gt;&gt; GetHyperliquidFullDepthL2OrderbookAsResult(GetHyperliquidFullDepthL2OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5973,6 +8413,31 @@ catch (ApiException<GetCurrentHyperliquidFundingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidFunding.GetCurrentHyperliquidFundingAsResult(
+    new GetCurrentHyperliquidFundingRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5991,6 +8456,8 @@ catch (ApiException<GetCurrentHyperliquidFundingError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRate](src/Xarchive0/Models/ApiResponseFundingRate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentHyperliquidFundingError](src/Xarchive0/Errors/GetCurrentHyperliquidFundingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRate, GetCurrentHyperliquidFundingError&gt;&gt; GetCurrentHyperliquidFundingAsResult(GetCurrentHyperliquidFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6042,6 +8509,31 @@ catch (ApiException<GetHyperliquidFundingHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidFunding.GetHyperliquidFundingHistoryAsResult(
+    new GetHyperliquidFundingHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRateArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6060,6 +8552,8 @@ catch (ApiException<GetHyperliquidFundingHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRateArray](src/Xarchive0/Models/ApiResponseFundingRateArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidFundingHistoryError](src/Xarchive0/Errors/GetHyperliquidFundingHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRateArray, GetHyperliquidFundingHistoryError&gt;&gt; GetHyperliquidFundingHistoryAsResult(GetHyperliquidFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6115,6 +8609,33 @@ catch (ApiException<GetHyperliquidInstrumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidInstruments.GetHyperliquidInstrumentAsResult(new GetHyperliquidInstrumentRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseInstrument
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6133,6 +8654,8 @@ catch (ApiException<GetHyperliquidInstrumentError> ex)
 **OnSuccess**: <code>[ApiResponseInstrument](src/Xarchive0/Models/ApiResponseInstrument.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidInstrumentError](src/Xarchive0/Errors/GetHyperliquidInstrumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseInstrument, GetHyperliquidInstrumentError&gt;&gt; GetHyperliquidInstrumentAsResult(GetHyperliquidInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6181,6 +8704,30 @@ catch (ApiException<ListHyperliquidInstrumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidInstruments.ListHyperliquidInstrumentsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseInstrumentArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -6189,6 +8736,8 @@ catch (ApiException<ListHyperliquidInstrumentsError> ex)
 **OnSuccess**: <code>[ApiResponseInstrumentArray](src/Xarchive0/Models/ApiResponseInstrumentArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListHyperliquidInstrumentsError](src/Xarchive0/Errors/ListHyperliquidInstrumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseInstrumentArray, ListHyperliquidInstrumentsError&gt;&gt; ListHyperliquidInstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6246,6 +8795,35 @@ catch (ApiException<GetHyperliquidL4DiffsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidL4OrderBook.GetHyperliquidL4DiffsAsResult(new GetHyperliquidL4DiffsRequest
+{
+    Symbol = "BTC",
+    Start = 1767225600000L,
+    End = 1767312000000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidOrderbookL4DiffsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6264,6 +8842,8 @@ catch (ApiException<GetHyperliquidL4DiffsError> ex)
 **OnSuccess**: <code>[V1HyperliquidOrderbookL4DiffsResponse](src/Xarchive0/Models/V1HyperliquidOrderbookL4DiffsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidL4DiffsError](src/Xarchive0/Errors/GetHyperliquidL4DiffsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidOrderbookL4DiffsResponse, GetHyperliquidL4DiffsError&gt;&gt; GetHyperliquidL4DiffsAsResult(GetHyperliquidL4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6317,6 +8897,35 @@ catch (ApiException<GetHyperliquidL4HistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidL4OrderBook.GetHyperliquidL4HistoryAsResult(new GetHyperliquidL4HistoryRequest
+{
+    Symbol = "BTC",
+    Start = 1767225600000L,
+    End = 1767312000000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6335,6 +8944,8 @@ catch (ApiException<GetHyperliquidL4HistoryError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBookArray](src/Xarchive0/Models/ApiResponseL4OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidL4HistoryError](src/Xarchive0/Errors/GetHyperliquidL4HistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBookArray, GetHyperliquidL4HistoryError&gt;&gt; GetHyperliquidL4HistoryAsResult(GetHyperliquidL4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6388,6 +8999,35 @@ catch (ApiException<GetHyperliquidL4OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidL4OrderBook.GetHyperliquidL4OrderbookAsResult(new GetHyperliquidL4OrderbookRequest
+{
+    Symbol = "BTC",
+    Timestamp = 1767225600000L,
+    Depth = 20L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6406,6 +9046,8 @@ catch (ApiException<GetHyperliquidL4OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBook](src/Xarchive0/Models/ApiResponseL4OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidL4OrderbookError](src/Xarchive0/Errors/GetHyperliquidL4OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBook, GetHyperliquidL4OrderbookError&gt;&gt; GetHyperliquidL4OrderbookAsResult(GetHyperliquidL4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6459,6 +9101,31 @@ catch (ApiException<GetHyperliquidLiquidationLevelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidLiquidations.GetHyperliquidLiquidationLevelsAsResult(
+    new GetHyperliquidLiquidationLevelsRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationLevels
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6477,6 +9144,8 @@ catch (ApiException<GetHyperliquidLiquidationLevelsError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationLevels](src/Xarchive0/Models/ApiResponseLiquidationLevels.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationLevelsError](src/Xarchive0/Errors/GetHyperliquidLiquidationLevelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationLevels, GetHyperliquidLiquidationLevelsError&gt;&gt; GetHyperliquidLiquidationLevelsAsResult(GetHyperliquidLiquidationLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6526,6 +9195,31 @@ catch (ApiException<GetHyperliquidLiquidationLevelsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidLiquidations.GetHyperliquidLiquidationLevelsHistoryAsResult(
+    new GetHyperliquidLiquidationLevelsHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationLevelsHistory
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6544,6 +9238,8 @@ catch (ApiException<GetHyperliquidLiquidationLevelsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationLevelsHistory](src/Xarchive0/Models/ApiResponseLiquidationLevelsHistory.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationLevelsHistoryError](src/Xarchive0/Errors/GetHyperliquidLiquidationLevelsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationLevelsHistory, GetHyperliquidLiquidationLevelsHistoryError&gt;&gt; GetHyperliquidLiquidationLevelsHistoryAsResult(GetHyperliquidLiquidationLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6595,6 +9291,31 @@ catch (ApiException<GetHyperliquidLiquidationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidLiquidations.GetHyperliquidLiquidationsAsResult(
+    new GetHyperliquidLiquidationsRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6613,6 +9334,8 @@ catch (ApiException<GetHyperliquidLiquidationsError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationArray](src/Xarchive0/Models/ApiResponseLiquidationArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationsError](src/Xarchive0/Errors/GetHyperliquidLiquidationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationArray, GetHyperliquidLiquidationsError&gt;&gt; GetHyperliquidLiquidationsAsResult(GetHyperliquidLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6662,6 +9385,31 @@ catch (ApiException<GetHyperliquidLiquidationsByUserError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidLiquidations.GetHyperliquidLiquidationsByUserAsResult(
+    new GetHyperliquidLiquidationsByUserRequest { User = "0x84eec0068b37919cc8f13d7454073ac167374cc0" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6680,6 +9428,8 @@ catch (ApiException<GetHyperliquidLiquidationsByUserError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationArray](src/Xarchive0/Models/ApiResponseLiquidationArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidLiquidationsByUserError](src/Xarchive0/Errors/GetHyperliquidLiquidationsByUserError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationArray, GetHyperliquidLiquidationsByUserError&gt;&gt; GetHyperliquidLiquidationsByUserAsResult(GetHyperliquidLiquidationsByUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6733,6 +9483,31 @@ catch (ApiException<GetCurrentHyperliquidOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOpenInterest.GetCurrentHyperliquidOpenInterestAsResult(
+    new GetCurrentHyperliquidOpenInterestRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6751,6 +9526,8 @@ catch (ApiException<GetCurrentHyperliquidOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterest](src/Xarchive0/Models/ApiResponseOpenInterest.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentHyperliquidOpenInterestError](src/Xarchive0/Errors/GetCurrentHyperliquidOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterest, GetCurrentHyperliquidOpenInterestError&gt;&gt; GetCurrentHyperliquidOpenInterestAsResult(GetCurrentHyperliquidOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6802,6 +9579,31 @@ catch (ApiException<GetHyperliquidOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOpenInterest.GetHyperliquidOpenInterestAsResult(
+    new GetHyperliquidOpenInterestRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterestArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6820,6 +9622,8 @@ catch (ApiException<GetHyperliquidOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterestArray](src/Xarchive0/Models/ApiResponseOpenInterestArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidOpenInterestError](src/Xarchive0/Errors/GetHyperliquidOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterestArray, GetHyperliquidOpenInterestError&gt;&gt; GetHyperliquidOpenInterestAsResult(GetHyperliquidOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6877,6 +9681,35 @@ catch (ApiException<GetHyperliquidOrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrderBook.GetHyperliquidOrderbookAsResult(new GetHyperliquidOrderbookRequest
+{
+    Symbol = "BTC",
+    Timestamp = 1704067200000L,
+    Depth = 20,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6895,6 +9728,8 @@ catch (ApiException<GetHyperliquidOrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook](src/Xarchive0/Models/ApiResponseOrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidOrderbookError](src/Xarchive0/Errors/GetHyperliquidOrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook, GetHyperliquidOrderbookError&gt;&gt; GetHyperliquidOrderbookAsResult(GetHyperliquidOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6944,6 +9779,31 @@ catch (ApiException<GetHyperliquidOrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrderBook.GetHyperliquidOrderbookHistoryAsResult(
+    new GetHyperliquidOrderbookHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6962,6 +9822,8 @@ catch (ApiException<GetHyperliquidOrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray](src/Xarchive0/Models/ApiResponseOrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidOrderbookHistoryError](src/Xarchive0/Errors/GetHyperliquidOrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray, GetHyperliquidOrderbookHistoryError&gt;&gt; GetHyperliquidOrderbookHistoryAsResult(GetHyperliquidOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7019,6 +9881,35 @@ catch (ApiException<GetHyperliquidOrderFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrders.GetHyperliquidOrderFlowAsResult(new GetHyperliquidOrderFlowRequest
+{
+    Symbol = "BTC",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidOrdersFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7037,6 +9928,8 @@ catch (ApiException<GetHyperliquidOrderFlowError> ex)
 **OnSuccess**: <code>[V1HyperliquidOrdersFlowResponse](src/Xarchive0/Models/V1HyperliquidOrdersFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidOrderFlowError](src/Xarchive0/Errors/GetHyperliquidOrderFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidOrdersFlowResponse, GetHyperliquidOrderFlowError&gt;&gt; GetHyperliquidOrderFlowAsResult(GetHyperliquidOrderFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7090,6 +9983,35 @@ catch (ApiException<GetHyperliquidOrderHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrders.GetHyperliquidOrderHistoryAsResult(new GetHyperliquidOrderHistoryRequest
+{
+    Symbol = "BTC",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidOrdersHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7108,6 +10030,8 @@ catch (ApiException<GetHyperliquidOrderHistoryError> ex)
 **OnSuccess**: <code>[V1HyperliquidOrdersHistoryResponse](src/Xarchive0/Models/V1HyperliquidOrdersHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidOrderHistoryError](src/Xarchive0/Errors/GetHyperliquidOrderHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidOrdersHistoryResponse, GetHyperliquidOrderHistoryError&gt;&gt; GetHyperliquidOrderHistoryAsResult(GetHyperliquidOrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7161,6 +10085,35 @@ catch (ApiException<GetHyperliquidTpslError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrders.GetHyperliquidTpslAsResult(new GetHyperliquidTpslRequest
+{
+    Symbol = "BTC",
+    Start = 1767225600000L,
+    End = 1767225600000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidOrdersTpslResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7179,6 +10132,8 @@ catch (ApiException<GetHyperliquidTpslError> ex)
 **OnSuccess**: <code>[V1HyperliquidOrdersTpslResponse](src/Xarchive0/Models/V1HyperliquidOrdersTpslResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidTpslError](src/Xarchive0/Errors/GetHyperliquidTpslError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidOrdersTpslResponse, GetHyperliquidTpslError&gt;&gt; GetHyperliquidTpslAsResult(GetHyperliquidTpslRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7230,6 +10185,33 @@ catch (ApiException<GetHyperliquidTriggerLevelsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrders.GetHyperliquidTriggerLevelsAsResult(new GetHyperliquidTriggerLevelsRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTriggerLevels
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7248,6 +10230,8 @@ catch (ApiException<GetHyperliquidTriggerLevelsError> ex)
 **OnSuccess**: <code>[ApiResponseTriggerLevels](src/Xarchive0/Models/ApiResponseTriggerLevels.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidTriggerLevelsError](src/Xarchive0/Errors/GetHyperliquidTriggerLevelsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTriggerLevels, GetHyperliquidTriggerLevelsError&gt;&gt; GetHyperliquidTriggerLevelsAsResult(GetHyperliquidTriggerLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7297,6 +10281,31 @@ catch (ApiException<GetHyperliquidTriggerLevelsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidOrders.GetHyperliquidTriggerLevelsHistoryAsResult(
+    new GetHyperliquidTriggerLevelsHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTriggerLevelsHistory
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7315,6 +10324,8 @@ catch (ApiException<GetHyperliquidTriggerLevelsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseTriggerLevelsHistory](src/Xarchive0/Models/ApiResponseTriggerLevelsHistory.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidTriggerLevelsHistoryError](src/Xarchive0/Errors/GetHyperliquidTriggerLevelsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTriggerLevelsHistory, GetHyperliquidTriggerLevelsHistoryError&gt;&gt; GetHyperliquidTriggerLevelsHistoryAsResult(GetHyperliquidTriggerLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7371,6 +10382,34 @@ catch (ApiException<GetHyperliquidAllPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidAllPositionsAsResult(new GetHyperliquidAllPositionsRequest
+{
+    Hour = 1789999200000L,
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7389,6 +10428,8 @@ catch (ApiException<GetHyperliquidAllPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidAllPositionsError](src/Xarchive0/Errors/GetHyperliquidAllPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetHyperliquidAllPositionsError&gt;&gt; GetHyperliquidAllPositionsAsResult(GetHyperliquidAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7443,6 +10484,36 @@ catch (ApiException<GetHyperliquidMarketPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidMarketPositionsAsResult(
+    new GetHyperliquidMarketPositionsRequest
+    {
+        Symbol = "BTC",
+        Hour = 1789999200000L,
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7461,6 +10532,8 @@ catch (ApiException<GetHyperliquidMarketPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidMarketPositionsError](src/Xarchive0/Errors/GetHyperliquidMarketPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetHyperliquidMarketPositionsError&gt;&gt; GetHyperliquidMarketPositionsAsResult(GetHyperliquidMarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7514,6 +10587,31 @@ catch (ApiException<GetHyperliquidMarketPositionsSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidMarketPositionsSummaryAsResult(
+    new GetHyperliquidMarketPositionsSummaryRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionsSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7532,6 +10630,8 @@ catch (ApiException<GetHyperliquidMarketPositionsSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionsSummaryArray](src/Xarchive0/Models/ApiResponseMarketPositionsSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidMarketPositionsSummaryError](src/Xarchive0/Errors/GetHyperliquidMarketPositionsSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionsSummaryArray, GetHyperliquidMarketPositionsSummaryError&gt;&gt; GetHyperliquidMarketPositionsSummaryAsResult(GetHyperliquidMarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7584,6 +10684,35 @@ catch (ApiException<GetHyperliquidWalletAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidWalletAccountAsResult(
+    new GetHyperliquidWalletAccountRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7602,6 +10731,8 @@ catch (ApiException<GetHyperliquidWalletAccountError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidWalletAccountError](src/Xarchive0/Errors/GetHyperliquidWalletAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetHyperliquidWalletAccountError&gt;&gt; GetHyperliquidWalletAccountAsResult(GetHyperliquidWalletAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7655,6 +10786,35 @@ catch (ApiException<GetHyperliquidWalletAccountHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidWalletAccountHistoryAsResult(
+    new GetHyperliquidWalletAccountHistoryRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7673,6 +10833,8 @@ catch (ApiException<GetHyperliquidWalletAccountHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidWalletAccountHistoryError](src/Xarchive0/Errors/GetHyperliquidWalletAccountHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetHyperliquidWalletAccountHistoryError&gt;&gt; GetHyperliquidWalletAccountHistoryAsResult(GetHyperliquidWalletAccountHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7726,6 +10888,35 @@ catch (ApiException<GetHyperliquidWalletPositionChangesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidWalletPositionChangesAsResult(
+    new GetHyperliquidWalletPositionChangesRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionChangeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7744,6 +10935,8 @@ catch (ApiException<GetHyperliquidWalletPositionChangesError> ex)
 **OnSuccess**: <code>[ApiResponsePositionChangeArray](src/Xarchive0/Models/ApiResponsePositionChangeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidWalletPositionChangesError](src/Xarchive0/Errors/GetHyperliquidWalletPositionChangesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionChangeArray, GetHyperliquidWalletPositionChangesError&gt;&gt; GetHyperliquidWalletPositionChangesAsResult(GetHyperliquidWalletPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7797,6 +10990,35 @@ catch (ApiException<GetHyperliquidWalletPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidWalletPositionsAsResult(
+    new GetHyperliquidWalletPositionsRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWalletPositions
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7815,6 +11037,8 @@ catch (ApiException<GetHyperliquidWalletPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseWalletPositions](src/Xarchive0/Models/ApiResponseWalletPositions.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidWalletPositionsError](src/Xarchive0/Errors/GetHyperliquidWalletPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWalletPositions, GetHyperliquidWalletPositionsError&gt;&gt; GetHyperliquidWalletPositionsAsResult(GetHyperliquidWalletPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7868,6 +11092,35 @@ catch (ApiException<GetHyperliquidWalletPositionsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidPositions.GetHyperliquidWalletPositionsHistoryAsResult(
+    new GetHyperliquidWalletPositionsHistoryRequest
+    {
+        Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7886,6 +11139,8 @@ catch (ApiException<GetHyperliquidWalletPositionsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePositionArray](src/Xarchive0/Models/ApiResponsePositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidWalletPositionsHistoryError](src/Xarchive0/Errors/GetHyperliquidWalletPositionsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionArray, GetHyperliquidWalletPositionsHistoryError&gt;&gt; GetHyperliquidWalletPositionsHistoryAsResult(GetHyperliquidWalletPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7943,6 +11198,33 @@ catch (ApiException<GetHyperliquidTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidTrades.GetHyperliquidTradesAsResult(new GetHyperliquidTradesRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7961,6 +11243,8 @@ catch (ApiException<GetHyperliquidTradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidTradesError](src/Xarchive0/Errors/GetHyperliquidTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetHyperliquidTradesError&gt;&gt; GetHyperliquidTradesAsResult(GetHyperliquidTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8016,6 +11300,33 @@ catch (ApiException<ClassifyHyperliquidWalletsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidWallets.ClassifyHyperliquidWalletsAsResult(new ClassifyHyperliquidWalletsRequest
+{
+    Date = DateTimeOffset.Parse("2026-06-16T00:00:00Z"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWalletClassifyData
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8034,6 +11345,8 @@ catch (ApiException<ClassifyHyperliquidWalletsError> ex)
 **OnSuccess**: <code>[ApiResponseWalletClassifyData](src/Xarchive0/Models/ApiResponseWalletClassifyData.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ClassifyHyperliquidWalletsError](src/Xarchive0/Errors/ClassifyHyperliquidWalletsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWalletClassifyData, ClassifyHyperliquidWalletsError&gt;&gt; ClassifyHyperliquidWalletsAsResult(ClassifyHyperliquidWalletsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8089,6 +11402,33 @@ catch (ApiException<GetHyperliquidSpotFreshnessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotFreshnessAsResult(new GetHyperliquidSpotFreshnessRequest
+{
+    Symbol = "HYPE-USDC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseSpotFreshness
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8107,6 +11447,8 @@ catch (ApiException<GetHyperliquidSpotFreshnessError> ex)
 **OnSuccess**: <code>[ApiResponseSpotFreshness](src/Xarchive0/Models/ApiResponseSpotFreshness.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotFreshnessError](src/Xarchive0/Errors/GetHyperliquidSpotFreshnessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseSpotFreshness, GetHyperliquidSpotFreshnessError&gt;&gt; GetHyperliquidSpotFreshnessAsResult(GetHyperliquidSpotFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8160,6 +11502,35 @@ catch (ApiException<GetHyperliquidSpotL4DiffsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotL4DiffsAsResult(new GetHyperliquidSpotL4DiffsRequest
+{
+    Symbol = "HYPE-USDC",
+    Start = 1704067200000L,
+    End = 1704070800000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidSpotOrderbookL4DiffsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8178,6 +11549,8 @@ catch (ApiException<GetHyperliquidSpotL4DiffsError> ex)
 **OnSuccess**: <code>[V1HyperliquidSpotOrderbookL4DiffsResponse](src/Xarchive0/Models/V1HyperliquidSpotOrderbookL4DiffsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotL4DiffsError](src/Xarchive0/Errors/GetHyperliquidSpotL4DiffsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidSpotOrderbookL4DiffsResponse, GetHyperliquidSpotL4DiffsError&gt;&gt; GetHyperliquidSpotL4DiffsAsResult(GetHyperliquidSpotL4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8231,6 +11604,35 @@ catch (ApiException<GetHyperliquidSpotL4HistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotL4HistoryAsResult(new GetHyperliquidSpotL4HistoryRequest
+{
+    Symbol = "HYPE-USDC",
+    Start = 1704067200000L,
+    End = 1704070800000L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8249,6 +11651,8 @@ catch (ApiException<GetHyperliquidSpotL4HistoryError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBookArray](src/Xarchive0/Models/ApiResponseL4OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotL4HistoryError](src/Xarchive0/Errors/GetHyperliquidSpotL4HistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBookArray, GetHyperliquidSpotL4HistoryError&gt;&gt; GetHyperliquidSpotL4HistoryAsResult(GetHyperliquidSpotL4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8302,6 +11706,35 @@ catch (ApiException<GetHyperliquidSpotL4OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotL4OrderbookAsResult(new GetHyperliquidSpotL4OrderbookRequest
+{
+    Symbol = "HYPE-USDC",
+    Timestamp = 1767225600000L,
+    Depth = 20L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL4OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8320,6 +11753,8 @@ catch (ApiException<GetHyperliquidSpotL4OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseL4OrderBook](src/Xarchive0/Models/ApiResponseL4OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotL4OrderbookError](src/Xarchive0/Errors/GetHyperliquidSpotL4OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL4OrderBook, GetHyperliquidSpotL4OrderbookError&gt;&gt; GetHyperliquidSpotL4OrderbookAsResult(GetHyperliquidSpotL4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8373,6 +11808,31 @@ catch (ApiException<GetHyperliquidSpotOrderHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotOrderHistoryAsResult(
+    new GetHyperliquidSpotOrderHistoryRequest { Symbol = "HYPE-USDC", Start = 1767225600000L, End = 1767225600000L });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V1HyperliquidSpotOrdersHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8391,6 +11851,8 @@ catch (ApiException<GetHyperliquidSpotOrderHistoryError> ex)
 **OnSuccess**: <code>[V1HyperliquidSpotOrdersHistoryResponse](src/Xarchive0/Models/V1HyperliquidSpotOrdersHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotOrderHistoryError](src/Xarchive0/Errors/GetHyperliquidSpotOrderHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V1HyperliquidSpotOrdersHistoryResponse, GetHyperliquidSpotOrderHistoryError&gt;&gt; GetHyperliquidSpotOrderHistoryAsResult(GetHyperliquidSpotOrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8443,6 +11905,34 @@ catch (ApiException<GetHyperliquidSpotOrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotOrderbookAsResult(new GetHyperliquidSpotOrderbookRequest
+{
+    Symbol = "HYPE-USDC",
+    Depth = 20,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8461,6 +11951,8 @@ catch (ApiException<GetHyperliquidSpotOrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook](src/Xarchive0/Models/ApiResponseOrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotOrderbookError](src/Xarchive0/Errors/GetHyperliquidSpotOrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook, GetHyperliquidSpotOrderbookError&gt;&gt; GetHyperliquidSpotOrderbookAsResult(GetHyperliquidSpotOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8512,6 +12004,33 @@ catch (ApiException<GetHyperliquidSpotPairError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotPairAsResult(new GetHyperliquidSpotPairRequest
+{
+    Symbol = "HYPE-USDC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseSpotPair
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8530,6 +12049,8 @@ catch (ApiException<GetHyperliquidSpotPairError> ex)
 **OnSuccess**: <code>[ApiResponseSpotPair](src/Xarchive0/Models/ApiResponseSpotPair.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotPairError](src/Xarchive0/Errors/GetHyperliquidSpotPairError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseSpotPair, GetHyperliquidSpotPairError&gt;&gt; GetHyperliquidSpotPairAsResult(GetHyperliquidSpotPairRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8578,6 +12099,30 @@ catch (ApiException<GetHyperliquidSpotPairsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotPairsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseSpotPairArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -8586,6 +12131,8 @@ catch (ApiException<GetHyperliquidSpotPairsError> ex)
 **OnSuccess**: <code>[ApiResponseSpotPairArray](src/Xarchive0/Models/ApiResponseSpotPairArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotPairsError](src/Xarchive0/Errors/GetHyperliquidSpotPairsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseSpotPairArray, GetHyperliquidSpotPairsError&gt;&gt; GetHyperliquidSpotPairsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8637,6 +12184,33 @@ catch (ApiException<GetHyperliquidSpotTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotTradesAsResult(new GetHyperliquidSpotTradesRequest
+{
+    Symbol = "HYPE-USDC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8655,6 +12229,8 @@ catch (ApiException<GetHyperliquidSpotTradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotTradesError](src/Xarchive0/Errors/GetHyperliquidSpotTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetHyperliquidSpotTradesError&gt;&gt; GetHyperliquidSpotTradesAsResult(GetHyperliquidSpotTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8706,6 +12282,33 @@ catch (ApiException<GetHyperliquidSpotTwapError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotTwapAsResult(new GetHyperliquidSpotTwapRequest
+{
+    Symbol = "HYPE-USDC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseSpotTwapArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8724,6 +12327,8 @@ catch (ApiException<GetHyperliquidSpotTwapError> ex)
 **OnSuccess**: <code>[ApiResponseSpotTwapArray](src/Xarchive0/Models/ApiResponseSpotTwapArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotTwapError](src/Xarchive0/Errors/GetHyperliquidSpotTwapError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseSpotTwapArray, GetHyperliquidSpotTwapError&gt;&gt; GetHyperliquidSpotTwapAsResult(GetHyperliquidSpotTwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8775,6 +12380,33 @@ catch (ApiException<GetHyperliquidSpotUserTwapError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetHyperliquidSpotUserTwapAsResult(new GetHyperliquidSpotUserTwapRequest
+{
+    User = "0x0000000000000000000000000000000000000000",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseSpotTwapArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8793,6 +12425,8 @@ catch (ApiException<GetHyperliquidSpotUserTwapError> ex)
 **OnSuccess**: <code>[ApiResponseSpotTwapArray](src/Xarchive0/Models/ApiResponseSpotTwapArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotUserTwapError](src/Xarchive0/Errors/GetHyperliquidSpotUserTwapError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseSpotTwapArray, GetHyperliquidSpotUserTwapError&gt;&gt; GetHyperliquidSpotUserTwapAsResult(GetHyperliquidSpotUserTwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8844,6 +12478,33 @@ catch (ApiException<GetSpotTradesRecentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpot.GetSpotTradesRecentAsResult(new GetSpotTradesRecentRequest
+{
+    Symbol = "HYPE-USDC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8862,6 +12523,8 @@ catch (ApiException<GetSpotTradesRecentError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetSpotTradesRecentError](src/Xarchive0/Errors/GetSpotTradesRecentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetSpotTradesRecentError&gt;&gt; GetSpotTradesRecentAsResult(GetSpotTradesRecentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8921,6 +12584,33 @@ catch (ApiException<GetSpotCandlesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpotCandles.GetSpotCandlesAsResult(new GetSpotCandlesRequest
+{
+    Symbol = "PURR-USDC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCandleArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8939,6 +12629,8 @@ catch (ApiException<GetSpotCandlesError> ex)
 **OnSuccess**: <code>[ApiResponseCandleArray](src/Xarchive0/Models/ApiResponseCandleArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetSpotCandlesError](src/Xarchive0/Errors/GetSpotCandlesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCandleArray, GetSpotCandlesError&gt;&gt; GetSpotCandlesAsResult(GetSpotCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8992,6 +12684,31 @@ catch (ApiException<GetHyperliquidSpotOrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HyperliquidSpotOrderBook.GetHyperliquidSpotOrderbookHistoryAsResult(
+    new GetHyperliquidSpotOrderbookHistoryRequest { Symbol = "HYPE-USDC", Depth = 20 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9010,6 +12727,8 @@ catch (ApiException<GetHyperliquidSpotOrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray](src/Xarchive0/Models/ApiResponseOrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetHyperliquidSpotOrderbookHistoryError](src/Xarchive0/Errors/GetHyperliquidSpotOrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray, GetHyperliquidSpotOrderbookHistoryError&gt;&gt; GetHyperliquidSpotOrderbookHistoryAsResult(GetHyperliquidSpotOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9064,6 +12783,30 @@ catch (ApiException<GetCurrentFundingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetCurrentFundingAsResult(new GetCurrentFundingRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9082,6 +12825,8 @@ catch (ApiException<GetCurrentFundingError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRate](src/Xarchive0/Models/ApiResponseFundingRate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentFundingError](src/Xarchive0/Errors/GetCurrentFundingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRate, GetCurrentFundingError&gt;&gt; GetCurrentFundingAsResult(GetCurrentFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9132,6 +12877,30 @@ catch (ApiException<GetCurrentOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetCurrentOpenInterestAsResult(new GetCurrentOpenInterestRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9150,6 +12919,8 @@ catch (ApiException<GetCurrentOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterest](src/Xarchive0/Models/ApiResponseOpenInterest.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentOpenInterestError](src/Xarchive0/Errors/GetCurrentOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterest, GetCurrentOpenInterestError&gt;&gt; GetCurrentOpenInterestAsResult(GetCurrentOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9200,6 +12971,30 @@ catch (ApiException<GetFundingHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetFundingHistoryAsResult(new GetFundingHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRateArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9218,6 +13013,8 @@ catch (ApiException<GetFundingHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRateArray](src/Xarchive0/Models/ApiResponseFundingRateArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetFundingHistoryError](src/Xarchive0/Errors/GetFundingHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRateArray, GetFundingHistoryError&gt;&gt; GetFundingHistoryAsResult(GetFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9268,6 +13065,30 @@ catch (ApiException<GetInstrumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetInstrumentAsResult(new GetInstrumentRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseInstrument
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9286,6 +13107,8 @@ catch (ApiException<GetInstrumentError> ex)
 **OnSuccess**: <code>[ApiResponseInstrument](src/Xarchive0/Models/ApiResponseInstrument.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetInstrumentError](src/Xarchive0/Errors/GetInstrumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseInstrument, GetInstrumentError&gt;&gt; GetInstrumentAsResult(GetInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9336,6 +13159,30 @@ catch (ApiException<GetOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetOpenInterestAsResult(new GetOpenInterestRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterestArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9354,6 +13201,8 @@ catch (ApiException<GetOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterestArray](src/Xarchive0/Models/ApiResponseOpenInterestArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetOpenInterestError](src/Xarchive0/Errors/GetOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterestArray, GetOpenInterestError&gt;&gt; GetOpenInterestAsResult(GetOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9409,6 +13258,35 @@ catch (ApiException<GetOrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetOrderbookAsResult(new GetOrderbookRequest
+{
+    Symbol = "BTC",
+    Timestamp = 1704067200000L,
+    Depth = 20,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9427,6 +13305,8 @@ catch (ApiException<GetOrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook](src/Xarchive0/Models/ApiResponseOrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetOrderbookError](src/Xarchive0/Errors/GetOrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook, GetOrderbookError&gt;&gt; GetOrderbookAsResult(GetOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9477,6 +13357,30 @@ catch (ApiException<GetOrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetOrderbookHistoryAsResult(new GetOrderbookHistoryRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9495,6 +13399,8 @@ catch (ApiException<GetOrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray](src/Xarchive0/Models/ApiResponseOrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetOrderbookHistoryError](src/Xarchive0/Errors/GetOrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray, GetOrderbookHistoryError&gt;&gt; GetOrderbookHistoryAsResult(GetOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9547,6 +13453,30 @@ catch (ApiException<GetTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetTradesAsResult(new GetTradesRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9565,6 +13495,8 @@ catch (ApiException<GetTradesError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetTradesError](src/Xarchive0/Errors/GetTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetTradesError&gt;&gt; GetTradesAsResult(GetTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9615,6 +13547,30 @@ catch (ApiException<GetTradesCursorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.GetTradesCursorAsResult(new GetTradesCursorRequest { Symbol = "BTC" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9633,6 +13589,8 @@ catch (ApiException<GetTradesCursorError> ex)
 **OnSuccess**: <code>[ApiResponseTradeArray](src/Xarchive0/Models/ApiResponseTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetTradesCursorError](src/Xarchive0/Errors/GetTradesCursorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseTradeArray, GetTradesCursorError&gt;&gt; GetTradesCursorAsResult(GetTradesCursorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9683,6 +13641,30 @@ catch (ApiException<ListInstrumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Legacy.ListInstrumentsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseInstrumentArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -9691,6 +13673,8 @@ catch (ApiException<ListInstrumentsError> ex)
 **OnSuccess**: <code>[ApiResponseInstrumentArray](src/Xarchive0/Models/ApiResponseInstrumentArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListInstrumentsError](src/Xarchive0/Errors/ListInstrumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseInstrumentArray, ListInstrumentsError&gt;&gt; ListInstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9747,6 +13731,30 @@ catch (ApiException<GetLighterCandlesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterCandles.GetLighterCandlesAsResult(new GetLighterCandlesRequest { Symbol = "ETH" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCandleArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9765,6 +13773,8 @@ catch (ApiException<GetLighterCandlesError> ex)
 **OnSuccess**: <code>[ApiResponseCandleArray](src/Xarchive0/Models/ApiResponseCandleArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterCandlesError](src/Xarchive0/Errors/GetLighterCandlesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCandleArray, GetLighterCandlesError&gt;&gt; GetLighterCandlesAsResult(GetLighterCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9820,6 +13830,33 @@ catch (ApiException<GetLighterFreshnessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterConvenience.GetLighterFreshnessAsResult(new GetLighterFreshnessRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinFreshness
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9838,6 +13875,8 @@ catch (ApiException<GetLighterFreshnessError> ex)
 **OnSuccess**: <code>[ApiResponseCoinFreshness](src/Xarchive0/Models/ApiResponseCoinFreshness.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterFreshnessError](src/Xarchive0/Errors/GetLighterFreshnessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinFreshness, GetLighterFreshnessError&gt;&gt; GetLighterFreshnessAsResult(GetLighterFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9889,6 +13928,33 @@ catch (ApiException<GetLighterPriceHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterConvenience.GetLighterPriceHistoryAsResult(new GetLighterPriceHistoryRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePriceSnapshotArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9907,6 +13973,8 @@ catch (ApiException<GetLighterPriceHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePriceSnapshotArray](src/Xarchive0/Models/ApiResponsePriceSnapshotArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterPriceHistoryError](src/Xarchive0/Errors/GetLighterPriceHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePriceSnapshotArray, GetLighterPriceHistoryError&gt;&gt; GetLighterPriceHistoryAsResult(GetLighterPriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9955,6 +14023,30 @@ catch (ApiException<GetLighterSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterConvenience.GetLighterSummaryAsResult(new GetLighterSummaryRequest { Symbol = "ETH" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinSummary
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9973,6 +14065,8 @@ catch (ApiException<GetLighterSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseCoinSummary](src/Xarchive0/Models/ApiResponseCoinSummary.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterSummaryError](src/Xarchive0/Errors/GetLighterSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinSummary, GetLighterSummaryError&gt;&gt; GetLighterSummaryAsResult(GetLighterSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10028,6 +14122,33 @@ catch (ApiException<GetCurrentLighterFundingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterFunding.GetCurrentLighterFundingAsResult(new GetCurrentLighterFundingRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10046,6 +14167,8 @@ catch (ApiException<GetCurrentLighterFundingError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRate](src/Xarchive0/Models/ApiResponseFundingRate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentLighterFundingError](src/Xarchive0/Errors/GetCurrentLighterFundingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRate, GetCurrentLighterFundingError&gt;&gt; GetCurrentLighterFundingAsResult(GetCurrentLighterFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10097,6 +14220,33 @@ catch (ApiException<GetLighterFundingHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterFunding.GetLighterFundingHistoryAsResult(new GetLighterFundingHistoryRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRateArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10115,6 +14265,8 @@ catch (ApiException<GetLighterFundingHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRateArray](src/Xarchive0/Models/ApiResponseFundingRateArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterFundingHistoryError](src/Xarchive0/Errors/GetLighterFundingHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRateArray, GetLighterFundingHistoryError&gt;&gt; GetLighterFundingHistoryAsResult(GetLighterFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10170,6 +14322,33 @@ catch (ApiException<GetLighterInstrumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterInstruments.GetLighterInstrumentAsResult(new GetLighterInstrumentRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterInstrument
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10188,6 +14367,8 @@ catch (ApiException<GetLighterInstrumentError> ex)
 **OnSuccess**: <code>[ApiResponseLighterInstrument](src/Xarchive0/Models/ApiResponseLighterInstrument.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterInstrumentError](src/Xarchive0/Errors/GetLighterInstrumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterInstrument, GetLighterInstrumentError&gt;&gt; GetLighterInstrumentAsResult(GetLighterInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10236,6 +14417,30 @@ catch (ApiException<ListLighterInstrumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterInstruments.ListLighterInstrumentsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterInstrumentArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -10244,6 +14449,8 @@ catch (ApiException<ListLighterInstrumentsError> ex)
 **OnSuccess**: <code>[ApiResponseLighterInstrumentArray](src/Xarchive0/Models/ApiResponseLighterInstrumentArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListLighterInstrumentsError](src/Xarchive0/Errors/ListLighterInstrumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterInstrumentArray, ListLighterInstrumentsError&gt;&gt; ListLighterInstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10302,6 +14509,36 @@ catch (ApiException<GetLighterL3OrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterL3OrderBook.GetLighterL3OrderbookAsResult(new GetLighterL3OrderbookRequest
+{
+    Symbol = "ETH",
+    Timestamp = 1773273600000L,
+    Account = 281474976710654L,
+    Depth = 50L,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL3OrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10320,6 +14557,8 @@ catch (ApiException<GetLighterL3OrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseL3OrderBook](src/Xarchive0/Models/ApiResponseL3OrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterL3OrderbookError](src/Xarchive0/Errors/GetLighterL3OrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL3OrderBook, GetLighterL3OrderbookError&gt;&gt; GetLighterL3OrderbookAsResult(GetLighterL3OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10374,6 +14613,37 @@ catch (ApiException<GetLighterL3OrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterL3OrderBook.GetLighterL3OrderbookHistoryAsResult(
+    new GetLighterL3OrderbookHistoryRequest
+    {
+        Symbol = "ETH",
+        Start = 1773273600000L,
+        End = 1773273900000L,
+        Account = 281474976710654L,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseL3OrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10392,6 +14662,8 @@ catch (ApiException<GetLighterL3OrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseL3OrderBookArray](src/Xarchive0/Models/ApiResponseL3OrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterL3OrderbookHistoryError](src/Xarchive0/Errors/GetLighterL3OrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseL3OrderBookArray, GetLighterL3OrderbookHistoryError&gt;&gt; GetLighterL3OrderbookHistoryAsResult(GetLighterL3OrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10447,6 +14719,33 @@ catch (ApiException<GetLighterLiquidationVolumeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterLiquidations.GetLighterLiquidationVolumeAsResult(new GetLighterLiquidationVolumeRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLiquidationVolumeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10465,6 +14764,8 @@ catch (ApiException<GetLighterLiquidationVolumeError> ex)
 **OnSuccess**: <code>[ApiResponseLiquidationVolumeArray](src/Xarchive0/Models/ApiResponseLiquidationVolumeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterLiquidationVolumeError](src/Xarchive0/Errors/GetLighterLiquidationVolumeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLiquidationVolumeArray, GetLighterLiquidationVolumeError&gt;&gt; GetLighterLiquidationVolumeAsResult(GetLighterLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10516,6 +14817,33 @@ catch (ApiException<GetLighterLiquidationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterLiquidations.GetLighterLiquidationsAsResult(new GetLighterLiquidationsRequest
+{
+    Symbol = "BTC",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterLiquidationArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10534,6 +14862,8 @@ catch (ApiException<GetLighterLiquidationsError> ex)
 **OnSuccess**: <code>[ApiResponseLighterLiquidationArray](src/Xarchive0/Models/ApiResponseLighterLiquidationArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterLiquidationsError](src/Xarchive0/Errors/GetLighterLiquidationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterLiquidationArray, GetLighterLiquidationsError&gt;&gt; GetLighterLiquidationsAsResult(GetLighterLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10587,6 +14917,31 @@ catch (ApiException<GetCurrentLighterOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOpenInterest.GetCurrentLighterOpenInterestAsResult(
+    new GetCurrentLighterOpenInterestRequest { Symbol = "ETH" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10605,6 +14960,8 @@ catch (ApiException<GetCurrentLighterOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterest](src/Xarchive0/Models/ApiResponseOpenInterest.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentLighterOpenInterestError](src/Xarchive0/Errors/GetCurrentLighterOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterest, GetCurrentLighterOpenInterestError&gt;&gt; GetCurrentLighterOpenInterestAsResult(GetCurrentLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10656,6 +15013,33 @@ catch (ApiException<GetLighterOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOpenInterest.GetLighterOpenInterestAsResult(new GetLighterOpenInterestRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterestArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10674,6 +15058,8 @@ catch (ApiException<GetLighterOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterestArray](src/Xarchive0/Models/ApiResponseOpenInterestArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterOpenInterestError](src/Xarchive0/Errors/GetLighterOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterestArray, GetLighterOpenInterestError&gt;&gt; GetLighterOpenInterestAsResult(GetLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10731,6 +15117,35 @@ catch (ApiException<GetLighterOrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOrderBook.GetLighterOrderbookAsResult(new GetLighterOrderbookRequest
+{
+    Symbol = "ETH",
+    Timestamp = 1704067200000L,
+    Depth = 20,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10749,6 +15164,8 @@ catch (ApiException<GetLighterOrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook](src/Xarchive0/Models/ApiResponseOrderBook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterOrderbookError](src/Xarchive0/Errors/GetLighterOrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook, GetLighterOrderbookError&gt;&gt; GetLighterOrderbookAsResult(GetLighterOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10807,6 +15224,33 @@ catch (ApiException<GetLighterOrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOrderBook.GetLighterOrderbookHistoryAsResult(new GetLighterOrderbookHistoryRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10825,6 +15269,8 @@ catch (ApiException<GetLighterOrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray](src/Xarchive0/Models/ApiResponseOrderBookArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterOrderbookHistoryError](src/Xarchive0/Errors/GetLighterOrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray, GetLighterOrderbookHistoryError&gt;&gt; GetLighterOrderbookHistoryAsResult(GetLighterOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10882,6 +15328,35 @@ catch (ApiException<GetLighterAccountPositionChangesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAccountPositionChangesAsResult(
+    new GetLighterAccountPositionChangesRequest
+    {
+        AccountIndex = "513030",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionChangeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10900,6 +15375,8 @@ catch (ApiException<GetLighterAccountPositionChangesError> ex)
 **OnSuccess**: <code>[ApiResponsePositionChangeArray](src/Xarchive0/Models/ApiResponsePositionChangeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAccountPositionChangesError](src/Xarchive0/Errors/GetLighterAccountPositionChangesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionChangeArray, GetLighterAccountPositionChangesError&gt;&gt; GetLighterAccountPositionChangesAsResult(GetLighterAccountPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10952,6 +15429,34 @@ catch (ApiException<GetLighterAccountPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAccountPositionsAsResult(new GetLighterAccountPositionsRequest
+{
+    AccountIndex = "513030",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWalletPositions
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10970,6 +15475,8 @@ catch (ApiException<GetLighterAccountPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseWalletPositions](src/Xarchive0/Models/ApiResponseWalletPositions.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAccountPositionsError](src/Xarchive0/Errors/GetLighterAccountPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWalletPositions, GetLighterAccountPositionsError&gt;&gt; GetLighterAccountPositionsAsResult(GetLighterAccountPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11023,6 +15530,35 @@ catch (ApiException<GetLighterAccountPositionsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAccountPositionsHistoryAsResult(
+    new GetLighterAccountPositionsHistoryRequest
+    {
+        AccountIndex = "513030",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11041,6 +15577,8 @@ catch (ApiException<GetLighterAccountPositionsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePositionArray](src/Xarchive0/Models/ApiResponsePositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAccountPositionsHistoryError](src/Xarchive0/Errors/GetLighterAccountPositionsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionArray, GetLighterAccountPositionsHistoryError&gt;&gt; GetLighterAccountPositionsHistoryAsResult(GetLighterAccountPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11093,6 +15631,34 @@ catch (ApiException<GetLighterAccountSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAccountSummaryAsResult(new GetLighterAccountSummaryRequest
+{
+    AccountIndex = "513030",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11111,6 +15677,8 @@ catch (ApiException<GetLighterAccountSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAccountSummaryError](src/Xarchive0/Errors/GetLighterAccountSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetLighterAccountSummaryError&gt;&gt; GetLighterAccountSummaryAsResult(GetLighterAccountSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11164,6 +15732,35 @@ catch (ApiException<GetLighterAccountSummaryHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAccountSummaryHistoryAsResult(
+    new GetLighterAccountSummaryHistoryRequest
+    {
+        AccountIndex = "513030",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11182,6 +15779,8 @@ catch (ApiException<GetLighterAccountSummaryHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAccountSummaryHistoryError](src/Xarchive0/Errors/GetLighterAccountSummaryHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetLighterAccountSummaryHistoryError&gt;&gt; GetLighterAccountSummaryHistoryAsResult(GetLighterAccountSummaryHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11234,6 +15833,34 @@ catch (ApiException<GetLighterAccountsByL1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAccountsByL1AsResult(new GetLighterAccountsByL1Request
+{
+    L1Address = "0x31ca8395cf837de08b24da3f660e77761dfb974b",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterL1Accounts
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11252,6 +15879,8 @@ catch (ApiException<GetLighterAccountsByL1Error> ex)
 **OnSuccess**: <code>[ApiResponseLighterL1Accounts](src/Xarchive0/Models/ApiResponseLighterL1Accounts.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAccountsByL1Error](src/Xarchive0/Errors/GetLighterAccountsByL1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterL1Accounts, GetLighterAccountsByL1Error&gt;&gt; GetLighterAccountsByL1AsResult(GetLighterAccountsByL1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11304,6 +15933,34 @@ catch (ApiException<GetLighterAllPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterAllPositionsAsResult(new GetLighterAllPositionsRequest
+{
+    Hour = 1789999200000L,
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11322,6 +15979,8 @@ catch (ApiException<GetLighterAllPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterAllPositionsError](src/Xarchive0/Errors/GetLighterAllPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetLighterAllPositionsError&gt;&gt; GetLighterAllPositionsAsResult(GetLighterAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11375,6 +16034,35 @@ catch (ApiException<GetLighterMarketPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterMarketPositionsAsResult(new GetLighterMarketPositionsRequest
+{
+    Symbol = "BTC",
+    Hour = 1789999200000L,
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11393,6 +16081,8 @@ catch (ApiException<GetLighterMarketPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterMarketPositionsError](src/Xarchive0/Errors/GetLighterMarketPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetLighterMarketPositionsError&gt;&gt; GetLighterMarketPositionsAsResult(GetLighterMarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11442,6 +16132,31 @@ catch (ApiException<GetLighterMarketPositionsSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterPositions.GetLighterMarketPositionsSummaryAsResult(
+    new GetLighterMarketPositionsSummaryRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionsSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11460,6 +16175,8 @@ catch (ApiException<GetLighterMarketPositionsSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionsSummaryArray](src/Xarchive0/Models/ApiResponseMarketPositionsSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterMarketPositionsSummaryError](src/Xarchive0/Errors/GetLighterMarketPositionsSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionsSummaryArray, GetLighterMarketPositionsSummaryError&gt;&gt; GetLighterMarketPositionsSummaryAsResult(GetLighterMarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11515,6 +16232,33 @@ catch (ApiException<GetLighterRecentTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterTrades.GetLighterRecentTradesAsResult(new GetLighterRecentTradesRequest
+{
+    Symbol = "ETH",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterTradeArray0XArchiveLighterTradesApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11533,6 +16277,8 @@ catch (ApiException<GetLighterRecentTradesError> ex)
 **OnSuccess**: <code>[ApiResponseLighterTradeArray0XArchiveLighterTradesApi](src/Xarchive0/Models/ApiResponseLighterTradeArray0XArchiveLighterTradesApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterRecentTradesError](src/Xarchive0/Errors/GetLighterRecentTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterTradeArray0XArchiveLighterTradesApi, GetLighterRecentTradesError&gt;&gt; GetLighterRecentTradesAsResult(GetLighterRecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11583,6 +16329,30 @@ catch (ApiException<GetLighterTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterTrades.GetLighterTradesAsResult(new GetLighterTradesRequest { Symbol = "ETH" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterTradeArray0XArchiveLighterTradesApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11601,6 +16371,8 @@ catch (ApiException<GetLighterTradesError> ex)
 **OnSuccess**: <code>[ApiResponseLighterTradeArray0XArchiveLighterTradesApi](src/Xarchive0/Models/ApiResponseLighterTradeArray0XArchiveLighterTradesApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetLighterTradesError](src/Xarchive0/Errors/GetLighterTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterTradeArray0XArchiveLighterTradesApi, GetLighterTradesError&gt;&gt; GetLighterTradesAsResult(GetLighterTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11661,6 +16433,34 @@ catch (ApiException<GetRhLighterCandlesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainCandles.GetRhLighterCandlesAsResult(new GetRhLighterCandlesRequest
+{
+    Symbol = "BTC",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11679,6 +16479,8 @@ catch (ApiException<GetRhLighterCandlesError> ex)
 **OnSuccess**: <code>[ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi](src/Xarchive0/Models/ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterCandlesError](src/Xarchive0/Errors/GetRhLighterCandlesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi, GetRhLighterCandlesError&gt;&gt; GetRhLighterCandlesAsResult(GetRhLighterCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11732,6 +16534,31 @@ catch (ApiException<GetRhLighterFreshnessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainConvenience.GetRhLighterFreshnessAsResult(
+    new GetRhLighterFreshnessRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11750,6 +16577,8 @@ catch (ApiException<GetRhLighterFreshnessError> ex)
 **OnSuccess**: <code>[ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi](src/Xarchive0/Models/ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterFreshnessError](src/Xarchive0/Errors/GetRhLighterFreshnessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinFreshness0XArchiveLighterOnRobinhoodChainConvenienceApi, GetRhLighterFreshnessError&gt;&gt; GetRhLighterFreshnessAsResult(GetRhLighterFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11799,6 +16628,31 @@ catch (ApiException<GetRhLighterPriceHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainConvenience.GetRhLighterPriceHistoryAsResult(
+    new GetRhLighterPriceHistoryRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11817,6 +16671,8 @@ catch (ApiException<GetRhLighterPriceHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi](src/Xarchive0/Models/ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterPriceHistoryError](src/Xarchive0/Errors/GetRhLighterPriceHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePriceSnapshotArray0XArchiveLighterOnRobinhoodChainConvenienceApi, GetRhLighterPriceHistoryError&gt;&gt; GetRhLighterPriceHistoryAsResult(GetRhLighterPriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11869,6 +16725,34 @@ catch (ApiException<GetRhLighterSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainConvenience.GetRhLighterSummaryAsResult(new GetRhLighterSummaryRequest
+{
+    Symbol = "BTC",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11887,6 +16771,8 @@ catch (ApiException<GetRhLighterSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi](src/Xarchive0/Models/ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterSummaryError](src/Xarchive0/Errors/GetRhLighterSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseCoinSummary0XArchiveLighterOnRobinhoodChainConvenienceApi, GetRhLighterSummaryError&gt;&gt; GetRhLighterSummaryAsResult(GetRhLighterSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11940,6 +16826,31 @@ catch (ApiException<GetCurrentRhLighterFundingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainFunding.GetCurrentRhLighterFundingAsResult(
+    new GetCurrentRhLighterFundingRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11958,6 +16869,8 @@ catch (ApiException<GetCurrentRhLighterFundingError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi](src/Xarchive0/Models/ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentRhLighterFundingError](src/Xarchive0/Errors/GetCurrentRhLighterFundingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi, GetCurrentRhLighterFundingError&gt;&gt; GetCurrentRhLighterFundingAsResult(GetCurrentRhLighterFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12007,6 +16920,31 @@ catch (ApiException<GetRhLighterFundingHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainFunding.GetRhLighterFundingHistoryAsResult(
+    new GetRhLighterFundingHistoryRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12025,6 +16963,8 @@ catch (ApiException<GetRhLighterFundingHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi](src/Xarchive0/Models/ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterFundingHistoryError](src/Xarchive0/Errors/GetRhLighterFundingHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi, GetRhLighterFundingHistoryError&gt;&gt; GetRhLighterFundingHistoryAsResult(GetRhLighterFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12078,6 +17018,31 @@ catch (ApiException<GetRhLighterInstrumentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainInstruments.GetRhLighterInstrumentAsResult(
+    new GetRhLighterInstrumentRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterInstrument0XArchiveLighterOnRobinhoodChainInstrumentsApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12096,6 +17061,8 @@ catch (ApiException<GetRhLighterInstrumentError> ex)
 **OnSuccess**: <code>[ApiResponseLighterInstrument0XArchiveLighterOnRobinhoodChainInstrumentsApi](src/Xarchive0/Models/ApiResponseLighterInstrument0XArchiveLighterOnRobinhoodChainInstrumentsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterInstrumentError](src/Xarchive0/Errors/GetRhLighterInstrumentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterInstrument0XArchiveLighterOnRobinhoodChainInstrumentsApi, GetRhLighterInstrumentError&gt;&gt; GetRhLighterInstrumentAsResult(GetRhLighterInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12145,6 +17112,31 @@ catch (ApiException<ListRhLighterInstrumentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainInstruments.ListRhLighterInstrumentsAsResult(
+    new ListRhLighterInstrumentsRequest { XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterInstrumentArray0XArchiveLighterOnRobinhoodChainInstrumentsApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12163,6 +17155,8 @@ catch (ApiException<ListRhLighterInstrumentsError> ex)
 **OnSuccess**: <code>[ApiResponseLighterInstrumentArray0XArchiveLighterOnRobinhoodChainInstrumentsApi](src/Xarchive0/Models/ApiResponseLighterInstrumentArray0XArchiveLighterOnRobinhoodChainInstrumentsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListRhLighterInstrumentsError](src/Xarchive0/Errors/ListRhLighterInstrumentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterInstrumentArray0XArchiveLighterOnRobinhoodChainInstrumentsApi, ListRhLighterInstrumentsError&gt;&gt; ListRhLighterInstrumentsAsResult(ListRhLighterInstrumentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12216,6 +17210,31 @@ catch (ApiException<GetRhLighterLiquidationVolumeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainLiquidations.GetRhLighterLiquidationVolumeAsResult(
+    new GetRhLighterLiquidationVolumeRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterLiquidationVolumeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12234,6 +17253,8 @@ catch (ApiException<GetRhLighterLiquidationVolumeError> ex)
 **OnSuccess**: <code>[ApiResponseLighterLiquidationVolumeArray](src/Xarchive0/Models/ApiResponseLighterLiquidationVolumeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterLiquidationVolumeError](src/Xarchive0/Errors/GetRhLighterLiquidationVolumeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterLiquidationVolumeArray, GetRhLighterLiquidationVolumeError&gt;&gt; GetRhLighterLiquidationVolumeAsResult(GetRhLighterLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12283,6 +17304,31 @@ catch (ApiException<GetRhLighterLiquidationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainLiquidations.GetRhLighterLiquidationsAsResult(
+    new GetRhLighterLiquidationsRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12301,6 +17347,8 @@ catch (ApiException<GetRhLighterLiquidationsError> ex)
 **OnSuccess**: <code>[ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi](src/Xarchive0/Models/ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterLiquidationsError](src/Xarchive0/Errors/GetRhLighterLiquidationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi, GetRhLighterLiquidationsError&gt;&gt; GetRhLighterLiquidationsAsResult(GetRhLighterLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12354,6 +17402,31 @@ catch (ApiException<GetCurrentRhLighterOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainOpenInterest.GetCurrentRhLighterOpenInterestAsResult(
+    new GetCurrentRhLighterOpenInterestRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12372,6 +17445,8 @@ catch (ApiException<GetCurrentRhLighterOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi](src/Xarchive0/Models/ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetCurrentRhLighterOpenInterestError](src/Xarchive0/Errors/GetCurrentRhLighterOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi, GetCurrentRhLighterOpenInterestError&gt;&gt; GetCurrentRhLighterOpenInterestAsResult(GetCurrentRhLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12421,6 +17496,31 @@ catch (ApiException<GetRhLighterOpenInterestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainOpenInterest.GetRhLighterOpenInterestAsResult(
+    new GetRhLighterOpenInterestRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12439,6 +17539,8 @@ catch (ApiException<GetRhLighterOpenInterestError> ex)
 **OnSuccess**: <code>[ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi](src/Xarchive0/Models/ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterOpenInterestError](src/Xarchive0/Errors/GetRhLighterOpenInterestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi, GetRhLighterOpenInterestError&gt;&gt; GetRhLighterOpenInterestAsResult(GetRhLighterOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12497,6 +17599,37 @@ catch (ApiException<GetRhLighterOrderbookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainOrderBook.GetRhLighterOrderbookAsResult(
+    new GetRhLighterOrderbookRequest
+    {
+        Symbol = "BTC",
+        Timestamp = 1788000000000L,
+        Depth = 20,
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBook0XArchiveLighterOnRobinhoodChainOrderBookApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12515,6 +17648,8 @@ catch (ApiException<GetRhLighterOrderbookError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBook0XArchiveLighterOnRobinhoodChainOrderBookApi](src/Xarchive0/Models/ApiResponseOrderBook0XArchiveLighterOnRobinhoodChainOrderBookApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterOrderbookError](src/Xarchive0/Errors/GetRhLighterOrderbookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBook0XArchiveLighterOnRobinhoodChainOrderBookApi, GetRhLighterOrderbookError&gt;&gt; GetRhLighterOrderbookAsResult(GetRhLighterOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12571,6 +17706,31 @@ catch (ApiException<GetRhLighterOrderbookHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainOrderBook.GetRhLighterOrderbookHistoryAsResult(
+    new GetRhLighterOrderbookHistoryRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseOrderBookArray0XArchiveLighterOnRobinhoodChainOrderBookApi
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12589,6 +17749,8 @@ catch (ApiException<GetRhLighterOrderbookHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseOrderBookArray0XArchiveLighterOnRobinhoodChainOrderBookApi](src/Xarchive0/Models/ApiResponseOrderBookArray0XArchiveLighterOnRobinhoodChainOrderBookApi.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterOrderbookHistoryError](src/Xarchive0/Errors/GetRhLighterOrderbookHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseOrderBookArray0XArchiveLighterOnRobinhoodChainOrderBookApi, GetRhLighterOrderbookHistoryError&gt;&gt; GetRhLighterOrderbookHistoryAsResult(GetRhLighterOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12646,6 +17808,35 @@ catch (ApiException<GetRhLighterAccountPositionChangesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterAccountPositionChangesAsResult(
+    new GetRhLighterAccountPositionChangesRequest
+    {
+        AccountIndex = "513030",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionChangeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12664,6 +17855,8 @@ catch (ApiException<GetRhLighterAccountPositionChangesError> ex)
 **OnSuccess**: <code>[ApiResponsePositionChangeArray](src/Xarchive0/Models/ApiResponsePositionChangeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterAccountPositionChangesError](src/Xarchive0/Errors/GetRhLighterAccountPositionChangesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionChangeArray, GetRhLighterAccountPositionChangesError&gt;&gt; GetRhLighterAccountPositionChangesAsResult(GetRhLighterAccountPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12717,6 +17910,31 @@ catch (ApiException<GetRhLighterAccountPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterAccountPositionsAsResult(
+    new GetRhLighterAccountPositionsRequest { AccountIndex = "513030", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWalletPositions
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12735,6 +17953,8 @@ catch (ApiException<GetRhLighterAccountPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseWalletPositions](src/Xarchive0/Models/ApiResponseWalletPositions.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterAccountPositionsError](src/Xarchive0/Errors/GetRhLighterAccountPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWalletPositions, GetRhLighterAccountPositionsError&gt;&gt; GetRhLighterAccountPositionsAsResult(GetRhLighterAccountPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12788,6 +18008,35 @@ catch (ApiException<GetRhLighterAccountPositionsHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterAccountPositionsHistoryAsResult(
+    new GetRhLighterAccountPositionsHistoryRequest
+    {
+        AccountIndex = "513030",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponsePositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12806,6 +18055,8 @@ catch (ApiException<GetRhLighterAccountPositionsHistoryError> ex)
 **OnSuccess**: <code>[ApiResponsePositionArray](src/Xarchive0/Models/ApiResponsePositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterAccountPositionsHistoryError](src/Xarchive0/Errors/GetRhLighterAccountPositionsHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponsePositionArray, GetRhLighterAccountPositionsHistoryError&gt;&gt; GetRhLighterAccountPositionsHistoryAsResult(GetRhLighterAccountPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12859,6 +18110,31 @@ catch (ApiException<GetRhLighterAccountSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterAccountSummaryAsResult(
+    new GetRhLighterAccountSummaryRequest { AccountIndex = "513030", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12877,6 +18153,8 @@ catch (ApiException<GetRhLighterAccountSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterAccountSummaryError](src/Xarchive0/Errors/GetRhLighterAccountSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetRhLighterAccountSummaryError&gt;&gt; GetRhLighterAccountSummaryAsResult(GetRhLighterAccountSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12930,6 +18208,35 @@ catch (ApiException<GetRhLighterAccountSummaryHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterAccountSummaryHistoryAsResult(
+    new GetRhLighterAccountSummaryHistoryRequest
+    {
+        AccountIndex = "513030",
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseAccountSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12948,6 +18255,8 @@ catch (ApiException<GetRhLighterAccountSummaryHistoryError> ex)
 **OnSuccess**: <code>[ApiResponseAccountSummaryArray](src/Xarchive0/Models/ApiResponseAccountSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterAccountSummaryHistoryError](src/Xarchive0/Errors/GetRhLighterAccountSummaryHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseAccountSummaryArray, GetRhLighterAccountSummaryHistoryError&gt;&gt; GetRhLighterAccountSummaryHistoryAsResult(GetRhLighterAccountSummaryHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12997,6 +18306,31 @@ catch (ApiException<GetRhLighterAllPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterAllPositionsAsResult(
+    new GetRhLighterAllPositionsRequest { Hour = 1789999200000L, XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13015,6 +18349,8 @@ catch (ApiException<GetRhLighterAllPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterAllPositionsError](src/Xarchive0/Errors/GetRhLighterAllPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetRhLighterAllPositionsError&gt;&gt; GetRhLighterAllPositionsAsResult(GetRhLighterAllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13069,6 +18405,36 @@ catch (ApiException<GetRhLighterMarketPositionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterMarketPositionsAsResult(
+    new GetRhLighterMarketPositionsRequest
+    {
+        Symbol = "BTC",
+        Hour = 1789999200000L,
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13087,6 +18453,8 @@ catch (ApiException<GetRhLighterMarketPositionsError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionArray](src/Xarchive0/Models/ApiResponseMarketPositionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterMarketPositionsError](src/Xarchive0/Errors/GetRhLighterMarketPositionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionArray, GetRhLighterMarketPositionsError&gt;&gt; GetRhLighterMarketPositionsAsResult(GetRhLighterMarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13140,6 +18508,31 @@ catch (ApiException<GetRhLighterMarketPositionsSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainPositions.GetRhLighterMarketPositionsSummaryAsResult(
+    new GetRhLighterMarketPositionsSummaryRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseMarketPositionsSummaryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13158,6 +18551,8 @@ catch (ApiException<GetRhLighterMarketPositionsSummaryError> ex)
 **OnSuccess**: <code>[ApiResponseMarketPositionsSummaryArray](src/Xarchive0/Models/ApiResponseMarketPositionsSummaryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterMarketPositionsSummaryError](src/Xarchive0/Errors/GetRhLighterMarketPositionsSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseMarketPositionsSummaryArray, GetRhLighterMarketPositionsSummaryError&gt;&gt; GetRhLighterMarketPositionsSummaryAsResult(GetRhLighterMarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13211,6 +18606,31 @@ catch (ApiException<GetRhLighterRecentTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainTrades.GetRhLighterRecentTradesAsResult(
+    new GetRhLighterRecentTradesRequest { Symbol = "BTC", XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13229,6 +18649,8 @@ catch (ApiException<GetRhLighterRecentTradesError> ex)
 **OnSuccess**: <code>[ApiResponseLighterTradeArray](src/Xarchive0/Models/ApiResponseLighterTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterRecentTradesError](src/Xarchive0/Errors/GetRhLighterRecentTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterTradeArray, GetRhLighterRecentTradesError&gt;&gt; GetRhLighterRecentTradesAsResult(GetRhLighterRecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13283,6 +18705,34 @@ catch (ApiException<GetRhLighterTradesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LighterOnRobinhoodChainTrades.GetRhLighterTradesAsResult(new GetRhLighterTradesRequest
+{
+    Symbol = "BTC",
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseLighterTradeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13301,6 +18751,8 @@ catch (ApiException<GetRhLighterTradesError> ex)
 **OnSuccess**: <code>[ApiResponseLighterTradeArray](src/Xarchive0/Models/ApiResponseLighterTradeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetRhLighterTradesError](src/Xarchive0/Errors/GetRhLighterTradesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseLighterTradeArray, GetRhLighterTradesError&gt;&gt; GetRhLighterTradesAsResult(GetRhLighterTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13353,6 +18805,30 @@ catch (ApiException<GetPublicCoverageStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemApi.GetPublicCoverageStatusAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CoverageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -13361,6 +18837,8 @@ catch (ApiException<GetPublicCoverageStatusError> ex)
 **OnSuccess**: <code>[CoverageResponse](src/Xarchive0/Models/CoverageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetPublicCoverageStatusError](src/Xarchive0/Errors/GetPublicCoverageStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CoverageResponse, GetPublicCoverageStatusError&gt;&gt; GetPublicCoverageStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13409,6 +18887,30 @@ catch (ApiException<GetPublicStatsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemApi.GetPublicStatsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StatsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -13417,6 +18919,8 @@ catch (ApiException<GetPublicStatsError> ex)
 **OnSuccess**: <code>[StatsResponse](src/Xarchive0/Models/StatsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetPublicStatsError](src/Xarchive0/Errors/GetPublicStatsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StatsResponse, GetPublicStatsError&gt;&gt; GetPublicStatsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13462,6 +18966,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemApi.HealthCheckAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type HealthResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -13470,6 +18995,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[HealthResponse](src/Xarchive0/Models/HealthResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[RawError](src/Xarchive0/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;HealthResponse, RawError&gt;&gt; HealthCheckAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13518,6 +19045,30 @@ catch (ApiException<ListSymbolsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemApi.ListSymbolsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SymbolsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -13526,6 +19077,8 @@ catch (ApiException<ListSymbolsError> ex)
 **OnSuccess**: <code>[SymbolsResponse](src/Xarchive0/Models/SymbolsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListSymbolsError](src/Xarchive0/Errors/ListSymbolsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SymbolsResponse, ListSymbolsError&gt;&gt; ListSymbolsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13581,6 +19134,33 @@ catch (ApiException<Web3ChallengeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Web3Authentication.Web3ChallengeAsResult(new Web3ChallengeOperationRequest
+{
+    Body = new Web3ChallengeRequest { Address = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Web3ChallengeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13599,6 +19179,8 @@ catch (ApiException<Web3ChallengeError> ex)
 **OnSuccess**: <code>[Web3ChallengeResponse](src/Xarchive0/Models/Web3ChallengeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[Web3ChallengeError](src/Xarchive0/Errors/Web3ChallengeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Web3ChallengeResponse, Web3ChallengeError&gt;&gt; Web3ChallengeAsResult(Web3ChallengeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13650,6 +19232,33 @@ catch (ApiException<Web3ListKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Web3Authentication.Web3ListKeysAsResult(new Web3ListKeysRequest
+{
+    Body = new Web3KeysRequest { Message = "some example string", Signature = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Web3KeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13668,6 +19277,8 @@ catch (ApiException<Web3ListKeysError> ex)
 **OnSuccess**: <code>[Web3KeysResponse](src/Xarchive0/Models/Web3KeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[Web3ListKeysError](src/Xarchive0/Errors/Web3ListKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Web3KeysResponse, Web3ListKeysError&gt;&gt; Web3ListKeysAsResult(Web3ListKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13724,6 +19335,38 @@ catch (ApiException<Web3RevokeKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Web3Authentication.Web3RevokeKeyAsResult(new Web3RevokeKeyRequest
+{
+    Body = new Web3RevokeRequest
+    {
+        Message = "some example string",
+        Signature = "some example string",
+        KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Web3RevokeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13742,6 +19385,8 @@ catch (ApiException<Web3RevokeKeyError> ex)
 **OnSuccess**: <code>[Web3RevokeResponse](src/Xarchive0/Models/Web3RevokeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[Web3RevokeKeyError](src/Xarchive0/Errors/Web3RevokeKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Web3RevokeResponse, Web3RevokeKeyError&gt;&gt; Web3RevokeKeyAsResult(Web3RevokeKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13789,6 +19434,26 @@ catch (ApiException<Web3SignupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Web3Authentication.Web3SignupAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetWeb3ErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type Web3ErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -13797,6 +19462,8 @@ catch (ApiException<Web3SignupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[Web3SignupError](src/Xarchive0/Errors/Web3SignupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, Web3SignupError&gt;&gt; Web3SignupAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13856,6 +19523,33 @@ catch (ApiException<Web3SubscribeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Web3Authentication.Web3SubscribeAsResult(new Web3SubscribeOperationRequest
+{
+    Body = new Web3SubscribeRequest { Tier = Tier.Build },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Web3SubscribeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetV1Web3Subscribe402ErrorWeb3Subscribe(out var payload))
+    {
+        // TODO: Handle 'payload' of type V1Web3Subscribe402ErrorWeb3Subscribe
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13874,6 +19568,8 @@ catch (ApiException<Web3SubscribeError> ex)
 **OnSuccess**: <code>[Web3SubscribeResponse](src/Xarchive0/Models/Web3SubscribeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[Web3SubscribeError](src/Xarchive0/Errors/Web3SubscribeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Web3SubscribeResponse, Web3SubscribeError&gt;&gt; Web3SubscribeAsResult(Web3SubscribeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13925,6 +19621,33 @@ catch (ApiException<Web3VerifyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Web3Authentication.Web3VerifyAsResult(new Web3VerifyOperationRequest
+{
+    Body = new Web3VerifyRequest { Message = "some example string", Signature = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Web3AuthResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetError(out var payload))
+    {
+        // TODO: Handle 'payload' of type Error
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13943,6 +19666,8 @@ catch (ApiException<Web3VerifyError> ex)
 **OnSuccess**: <code>[Web3AuthResponse](src/Xarchive0/Models/Web3AuthResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[Web3VerifyError](src/Xarchive0/Errors/Web3VerifyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Web3AuthResponse, Web3VerifyError&gt;&gt; Web3VerifyAsResult(Web3VerifyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13998,6 +19723,33 @@ catch (ApiException<GetWebhookLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksCatalogAndLimits.GetWebhookLimitsAsResult(new GetWebhookLimitsRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookLimits
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14016,6 +19768,8 @@ catch (ApiException<GetWebhookLimitsError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookLimits](src/Xarchive0/Models/ApiResponseWebhookLimits.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[GetWebhookLimitsError](src/Xarchive0/Errors/GetWebhookLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookLimits, GetWebhookLimitsError&gt;&gt; GetWebhookLimitsAsResult(GetWebhookLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14067,6 +19821,33 @@ catch (ApiException<ListWebhookEventTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksCatalogAndLimits.ListWebhookEventTypesAsResult(new ListWebhookEventTypesRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookEventTypeArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14085,6 +19866,8 @@ catch (ApiException<ListWebhookEventTypesError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookEventTypeArray](src/Xarchive0/Models/ApiResponseWebhookEventTypeArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListWebhookEventTypesError](src/Xarchive0/Errors/ListWebhookEventTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookEventTypeArray, ListWebhookEventTypesError&gt;&gt; ListWebhookEventTypesAsResult(ListWebhookEventTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14141,6 +19924,34 @@ catch (ApiException<ListWebhookDeliveriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksDeliveries.ListWebhookDeliveriesAsResult(new ListWebhookDeliveriesRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookDeliveryArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14159,6 +19970,8 @@ catch (ApiException<ListWebhookDeliveriesError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookDeliveryArray](src/Xarchive0/Models/ApiResponseWebhookDeliveryArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListWebhookDeliveriesError](src/Xarchive0/Errors/ListWebhookDeliveriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookDeliveryArray, ListWebhookDeliveriesError&gt;&gt; ListWebhookDeliveriesAsResult(ListWebhookDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14211,6 +20024,34 @@ catch (ApiException<RedeliverWebhookDeliveryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksDeliveries.RedeliverWebhookDeliveryAsResult(new RedeliverWebhookDeliveryRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookRedelivery
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14229,6 +20070,8 @@ catch (ApiException<RedeliverWebhookDeliveryError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookRedelivery](src/Xarchive0/Models/ApiResponseWebhookRedelivery.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[RedeliverWebhookDeliveryError](src/Xarchive0/Errors/RedeliverWebhookDeliveryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookRedelivery, RedeliverWebhookDeliveryError&gt;&gt; RedeliverWebhookDeliveryAsResult(RedeliverWebhookDeliveryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14285,6 +20128,34 @@ catch (ApiException<CreateWebhookEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksEndpoints.CreateWebhookEndpointAsResult(new CreateWebhookEndpointRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+    Body = new WebhookEndpointCreateRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookEndpointCreated
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14303,6 +20174,8 @@ catch (ApiException<CreateWebhookEndpointError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookEndpointCreated](src/Xarchive0/Models/ApiResponseWebhookEndpointCreated.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookEndpointError](src/Xarchive0/Errors/CreateWebhookEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookEndpointCreated, CreateWebhookEndpointError&gt;&gt; CreateWebhookEndpointAsResult(CreateWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14355,6 +20228,34 @@ catch (ApiException<DeleteWebhookEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksEndpoints.DeleteWebhookEndpointAsResult(new DeleteWebhookEndpointRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookAck
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14373,6 +20274,8 @@ catch (ApiException<DeleteWebhookEndpointError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookAck](src/Xarchive0/Models/ApiResponseWebhookAck.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookEndpointError](src/Xarchive0/Errors/DeleteWebhookEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookAck, DeleteWebhookEndpointError&gt;&gt; DeleteWebhookEndpointAsResult(DeleteWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14425,6 +20328,34 @@ catch (ApiException<EnableWebhookEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksEndpoints.EnableWebhookEndpointAsResult(new EnableWebhookEndpointRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookAck
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14443,6 +20374,8 @@ catch (ApiException<EnableWebhookEndpointError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookAck](src/Xarchive0/Models/ApiResponseWebhookAck.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[EnableWebhookEndpointError](src/Xarchive0/Errors/EnableWebhookEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookAck, EnableWebhookEndpointError&gt;&gt; EnableWebhookEndpointAsResult(EnableWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14494,6 +20427,33 @@ catch (ApiException<ListWebhookEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksEndpoints.ListWebhookEndpointsAsResult(new ListWebhookEndpointsRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookEndpointArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14512,6 +20472,8 @@ catch (ApiException<ListWebhookEndpointsError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookEndpointArray](src/Xarchive0/Models/ApiResponseWebhookEndpointArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListWebhookEndpointsError](src/Xarchive0/Errors/ListWebhookEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookEndpointArray, ListWebhookEndpointsError&gt;&gt; ListWebhookEndpointsAsResult(ListWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14564,6 +20526,34 @@ catch (ApiException<RotateWebhookEndpointSecretError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksEndpoints.RotateWebhookEndpointSecretAsResult(new RotateWebhookEndpointSecretRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookEndpointSecret
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14582,6 +20572,8 @@ catch (ApiException<RotateWebhookEndpointSecretError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookEndpointSecret](src/Xarchive0/Models/ApiResponseWebhookEndpointSecret.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[RotateWebhookEndpointSecretError](src/Xarchive0/Errors/RotateWebhookEndpointSecretError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookEndpointSecret, RotateWebhookEndpointSecretError&gt;&gt; RotateWebhookEndpointSecretAsResult(RotateWebhookEndpointSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14634,6 +20626,34 @@ catch (ApiException<TestWebhookEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksEndpoints.TestWebhookEndpointAsResult(new TestWebhookEndpointRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookDeliveryQueued
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14652,6 +20672,8 @@ catch (ApiException<TestWebhookEndpointError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookDeliveryQueued](src/Xarchive0/Models/ApiResponseWebhookDeliveryQueued.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[TestWebhookEndpointError](src/Xarchive0/Errors/TestWebhookEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookDeliveryQueued, TestWebhookEndpointError&gt;&gt; TestWebhookEndpointAsResult(TestWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14708,6 +20730,34 @@ catch (ApiException<DryRunWebhookSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksPreviews.DryRunWebhookSubscriptionAsResult(new DryRunWebhookSubscriptionRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+    Body = new WebhookDryRunRequest { EventType = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookDryRun
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14726,6 +20776,8 @@ catch (ApiException<DryRunWebhookSubscriptionError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookDryRun](src/Xarchive0/Models/ApiResponseWebhookDryRun.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[DryRunWebhookSubscriptionError](src/Xarchive0/Errors/DryRunWebhookSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookDryRun, DryRunWebhookSubscriptionError&gt;&gt; DryRunWebhookSubscriptionAsResult(DryRunWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14778,6 +20830,34 @@ catch (ApiException<EstimateWebhookSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksPreviews.EstimateWebhookSubscriptionAsResult(new EstimateWebhookSubscriptionRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+    Body = new WebhookEstimateRequest { EventType = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookEstimate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14796,6 +20876,8 @@ catch (ApiException<EstimateWebhookSubscriptionError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookEstimate](src/Xarchive0/Models/ApiResponseWebhookEstimate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[EstimateWebhookSubscriptionError](src/Xarchive0/Errors/EstimateWebhookSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookEstimate, EstimateWebhookSubscriptionError&gt;&gt; EstimateWebhookSubscriptionAsResult(EstimateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14856,6 +20938,38 @@ catch (ApiException<CreateWebhookSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksSubscriptions.CreateWebhookSubscriptionAsResult(new CreateWebhookSubscriptionRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+    Body = new WebhookSubscriptionCreateRequest
+    {
+        EndpointId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        EventType = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookSubscription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14874,6 +20988,8 @@ catch (ApiException<CreateWebhookSubscriptionError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookSubscription](src/Xarchive0/Models/ApiResponseWebhookSubscription.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookSubscriptionError](src/Xarchive0/Errors/CreateWebhookSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookSubscription, CreateWebhookSubscriptionError&gt;&gt; CreateWebhookSubscriptionAsResult(CreateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14926,6 +21042,34 @@ catch (ApiException<DeleteWebhookSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksSubscriptions.DeleteWebhookSubscriptionAsResult(new DeleteWebhookSubscriptionRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookAck
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14944,6 +21088,8 @@ catch (ApiException<DeleteWebhookSubscriptionError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookAck](src/Xarchive0/Models/ApiResponseWebhookAck.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookSubscriptionError](src/Xarchive0/Errors/DeleteWebhookSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookAck, DeleteWebhookSubscriptionError&gt;&gt; DeleteWebhookSubscriptionAsResult(DeleteWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14995,6 +21141,33 @@ catch (ApiException<ListWebhookSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksSubscriptions.ListWebhookSubscriptionsAsResult(new ListWebhookSubscriptionsRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookSubscriptionArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15013,6 +21186,8 @@ catch (ApiException<ListWebhookSubscriptionsError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookSubscriptionArray](src/Xarchive0/Models/ApiResponseWebhookSubscriptionArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListWebhookSubscriptionsError](src/Xarchive0/Errors/ListWebhookSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookSubscriptionArray, ListWebhookSubscriptionsError&gt;&gt; ListWebhookSubscriptionsAsResult(ListWebhookSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15062,6 +21237,31 @@ catch (ApiException<ResumeAllWebhookSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksSubscriptions.ResumeAllWebhookSubscriptionsAsResult(
+    new ResumeAllWebhookSubscriptionsRequest { XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookSubscriptionResumeAll
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15080,6 +21280,8 @@ catch (ApiException<ResumeAllWebhookSubscriptionsError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookSubscriptionResumeAll](src/Xarchive0/Models/ApiResponseWebhookSubscriptionResumeAll.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ResumeAllWebhookSubscriptionsError](src/Xarchive0/Errors/ResumeAllWebhookSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookSubscriptionResumeAll, ResumeAllWebhookSubscriptionsError&gt;&gt; ResumeAllWebhookSubscriptionsAsResult(ResumeAllWebhookSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15132,6 +21334,34 @@ catch (ApiException<ResumeWebhookSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksSubscriptions.ResumeWebhookSubscriptionAsResult(new ResumeWebhookSubscriptionRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookSubscriptionResume
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15150,6 +21380,8 @@ catch (ApiException<ResumeWebhookSubscriptionError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookSubscriptionResume](src/Xarchive0/Models/ApiResponseWebhookSubscriptionResume.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ResumeWebhookSubscriptionError](src/Xarchive0/Errors/ResumeWebhookSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookSubscriptionResume, ResumeWebhookSubscriptionError&gt;&gt; ResumeWebhookSubscriptionAsResult(ResumeWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15203,6 +21435,35 @@ catch (ApiException<UpdateWebhookSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksSubscriptions.UpdateWebhookSubscriptionAsResult(new UpdateWebhookSubscriptionRequest
+{
+    Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+    Body = new WebhookSubscriptionUpdateRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookSubscription
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15221,6 +21482,8 @@ catch (ApiException<UpdateWebhookSubscriptionError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookSubscription](src/Xarchive0/Models/ApiResponseWebhookSubscription.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[UpdateWebhookSubscriptionError](src/Xarchive0/Errors/UpdateWebhookSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookSubscription, UpdateWebhookSubscriptionError&gt;&gt; UpdateWebhookSubscriptionAsResult(UpdateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15277,6 +21540,34 @@ catch (ApiException<AddWebhookWatchedAddressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksWatchedAddresses.AddWebhookWatchedAddressAsResult(new AddWebhookWatchedAddressRequest
+{
+    XArchiveVersion0 = XArchiveVersion0._20261001,
+    Body = new WebhookWatchedAddressCreateRequest { Address = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookWatchedAddress
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15295,6 +21586,8 @@ catch (ApiException<AddWebhookWatchedAddressError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookWatchedAddress](src/Xarchive0/Models/ApiResponseWebhookWatchedAddress.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[AddWebhookWatchedAddressError](src/Xarchive0/Errors/AddWebhookWatchedAddressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookWatchedAddress, AddWebhookWatchedAddressError&gt;&gt; AddWebhookWatchedAddressAsResult(AddWebhookWatchedAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15348,6 +21641,35 @@ catch (ApiException<DeleteWebhookWatchedAddressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksWatchedAddresses.DeleteWebhookWatchedAddressAsResult(
+    new DeleteWebhookWatchedAddressRequest
+    {
+        Id = Guid.Parse("3c1f0a52-8d6b-4f0e-9b1a-6f2c4d8e9a10"),
+        XArchiveVersion0 = XArchiveVersion0._20261001,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookAck
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15366,6 +21688,8 @@ catch (ApiException<DeleteWebhookWatchedAddressError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookAck](src/Xarchive0/Models/ApiResponseWebhookAck.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookWatchedAddressError](src/Xarchive0/Errors/DeleteWebhookWatchedAddressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookAck, DeleteWebhookWatchedAddressError&gt;&gt; DeleteWebhookWatchedAddressAsResult(DeleteWebhookWatchedAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15415,6 +21739,31 @@ catch (ApiException<ListWebhookWatchedAddressesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksWatchedAddresses.ListWebhookWatchedAddressesAsResult(
+    new ListWebhookWatchedAddressesRequest { XArchiveVersion0 = XArchiveVersion0._20261001 });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiResponseWebhookWatchedAddressArray
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15433,6 +21782,8 @@ catch (ApiException<ListWebhookWatchedAddressesError> ex)
 **OnSuccess**: <code>[ApiResponseWebhookWatchedAddressArray](src/Xarchive0/Models/ApiResponseWebhookWatchedAddressArray.cs)</code>
 
 **OnError**: <code>[ApiException](src/Xarchive0/Core/Exceptions/ApiException.cs)&lt;[ListWebhookWatchedAddressesError](src/Xarchive0/Errors/ListWebhookWatchedAddressesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiResponseWebhookWatchedAddressArray, ListWebhookWatchedAddressesError&gt;&gt; ListWebhookWatchedAddressesAsResult(ListWebhookWatchedAddressesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

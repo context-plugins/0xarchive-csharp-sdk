@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidL4OrderBook` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `V1HyperliquidOrderbookL4DiffsResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidOrderbookL4DiffsResponse, GetHyperliquidL4DiffsError>> GetHyperliquidL4DiffsAsResult(GetHyperliquidL4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidL4DiffsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.HyperliquidL4OrderBook` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseL4OrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseL4OrderBookArray, GetHyperliquidL4HistoryError>> GetHyperliquidL4HistoryAsResult(GetHyperliquidL4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidL4HistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.HyperliquidL4OrderBook` · Source: `src/Xarchive0/Api/Hyperliq
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseL4OrderBook`
+- **Result**: `Task<ApiResult<ApiResponseL4OrderBook, GetHyperliquidL4OrderbookError>> GetHyperliquidL4OrderbookAsResult(GetHyperliquidL4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidL4OrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

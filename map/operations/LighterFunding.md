@@ -12,6 +12,7 @@ Accessor: `client.LighterFunding` · Source: `src/Xarchive0/Api/LighterFunding.c
 - **Signature**: `GetCurrentLighterFunding(GetCurrentLighterFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseFundingRate`
+- **Result**: `Task<ApiResult<ApiResponseFundingRate, GetCurrentLighterFundingError>> GetCurrentLighterFundingAsResult(GetCurrentLighterFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentLighterFundingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.LighterFunding` · Source: `src/Xarchive0/Api/LighterFunding.c
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseFundingRateArray`
+- **Result**: `Task<ApiResult<ApiResponseFundingRateArray, GetLighterFundingHistoryError>> GetLighterFundingHistoryAsResult(GetLighterFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterFundingHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

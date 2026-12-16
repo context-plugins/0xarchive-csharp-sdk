@@ -13,6 +13,7 @@ Accessor: `client.LighterOrderBook` · Source: `src/Xarchive0/Api/LighterOrderBo
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook`
+- **Result**: `Task<ApiResult<ApiResponseOrderBook, GetLighterOrderbookError>> GetLighterOrderbookAsResult(GetLighterOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterOrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.LighterOrderBook` · Source: `src/Xarchive0/Api/LighterOrderBo
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`, `granularity` ← `Granularity`
 - **Returns**: `ApiResponseOrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseOrderBookArray, GetLighterOrderbookHistoryError>> GetLighterOrderbookHistoryAsResult(GetLighterOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterOrderbookHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

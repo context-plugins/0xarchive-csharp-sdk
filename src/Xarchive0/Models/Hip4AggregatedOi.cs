@@ -47,8 +47,9 @@ public record Hip4AggregatedOi
     /// <summary>
     /// Notional currency. Always <c>USDH</c> for HIP-4.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("currency")]
-    public string Currency { get; } = "USDH";
+    public string Currency { get; private init; } = "USDH";
 
     /// <summary>
     /// Latest timestamp across both sides

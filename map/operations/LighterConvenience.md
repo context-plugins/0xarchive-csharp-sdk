@@ -12,6 +12,7 @@ Accessor: `client.LighterConvenience` · Source: `src/Xarchive0/Api/LighterConve
 - **Signature**: `GetLighterFreshness(GetLighterFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinFreshness`
+- **Result**: `Task<ApiResult<ApiResponseCoinFreshness, GetLighterFreshnessError>> GetLighterFreshnessAsResult(GetLighterFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterFreshnessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.LighterConvenience` · Source: `src/Xarchive0/Api/LighterConve
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePriceSnapshotArray`
+- **Result**: `Task<ApiResult<ApiResponsePriceSnapshotArray, GetLighterPriceHistoryError>> GetLighterPriceHistoryAsResult(GetLighterPriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterPriceHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.LighterConvenience` · Source: `src/Xarchive0/Api/LighterConve
 - **Signature**: `GetLighterSummary(GetLighterSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinSummary`
+- **Result**: `Task<ApiResult<ApiResponseCoinSummary, GetLighterSummaryError>> GetLighterSummaryAsResult(GetLighterSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

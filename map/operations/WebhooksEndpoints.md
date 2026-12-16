@@ -12,6 +12,7 @@ Accessor: `client.WebhooksEndpoints` · Source: `src/Xarchive0/Api/WebhooksEndpo
 - **Signature**: `CreateWebhookEndpoint(CreateWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ApiResponseWebhookEndpointCreated`
+- **Result**: `Task<ApiResult<ApiResponseWebhookEndpointCreated, CreateWebhookEndpointError>> CreateWebhookEndpointAsResult(CreateWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWebhookEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.WebhooksEndpoints` · Source: `src/Xarchive0/Api/WebhooksEndpo
 - **Signature**: `DeleteWebhookEndpoint(DeleteWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookAck`
+- **Result**: `Task<ApiResult<ApiResponseWebhookAck, DeleteWebhookEndpointError>> DeleteWebhookEndpointAsResult(DeleteWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWebhookEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.WebhooksEndpoints` · Source: `src/Xarchive0/Api/WebhooksEndpo
 - **Signature**: `EnableWebhookEndpoint(EnableWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookAck`
+- **Result**: `Task<ApiResult<ApiResponseWebhookAck, EnableWebhookEndpointError>> EnableWebhookEndpointAsResult(EnableWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EnableWebhookEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.WebhooksEndpoints` · Source: `src/Xarchive0/Api/WebhooksEndpo
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListWebhookEndpoints(ListWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseWebhookEndpointArray`
+- **Result**: `Task<ApiResult<ApiResponseWebhookEndpointArray, ListWebhookEndpointsError>> ListWebhookEndpointsAsResult(ListWebhookEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.WebhooksEndpoints` · Source: `src/Xarchive0/Api/WebhooksEndpo
 - **Signature**: `RotateWebhookEndpointSecret(RotateWebhookEndpointSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookEndpointSecret`
+- **Result**: `Task<ApiResult<ApiResponseWebhookEndpointSecret, RotateWebhookEndpointSecretError>> RotateWebhookEndpointSecretAsResult(RotateWebhookEndpointSecretRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RotateWebhookEndpointSecretError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.WebhooksEndpoints` · Source: `src/Xarchive0/Api/WebhooksEndpo
 - **Signature**: `TestWebhookEndpoint(TestWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookDeliveryQueued`
+- **Result**: `Task<ApiResult<ApiResponseWebhookDeliveryQueued, TestWebhookEndpointError>> TestWebhookEndpointAsResult(TestWebhookEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TestWebhookEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 409, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -56,6 +56,32 @@ public sealed class LighterFunding
             cancellationToken);
 
     /// <summary>
+    /// Get current Lighter funding rate
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRate"/> of <see cref="GetCurrentLighterFundingError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest Lighter funding rate for a coin. <c>funding_rate</c> is a fractional, non-annualized decimal, not percentage points.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRate, GetCurrentLighterFundingError>> GetCurrentLighterFundingAsResult(GetCurrentLighterFundingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/funding/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRate>(),
+            GetCurrentLighterFundingError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter funding rate history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class LighterFunding
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/funding/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRateArray>(),
+            GetLighterFundingHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter funding rate history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRateArray"/> of <see cref="GetLighterFundingHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical Lighter funding rates. <c>funding_rate</c> is a fractional, non-annualized decimal, not percentage points. Data available from August 2025.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRateArray, GetLighterFundingHistoryError>> GetLighterFundingHistoryAsResult(GetLighterFundingHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/funding/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

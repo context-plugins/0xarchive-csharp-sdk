@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsL4OrderBook` · Source: `src/Xarchive0/Api/Hip
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `V1HyperliquidHip3OrderbookL4DiffsResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip3OrderbookL4DiffsResponse, GetHip3L4DiffsError>> GetHip3L4DiffsAsResult(GetHip3L4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3L4DiffsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Hip3BuilderPerpsL4OrderBook` · Source: `src/Xarchive0/Api/Hip
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseL4OrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseL4OrderBookArray, GetHip3L4HistoryError>> GetHip3L4HistoryAsResult(GetHip3L4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3L4HistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Hip3BuilderPerpsL4OrderBook` · Source: `src/Xarchive0/Api/Hip
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseL4OrderBook`
+- **Result**: `Task<ApiResult<ApiResponseL4OrderBook, GetHip3L4OrderbookError>> GetHip3L4OrderbookAsResult(GetHip3L4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3L4OrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

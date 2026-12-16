@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsOrders` · Source: `src/Xarchive0/Api/Hip3Buil
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `granularity` ← `Granularity`
 - **Returns**: `V1HyperliquidHip3OrdersFlowResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip3OrdersFlowResponse, GetHip3OrderFlowError>> GetHip3OrderFlowAsResult(GetHip3OrderFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OrderFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Hip3BuilderPerpsOrders` · Source: `src/Xarchive0/Api/Hip3Buil
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `status` ← `Status`, `order_type` ← `OrderType`, `triggered` ← `Triggered`, `user` ← `User`
 - **Returns**: `V1HyperliquidHip3OrdersHistoryResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip3OrdersHistoryResponse, GetHip3OrderHistoryError>> GetHip3OrderHistoryAsResult(GetHip3OrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OrderHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Hip3BuilderPerpsOrders` · Source: `src/Xarchive0/Api/Hip3Buil
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `user` ← `User`
 - **Returns**: `V1HyperliquidHip3OrdersTpslResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip3OrdersTpslResponse, GetHip3TpslError>> GetHip3TpslAsResult(GetHip3TpslRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3TpslError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -60,6 +60,35 @@ public sealed class WebhooksEndpoints
             cancellationToken);
 
     /// <summary>
+    /// Create a webhook endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWebhookEndpointCreated"/> of <see cref="CreateWebhookEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Register an HTTPS destination and get its signing secret. The secret is returned in this response and in a rotation, and nowhere else, so store it now. Destinations that resolve to a private or internal address are refused, at creation and again on every delivery. A plan without webhook delivery, or one already at its endpoint cap, is refused with the reason and the way forward. Authenticate with an API key or a signed-in dashboard session. Costs no credits. Deliveries are signed with the secret in the <c>0xa-signature</c> header (see the <c>delivery</c> callback).
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWebhookEndpointCreated, CreateWebhookEndpointError>> CreateWebhookEndpointAsResult(CreateWebhookEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/webhooks/endpoints"),
+            [],
+            [],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ApiResponseWebhookEndpointCreated>(),
+            CreateWebhookEndpointError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete a webhook endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -74,6 +103,35 @@ public sealed class WebhooksEndpoints
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/webhooks/endpoints/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseWebhookAck>(),
+            DeleteWebhookEndpointError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete a webhook endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWebhookAck"/> of <see cref="DeleteWebhookEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Remove a delivery destination and every subscription pointing at it. Authenticate with an API key or a signed-in dashboard session. Costs no credits.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWebhookAck, DeleteWebhookEndpointError>> DeleteWebhookEndpointAsResult(DeleteWebhookEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/webhooks/endpoints/{id}"),
             [new TemplateParam("id", request.Id)],
             [],
@@ -120,6 +178,35 @@ public sealed class WebhooksEndpoints
             cancellationToken);
 
     /// <summary>
+    /// Enable a webhook endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWebhookAck"/> of <see cref="EnableWebhookEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Put an endpoint back into service after you switched it off, or after a long run of failed deliveries switched it off for you. Deliveries resume on the next matching event; nothing that happened while it was off is replayed. Authenticate with an API key or a signed-in dashboard session. Costs no credits.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWebhookAck, EnableWebhookEndpointError>> EnableWebhookEndpointAsResult(EnableWebhookEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/webhooks/endpoints/{id}/enable"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseWebhookAck>(),
+            EnableWebhookEndpointError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List webhook endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -134,6 +221,32 @@ public sealed class WebhooksEndpoints
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/webhooks/endpoints"),
+            [],
+            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseWebhookEndpointArray>(),
+            ListWebhookEndpointsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List webhook endpoints
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWebhookEndpointArray"/> of <see cref="ListWebhookEndpointsError"/> instance.</returns>
+    /// <remarks>
+    /// Your delivery destinations, oldest first. The signing secret is never returned here: it is shown once when an endpoint is created and again when it is rotated. Authenticate with an API key or a signed-in dashboard session. Costs no credits.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWebhookEndpointArray, ListWebhookEndpointsError>> ListWebhookEndpointsAsResult(ListWebhookEndpointsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/webhooks/endpoints"),
             [],
             [],
@@ -177,6 +290,35 @@ public sealed class WebhooksEndpoints
             cancellationToken);
 
     /// <summary>
+    /// Rotate a webhook endpoint secret
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWebhookEndpointSecret"/> of <see cref="RotateWebhookEndpointSecretError"/> instance.</returns>
+    /// <remarks>
+    /// Issue a new signing secret for the endpoint and return it. The previous secret keeps verifying for 24 hours, so a receiver can accept both while it rolls over. This and endpoint creation are the only responses that carry a secret. Authenticate with an API key or a signed-in dashboard session. Costs no credits.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWebhookEndpointSecret, RotateWebhookEndpointSecretError>> RotateWebhookEndpointSecretAsResult(RotateWebhookEndpointSecretRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/webhooks/endpoints/{id}/rotate"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseWebhookEndpointSecret>(),
+            RotateWebhookEndpointSecretError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Send a test delivery
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -191,6 +333,35 @@ public sealed class WebhooksEndpoints
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/webhooks/endpoints/{id}/test"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [
+                new HeaderParam("0xArchive-Version", request.XArchiveVersion0),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseWebhookDeliveryQueued>(),
+            TestWebhookEndpointError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Send a test delivery
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWebhookDeliveryQueued"/> of <see cref="TestWebhookEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Queue a <c>webhook.test</c> event to the endpoint so you can confirm your receiver and your signature verification work end to end. The delivery appears in the endpoint's delivery log like any other. It is a real signed delivery, so it is priced like one: it counts against today's delivery budget, and it is refused on a plan without webhook delivery or once that budget is spent. A refusal here never pauses a subscription. Authenticate with an API key or a signed-in dashboard session. Costs no credits.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWebhookDeliveryQueued, TestWebhookEndpointError>> TestWebhookEndpointAsResult(TestWebhookEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/webhooks/endpoints/{id}/test"),
             [new TemplateParam("id", request.Id)],
             [],

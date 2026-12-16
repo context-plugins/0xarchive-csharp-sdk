@@ -13,6 +13,7 @@ Accessor: `client.WebhooksDeliveries` · Source: `src/Xarchive0/Api/WebhooksDeli
   - required: `Id`
 - **Query params (wire ← C#)**: `limit` ← `Limit`
 - **Returns**: `ApiResponseWebhookDeliveryArray`
+- **Result**: `Task<ApiResult<ApiResponseWebhookDeliveryArray, ListWebhookDeliveriesError>> ListWebhookDeliveriesAsResult(ListWebhookDeliveriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookDeliveriesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.WebhooksDeliveries` · Source: `src/Xarchive0/Api/WebhooksDeli
 - **Signature**: `RedeliverWebhookDelivery(RedeliverWebhookDeliveryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookRedelivery`
+- **Result**: `Task<ApiResult<ApiResponseWebhookRedelivery, RedeliverWebhookDeliveryError>> RedeliverWebhookDeliveryAsResult(RedeliverWebhookDeliveryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RedeliverWebhookDeliveryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 409, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

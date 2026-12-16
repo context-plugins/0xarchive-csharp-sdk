@@ -13,6 +13,7 @@ Accessor: `client.Hip4OutcomesCandles` · Source: `src/Xarchive0/Api/Hip4Outcome
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseCandleArray`
+- **Result**: `Task<ApiResult<ApiResponseCandleArray, GetHip4CandlesError>> GetHip4CandlesAsResult(GetHip4CandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4CandlesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

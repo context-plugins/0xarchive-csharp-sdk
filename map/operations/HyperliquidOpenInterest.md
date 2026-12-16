@@ -12,6 +12,7 @@ Accessor: `client.HyperliquidOpenInterest` · Source: `src/Xarchive0/Api/Hyperli
 - **Signature**: `GetCurrentHyperliquidOpenInterest(GetCurrentHyperliquidOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseOpenInterest`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterest, GetCurrentHyperliquidOpenInterestError>> GetCurrentHyperliquidOpenInterestAsResult(GetCurrentHyperliquidOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentHyperliquidOpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.HyperliquidOpenInterest` · Source: `src/Xarchive0/Api/Hyperli
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseOpenInterestArray`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterestArray, GetHyperliquidOpenInterestError>> GetHyperliquidOpenInterestAsResult(GetHyperliquidOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidOpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

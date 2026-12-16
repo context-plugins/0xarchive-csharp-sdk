@@ -13,6 +13,7 @@ Accessor: `client.Hip4OutcomesOrders` · Source: `src/Xarchive0/Api/Hip4Outcomes
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `granularity` ← `Granularity`
 - **Returns**: `V1HyperliquidHip4OrdersFlowResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip4OrdersFlowResponse, GetHip4OrderFlowError>> GetHip4OrderFlowAsResult(GetHip4OrderFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4OrderFlowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Hip4OutcomesOrders` · Source: `src/Xarchive0/Api/Hip4Outcomes
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `status` ← `Status`, `order_type` ← `OrderType`, `triggered` ← `Triggered`, `user` ← `User`
 - **Returns**: `V1HyperliquidHip4OrdersHistoryResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip4OrdersHistoryResponse, GetHip4OrderHistoryError>> GetHip4OrderHistoryAsResult(GetHip4OrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4OrderHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Hip4OutcomesOrders` · Source: `src/Xarchive0/Api/Hip4Outcomes
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `user` ← `User`
 - **Returns**: `V1HyperliquidHip4OrdersTpslResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidHip4OrdersTpslResponse, GetHip4TpslError>> GetHip4TpslAsResult(GetHip4TpslRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4TpslError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

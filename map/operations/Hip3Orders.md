@@ -13,6 +13,7 @@ Accessor: `client.Hip3Orders` · Source: `src/Xarchive0/Api/Hip3Orders.cs` · 2 
   - required: `Symbol`
 - **Query params (wire ← C#)**: `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`
 - **Returns**: `ApiResponseTriggerLevels`
+- **Result**: `Task<ApiResult<ApiResponseTriggerLevels, GetHip3TriggerLevelsError>> GetHip3TriggerLevelsAsResult(GetHip3TriggerLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3TriggerLevelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Hip3Orders` · Source: `src/Xarchive0/Api/Hip3Orders.cs` · 2 
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `summary` ← `Summary`, `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`
 - **Returns**: `ApiResponseTriggerLevelsHistory`
+- **Result**: `Task<ApiResult<ApiResponseTriggerLevelsHistory, GetHip3TriggerLevelsHistoryError>> GetHip3TriggerLevelsHistoryAsResult(GetHip3TriggerLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3TriggerLevelsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

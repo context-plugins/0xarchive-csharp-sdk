@@ -12,6 +12,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
 - **Signature**: `GetHip3AllPositions(GetHip3AllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `hour` ← `Hour`, `limit` ← `Limit`, `cursor` ← `Cursor`, `format` ← `Format`
 - **Returns**: `ApiResponseMarketPositionArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionArray, GetHip3AllPositionsError>> GetHip3AllPositionsAsResult(GetHip3AllPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3AllPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Symbol`
 - **Query params (wire ← C#)**: `hour` ← `Hour`, `side` ← `Side`, `min_value` ← `MinValue`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseMarketPositionArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionArray, GetHip3MarketPositionsError>> GetHip3MarketPositionsAsResult(GetHip3MarketPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3MarketPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseMarketPositionsSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseMarketPositionsSummaryArray, GetHip3MarketPositionsSummaryError>> GetHip3MarketPositionsSummaryAsResult(GetHip3MarketPositionsSummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3MarketPositionsSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Address`
 - **Query params (wire ← C#)**: `dex` ← `Dex`
 - **Returns**: `ApiResponseAccountSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseAccountSummaryArray, GetHip3WalletAccountError>> GetHip3WalletAccountAsResult(GetHip3WalletAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3WalletAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +91,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Address`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `dex` ← `Dex`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseAccountSummaryArray`
+- **Result**: `Task<ApiResult<ApiResponseAccountSummaryArray, GetHip3WalletAccountHistoryError>> GetHip3WalletAccountHistoryAsResult(GetHip3WalletAccountHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3WalletAccountHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -106,6 +111,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Address`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `dex` ← `Dex`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePositionChangeArray`
+- **Result**: `Task<ApiResult<ApiResponsePositionChangeArray, GetHip3WalletPositionChangesError>> GetHip3WalletPositionChangesAsResult(GetHip3WalletPositionChangesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3WalletPositionChangesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +131,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Address`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `symbol` ← `Symbol`, `dex` ← `Dex`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponseWalletPositions`
+- **Result**: `Task<ApiResult<ApiResponseWalletPositions, GetHip3WalletPositionsError>> GetHip3WalletPositionsAsResult(GetHip3WalletPositionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3WalletPositionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +151,7 @@ Accessor: `client.Hip3BuilderPerpsPositions` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Address`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `dex` ← `Dex`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePositionArray`
+- **Result**: `Task<ApiResult<ApiResponsePositionArray, GetHip3WalletPositionsHistoryError>> GetHip3WalletPositionsHistoryAsResult(GetHip3WalletPositionsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3WalletPositionsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

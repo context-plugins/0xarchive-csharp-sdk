@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsFullDepthL2OrderBook` · Source: `src/Xarchive
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseL2OrderBookDiffArray`
+- **Result**: `Task<ApiResult<ApiResponseL2OrderBookDiffArray, GetHip3FullDepthL2DiffsError>> GetHip3FullDepthL2DiffsAsResult(GetHip3FullDepthL2DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3FullDepthL2DiffsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Hip3BuilderPerpsFullDepthL2OrderBook` · Source: `src/Xarchive
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseFullDepthL2OrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseFullDepthL2OrderBookArray, GetHip3FullDepthL2HistoryError>> GetHip3FullDepthL2HistoryAsResult(GetHip3FullDepthL2HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3FullDepthL2HistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Hip3BuilderPerpsFullDepthL2OrderBook` · Source: `src/Xarchive
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseFullDepthL2OrderBook`
+- **Result**: `Task<ApiResult<ApiResponseFullDepthL2OrderBook, GetHip3FullDepthL2OrderbookError>> GetHip3FullDepthL2OrderbookAsResult(GetHip3FullDepthL2OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3FullDepthL2OrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -62,4 +62,38 @@ public sealed class HyperliquidTrades
             _auth.ApiKeyAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetHyperliquidTradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical trades (fills) for a coin within a time range. Includes full execution details like fees, PnL, and position direction. Data available from April 2023. History before 2025-03-22 comes from a capped per-user API backfill and is incomplete, especially for maker-side and high-volume activity.
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c> for efficient pagination.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetHyperliquidTradesError>> GetHyperliquidTradesAsResult(GetHyperliquidTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/trades/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetHyperliquidTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
 }

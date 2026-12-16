@@ -56,6 +56,32 @@ public sealed class LighterOnRobinhoodChainOpenInterest
             cancellationToken);
 
     /// <summary>
+    /// Get current Lighter on Robinhood Chain open interest
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi"/> of <see cref="GetCurrentRhLighterOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest Lighter on Robinhood Chain open interest value for a perpetual market.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi, GetCurrentRhLighterOpenInterestError>> GetCurrentRhLighterOpenInterestAsResult(GetCurrentRhLighterOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/rh-lighter/openinterest/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterest0XArchiveLighterOnRobinhoodChainOpenInterestApi>(),
+            GetCurrentRhLighterOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter on Robinhood Chain open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class LighterOnRobinhoodChainOpenInterest
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/rh-lighter/openinterest/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi>(),
+            GetRhLighterOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter on Robinhood Chain open interest history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi"/> of <see cref="GetRhLighterOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical Lighter on Robinhood Chain open interest for a perpetual market. Data available from August 22, 2026 18:43 UTC.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterestArray0XArchiveLighterOnRobinhoodChainOpenInterestApi, GetRhLighterOpenInterestError>> GetRhLighterOpenInterestAsResult(GetRhLighterOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/rh-lighter/openinterest/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

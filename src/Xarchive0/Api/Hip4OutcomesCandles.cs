@@ -69,4 +69,45 @@ public sealed class Hip4OutcomesCandles
             _auth.ApiKeyAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 OHLCV candles
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseCandleArray"/> of <see cref="GetHip4CandlesError"/> instance.</returns>
+    /// <remarks>
+    /// Historical OHLCV candle data for a HIP-4 outcome side, aggregated from archived HIP-4 trade data. Coverage begins 2026-05-02 (HIP-4 mainnet launch).
+    /// <para>
+    /// <b>Note on HIP-4 prices:</b> HIP-4 prices are implied probabilities (0..1), not USD. <c>quote_volume</c> is denominated in USDH (the collateral). The OHLCV shape is identical to perp candles so SDKs work unchanged.
+    /// </para>
+    /// <para>
+    /// <b>Available Intervals:</b> 1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w
+    /// </para>
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c>.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseCandleArray, GetHip4CandlesError>> GetHip4CandlesAsResult(GetHip4CandlesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/candles/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("interval", request.Interval),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseCandleArray>(),
+            GetHip4CandlesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
 }

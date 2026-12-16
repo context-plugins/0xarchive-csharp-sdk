@@ -61,6 +61,37 @@ public sealed class Hip3BuilderPerpsPositions
             cancellationToken);
 
     /// <summary>
+    /// Get all HIP-3 positions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseMarketPositionArray"/> of <see cref="GetHip3AllPositionsError"/> instance.</returns>
+    /// <remarks>
+    /// Every open position across all markets at one committed hourly snapshot (default: the latest), for bulk loading. Each row carries <c>snapshot_ts</c>. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseMarketPositionArray, GetHip3AllPositionsError>> GetHip3AllPositionsAsResult(GetHip3AllPositionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/positions"),
+            [],
+            [
+                new Param("hour", request.Hour),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+                new Param("format", request.Format),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseMarketPositionArray>(),
+            GetHip3AllPositionsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 market positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -75,6 +106,38 @@ public sealed class Hip3BuilderPerpsPositions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/positions/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("hour", request.Hour),
+                new Param("side", request.Side),
+                new Param("min_value", request.MinValue),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseMarketPositionArray>(),
+            GetHip3MarketPositionsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 market positions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseMarketPositionArray"/> of <see cref="GetHip3MarketPositionsError"/> instance.</returns>
+    /// <remarks>
+    /// Every open position in one market at the latest live snapshot, or at the committed hourly snapshot <c>hour</c>, sorted by position value, largest first. The first page carries <c>meta.totals</c> over the whole filtered set. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseMarketPositionArray, GetHip3MarketPositionsError>> GetHip3MarketPositionsAsResult(GetHip3MarketPositionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/positions/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [
@@ -126,6 +189,37 @@ public sealed class Hip3BuilderPerpsPositions
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 market positions summary
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseMarketPositionsSummaryArray"/> of <see cref="GetHip3MarketPositionsSummaryError"/> instance.</returns>
+    /// <remarks>
+    /// Long and short counts, sizes, values, average entries, and top-10 concentration for one market. Without <c>start</c> and <c>end</c>, one point at the latest live snapshot; with them, one point per committed hour in <c>[start, end)</c>, at most 168 hours per page. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseMarketPositionsSummaryArray, GetHip3MarketPositionsSummaryError>> GetHip3MarketPositionsSummaryAsResult(GetHip3MarketPositionsSummaryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/positions/{symbol}/summary"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseMarketPositionsSummaryArray>(),
+            GetHip3MarketPositionsSummaryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 wallet account summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -153,6 +247,32 @@ public sealed class Hip3BuilderPerpsPositions
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 wallet account summary
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseAccountSummaryArray"/> of <see cref="GetHip3WalletAccountError"/> instance.</returns>
+    /// <remarks>
+    /// Clearinghouse account summary of one wallet at the latest live snapshot: account value, margin used, and position totals. HIP-3 keeps one account per dex: the response has one row per dex, or one row with <c>dex</c>. Billed at 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseAccountSummaryArray, GetHip3WalletAccountError>> GetHip3WalletAccountAsResult(GetHip3WalletAccountRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/wallets/{address}/account"),
+            [new TemplateParam("address", request.Address)],
+            [new Param("dex", request.Dex)],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseAccountSummaryArray>(),
+            GetHip3WalletAccountError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 wallet account history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -167,6 +287,38 @@ public sealed class Hip3BuilderPerpsPositions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/wallets/{address}/account/history"),
+            [new TemplateParam("address", request.Address)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("dex", request.Dex),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseAccountSummaryArray>(),
+            GetHip3WalletAccountHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 wallet account history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseAccountSummaryArray"/> of <see cref="GetHip3WalletAccountHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Hourly account summaries of one wallet in <c>[start, end)</c>, each with <c>snapshot_ts</c>. Takes no <c>symbol</c> filter. Hourly history starts June 7, 2026 18:00 UTC. Billed at 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseAccountSummaryArray, GetHip3WalletAccountHistoryError>> GetHip3WalletAccountHistoryAsResult(GetHip3WalletAccountHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/wallets/{address}/account/history"),
             [new TemplateParam("address", request.Address)],
             [
@@ -220,6 +372,39 @@ public sealed class Hip3BuilderPerpsPositions
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 wallet position changes
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponsePositionChangeArray"/> of <see cref="GetHip3WalletPositionChangesError"/> instance.</returns>
+    /// <remarks>
+    /// Position change log of one wallet in <c>[start, end)</c>: every trade, liquidation, deleverage, or settlement leg with the position before and after, in timestamp order. <c>end</c> is clamped to <c>meta.built_through</c>. A window too large to answer in time returns an error asking for a narrower one. The change log starts October 13, 2025; hourly history starts June 7, 2026 18:00 UTC (later for some dexes); live snapshots refresh every 5 minutes. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponsePositionChangeArray, GetHip3WalletPositionChangesError>> GetHip3WalletPositionChangesAsResult(GetHip3WalletPositionChangesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/wallets/{address}/positions/changes"),
+            [new TemplateParam("address", request.Address)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("symbol", request.Symbol),
+                new Param("dex", request.Dex),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponsePositionChangeArray>(),
+            GetHip3WalletPositionChangesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 wallet positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -253,6 +438,38 @@ public sealed class Hip3BuilderPerpsPositions
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 wallet positions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseWalletPositions"/> of <see cref="GetHip3WalletPositionsError"/> instance.</returns>
+    /// <remarks>
+    /// Open positions of one wallet: the latest live snapshot, or the state at <c>timestamp</c>. Scope to one dex with <c>dex</c> to also get that dex's account summary. An empty result reports <c>account_seen</c>. The change log starts October 13, 2025; hourly history starts June 7, 2026 18:00 UTC (later for some dexes); live snapshots refresh every 5 minutes. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseWalletPositions, GetHip3WalletPositionsError>> GetHip3WalletPositionsAsResult(GetHip3WalletPositionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/wallets/{address}/positions"),
+            [new TemplateParam("address", request.Address)],
+            [
+                new Param("timestamp", request.Timestamp),
+                new Param("symbol", request.Symbol),
+                new Param("dex", request.Dex),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseWalletPositions>(),
+            GetHip3WalletPositionsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 wallet position history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -267,6 +484,39 @@ public sealed class Hip3BuilderPerpsPositions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/wallets/{address}/positions/history"),
+            [new TemplateParam("address", request.Address)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("symbol", request.Symbol),
+                new Param("dex", request.Dex),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponsePositionArray>(),
+            GetHip3WalletPositionsHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 wallet position history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponsePositionArray"/> of <see cref="GetHip3WalletPositionsHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Hourly position rows of one wallet in <c>[start, end)</c>, one row per open position per committed hour, each with <c>snapshot_ts</c>. The change log starts October 13, 2025; hourly history starts June 7, 2026 18:00 UTC (later for some dexes); live snapshots refresh every 5 minutes. Billed at 1 credit per 1,000 rows returned, minimum 1 credit per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponsePositionArray, GetHip3WalletPositionsHistoryError>> GetHip3WalletPositionsHistoryAsResult(GetHip3WalletPositionsHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/wallets/{address}/positions/history"),
             [new TemplateParam("address", request.Address)],
             [

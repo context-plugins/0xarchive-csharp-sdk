@@ -61,6 +61,37 @@ public sealed class HyperliquidFullDepthL2OrderBook
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid full-depth L2 order book diffs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseL2OrderBookDiffArray"/> of <see cref="GetHyperliquidFullDepthL2DiffsError"/> instance.</returns>
+    /// <remarks>
+    /// Get tick-level aggregate L2 diffs derived from L4 deltas for Hyperliquid.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseL2OrderBookDiffArray, GetHyperliquidFullDepthL2DiffsError>> GetHyperliquidFullDepthL2DiffsAsResult(GetHyperliquidFullDepthL2DiffsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/orderbook/{symbol}/l2/diffs"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseL2OrderBookDiffArray>(),
+            GetHyperliquidFullDepthL2DiffsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid full-depth L2 order book history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -93,6 +124,37 @@ public sealed class HyperliquidFullDepthL2OrderBook
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid full-depth L2 order book history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFullDepthL2OrderBookArray"/> of <see cref="GetHyperliquidFullDepthL2HistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get paginated full-depth L2 checkpoint snapshots derived from L4 data for Hyperliquid from March 10, 2026 onward. The route returns full checkpoint depth; it does not currently accept a per-request depth override.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFullDepthL2OrderBookArray, GetHyperliquidFullDepthL2HistoryError>> GetHyperliquidFullDepthL2HistoryAsResult(GetHyperliquidFullDepthL2HistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/orderbook/{symbol}/l2/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFullDepthL2OrderBookArray>(),
+            GetHyperliquidFullDepthL2HistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid full-depth L2 order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -107,6 +169,32 @@ public sealed class HyperliquidFullDepthL2OrderBook
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/orderbook/{symbol}/l2"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFullDepthL2OrderBook>(),
+            GetHyperliquidFullDepthL2OrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid full-depth L2 order book
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFullDepthL2OrderBook"/> of <see cref="GetHyperliquidFullDepthL2OrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// Get a full-depth aggregated L2 order book snapshot derived from L4 data for Hyperliquid. Use this route when you need full-depth aggregated L2 from March 10, 2026 onward. The native /orderbook route remains capped at 20 venue-native levels.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFullDepthL2OrderBook, GetHyperliquidFullDepthL2OrderbookError>> GetHyperliquidFullDepthL2OrderbookAsResult(GetHyperliquidFullDepthL2OrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/orderbook/{symbol}/l2"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],

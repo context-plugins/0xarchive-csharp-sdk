@@ -13,6 +13,7 @@ Accessor: `client.LighterLiquidations` · Source: `src/Xarchive0/Api/LighterLiqu
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseLiquidationVolumeArray`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationVolumeArray, GetLighterLiquidationVolumeError>> GetLighterLiquidationVolumeAsResult(GetLighterLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterLiquidationVolumeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.LighterLiquidations` · Source: `src/Xarchive0/Api/LighterLiqu
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLighterLiquidationArray`
+- **Result**: `Task<ApiResult<ApiResponseLighterLiquidationArray, GetLighterLiquidationsError>> GetLighterLiquidationsAsResult(GetLighterLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterLiquidationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

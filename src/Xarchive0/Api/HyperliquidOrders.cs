@@ -62,6 +62,38 @@ public sealed class HyperliquidOrders
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid order flow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidOrdersFlowResponse"/> of <see cref="GetHyperliquidOrderFlowError"/> instance.</returns>
+    /// <remarks>
+    /// Get per-minute order flow aggregation for a symbol. Shows order placement and cancellation rates over time.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidOrdersFlowResponse, GetHyperliquidOrderFlowError>> GetHyperliquidOrderFlowAsResult(GetHyperliquidOrderFlowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/orders/{symbol}/flow"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("granularity", request.Granularity),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidOrdersFlowResponse>(),
+            GetHyperliquidOrderFlowError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid order history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -76,6 +108,41 @@ public sealed class HyperliquidOrders
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/orders/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("status", request.Status),
+                new Param("order_type", request.OrderType),
+                new Param("triggered", request.Triggered),
+                new Param("user", request.User),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidOrdersHistoryResponse>(),
+            GetHyperliquidOrderHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid order history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidOrdersHistoryResponse"/> of <see cref="GetHyperliquidOrderHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get order lifecycle events for a symbol. Includes order placements, modifications, fills, cancellations, and triggers.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidOrdersHistoryResponse, GetHyperliquidOrderHistoryError>> GetHyperliquidOrderHistoryAsResult(GetHyperliquidOrderHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/orders/{symbol}/history"),
             [new TemplateParam("symbol", request.Symbol)],
             [
@@ -131,6 +198,38 @@ public sealed class HyperliquidOrders
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid TP/SL orders
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidOrdersTpslResponse"/> of <see cref="GetHyperliquidTpslError"/> instance.</returns>
+    /// <remarks>
+    /// Get take-profit and stop-loss order events for a symbol. Shows TP/SL placements, triggers, and cancellations.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidOrdersTpslResponse, GetHyperliquidTpslError>> GetHyperliquidTpslAsResult(GetHyperliquidTpslRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/orders/{symbol}/tpsl"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("user", request.User),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidOrdersTpslResponse>(),
+            GetHyperliquidTpslError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid trigger levels
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -162,6 +261,36 @@ public sealed class HyperliquidOrders
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid trigger levels
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTriggerLevels"/> of <see cref="GetHyperliquidTriggerLevelsError"/> instance.</returns>
+    /// <remarks>
+    /// Currently pending stop-loss and take-profit trigger orders grouped into price buckets near the current mid/mark price. These are voluntary trigger orders, not projected forced liquidations; for forced-liquidation levels use /liquidations/{symbol}/levels. Current-state map with an as_of freshness timestamp. Historical snapshots (15-minute cadence, retained from 2026-07-27) are at the /history variant.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTriggerLevels, GetHyperliquidTriggerLevelsError>> GetHyperliquidTriggerLevelsAsResult(GetHyperliquidTriggerLevelsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/orders/{symbol}/trigger-levels"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("range_pct", request.RangePct),
+                new Param("buckets", request.Buckets),
+                new Param("side", request.Side),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTriggerLevels>(),
+            GetHyperliquidTriggerLevelsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid trigger levels history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +305,41 @@ public sealed class HyperliquidOrders
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/orders/{symbol}/trigger-levels/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("summary", request.Summary),
+                new Param("range_pct", request.RangePct),
+                new Param("buckets", request.Buckets),
+                new Param("side", request.Side),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTriggerLevelsHistory>(),
+            GetHyperliquidTriggerLevelsHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid trigger levels history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTriggerLevelsHistory"/> of <see cref="GetHyperliquidTriggerLevelsHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Historical trigger-levels snapshots (15-minute cadence, retained from 2026-07-27), ascending by snapshot_ts. Cursor pagination: pass start/end/limit and follow meta.next_cursor as the cursor parameter. summary=true lists snapshots cheaply without histograms.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTriggerLevelsHistory, GetHyperliquidTriggerLevelsHistoryError>> GetHyperliquidTriggerLevelsHistoryAsResult(GetHyperliquidTriggerLevelsHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/orders/{symbol}/trigger-levels/history"),
             [new TemplateParam("symbol", request.Symbol)],
             [

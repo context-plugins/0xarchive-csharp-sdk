@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidFullDepthL2OrderBook` · Source: `src/Xarchive0/Api
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseL2OrderBookDiffArray`
+- **Result**: `Task<ApiResult<ApiResponseL2OrderBookDiffArray, GetHyperliquidFullDepthL2DiffsError>> GetHyperliquidFullDepthL2DiffsAsResult(GetHyperliquidFullDepthL2DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidFullDepthL2DiffsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.HyperliquidFullDepthL2OrderBook` · Source: `src/Xarchive0/Api
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseFullDepthL2OrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseFullDepthL2OrderBookArray, GetHyperliquidFullDepthL2HistoryError>> GetHyperliquidFullDepthL2HistoryAsResult(GetHyperliquidFullDepthL2HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidFullDepthL2HistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.HyperliquidFullDepthL2OrderBook` · Source: `src/Xarchive0/Api
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseFullDepthL2OrderBook`
+- **Result**: `Task<ApiResult<ApiResponseFullDepthL2OrderBook, GetHyperliquidFullDepthL2OrderbookError>> GetHyperliquidFullDepthL2OrderbookAsResult(GetHyperliquidFullDepthL2OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidFullDepthL2OrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

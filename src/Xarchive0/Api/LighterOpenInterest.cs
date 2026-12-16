@@ -56,6 +56,32 @@ public sealed class LighterOpenInterest
             cancellationToken);
 
     /// <summary>
+    /// Get current Lighter open interest
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterest"/> of <see cref="GetCurrentLighterOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest open interest value.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterest, GetCurrentLighterOpenInterestError>> GetCurrentLighterOpenInterestAsResult(GetCurrentLighterOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/openinterest/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterest>(),
+            GetCurrentLighterOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class LighterOpenInterest
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/openinterest/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterestArray>(),
+            GetLighterOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter open interest history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterestArray"/> of <see cref="GetLighterOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical open interest data. Data available from August 2025.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterestArray, GetLighterOpenInterestError>> GetLighterOpenInterestAsResult(GetLighterOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/openinterest/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

@@ -61,6 +61,37 @@ public sealed class Hip4OutcomesOrderBook
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 L4 orderbook diffs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip4OrderbookL4DiffsResponse"/> of <see cref="GetHip4L4DiffsError"/> instance.</returns>
+    /// <remarks>
+    /// Get per-order diff events for the HIP-4 L4 orderbook. Each diff represents an individual order placement, modification, fill, or cancellation. Diff items may include an optional insert_before field (order ID or null): for a new ALO order granted queue priority, it names the resting order this one is inserted ahead of within its price level. null or absent means tail append. Present on data from 2026-07-21 onward.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip4OrderbookL4DiffsResponse, GetHip4L4DiffsError>> GetHip4L4DiffsAsResult(GetHip4L4DiffsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}/l4/diffs"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip4OrderbookL4DiffsResponse>(),
+            GetHip4L4DiffsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 L4 orderbook history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -75,6 +106,37 @@ public sealed class Hip4OutcomesOrderBook
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}/l4/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseL4OrderBookArray>(),
+            GetHip4L4HistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 L4 orderbook history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseL4OrderBookArray"/> of <see cref="GetHip4L4HistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical L4 orderbook checkpoint list for a HIP-4 outcome side. Each checkpoint is a full L4 snapshot that can be used as a starting point for replay. The <c>limit</c> parameter defaults to 100 and is capped at 1000. Within each price level, bids and asks are ordered by true queue priority (ALO priority insertions included), not by placement time. Depth truncation is by order count, so the orders at a depth cut can differ from responses served before 2026-07-21.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseL4OrderBookArray, GetHip4L4HistoryError>> GetHip4L4HistoryAsResult(GetHip4L4HistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}/l4/history"),
             [new TemplateParam("symbol", request.Symbol)],
             [
@@ -120,6 +182,32 @@ public sealed class Hip4OutcomesOrderBook
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 L4 orderbook
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseL4OrderBook"/> of <see cref="GetHip4L4OrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// Get the full L4 (individual order-level) orderbook reconstruction for a HIP-4 outcome side. Returns the latest snapshot if no timestamp is provided. Within each price level, bids and asks are ordered by true queue priority (ALO priority insertions included), not by placement time. Depth truncation is by order count, so the orders at a depth cut can differ from responses served before 2026-07-21.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseL4OrderBook, GetHip4L4OrderbookError>> GetHip4L4OrderbookAsResult(GetHip4L4OrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}/l4"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseL4OrderBook>(),
+            GetHip4L4OrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -147,6 +235,32 @@ public sealed class Hip4OutcomesOrderBook
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 order book
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBook"/> of <see cref="GetHip4OrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest L2 order book snapshot for a HIP-4 outcome side, or at a specific timestamp. Returns L2 depth with price, size, and order count at each level. Data available from May 2026.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBook, GetHip4OrderbookError>> GetHip4OrderbookAsResult(GetHip4OrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBook>(),
+            GetHip4OrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 order book history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -161,6 +275,38 @@ public sealed class Hip4OutcomesOrderBook
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("depth", request.Depth),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBookArray>(),
+            GetHip4OrderbookHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 order book history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBookArray"/> of <see cref="GetHip4OrderbookHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical L2 order book snapshots within a time range with cursor pagination. Data available from May 2026.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBookArray, GetHip4OrderbookHistoryError>> GetHip4OrderbookHistoryAsResult(GetHip4OrderbookHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/orderbook/{symbol}/history"),
             [new TemplateParam("symbol", request.Symbol)],
             [

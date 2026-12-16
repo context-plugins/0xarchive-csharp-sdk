@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidSpotOrderBook` · Source: `src/Xarchive0/Api/Hyperl
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseOrderBookArray, GetHyperliquidSpotOrderbookHistoryError>> GetHyperliquidSpotOrderbookHistoryAsResult(GetHyperliquidSpotOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotOrderbookHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

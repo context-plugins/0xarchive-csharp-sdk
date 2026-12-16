@@ -13,6 +13,7 @@ Accessor: `client.LighterTrades` · Source: `src/Xarchive0/Api/LighterTrades.cs`
   - required: `Symbol`
 - **Query params (wire ← C#)**: `limit` ← `Limit`
 - **Returns**: `ApiResponseLighterTradeArray0XArchiveLighterTradesApi`
+- **Result**: `Task<ApiResult<ApiResponseLighterTradeArray0XArchiveLighterTradesApi, GetLighterRecentTradesError>> GetLighterRecentTradesAsResult(GetLighterRecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterRecentTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.LighterTrades` · Source: `src/Xarchive0/Api/LighterTrades.cs`
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLighterTradeArray0XArchiveLighterTradesApi`
+- **Result**: `Task<ApiResult<ApiResponseLighterTradeArray0XArchiveLighterTradesApi, GetLighterTradesError>> GetLighterTradesAsResult(GetLighterTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

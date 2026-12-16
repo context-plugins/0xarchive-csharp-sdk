@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsTrades` · Source: `src/Xarchive0/Api/Hip3Buil
   - required: `Symbol`
 - **Query params (wire ← C#)**: `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetHip3RecentTradesError>> GetHip3RecentTradesAsResult(GetHip3RecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3RecentTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Hip3BuilderPerpsTrades` · Source: `src/Xarchive0/Api/Hip3Buil
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetHip3TradesError>> GetHip3TradesAsResult(GetHip3TradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3TradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

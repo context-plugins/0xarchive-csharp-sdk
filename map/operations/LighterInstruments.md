@@ -12,6 +12,7 @@ Accessor: `client.LighterInstruments` · Source: `src/Xarchive0/Api/LighterInstr
 - **Signature**: `GetLighterInstrument(GetLighterInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseLighterInstrument`
+- **Result**: `Task<ApiResult<ApiResponseLighterInstrument, GetLighterInstrumentError>> GetLighterInstrumentAsResult(GetLighterInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterInstrumentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.LighterInstruments` · Source: `src/Xarchive0/Api/LighterInstr
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListLighterInstruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseLighterInstrumentArray`
+- **Result**: `Task<ApiResult<ApiResponseLighterInstrumentArray, ListLighterInstrumentsError>> ListLighterInstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLighterInstrumentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -56,6 +56,32 @@ public sealed class Hip3BuilderPerpsOpenInterest
             cancellationToken);
 
     /// <summary>
+    /// Get current HIP-3 open interest
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterest"/> of <see cref="GetCurrentHip3OpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest open interest value for a HIP-3 Builder Perps coin. Availability is symbol-specific; inspect <c>/v1/symbols</c> <c>coverage_by_type.oi</c> before relying on the route.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterest, GetCurrentHip3OpenInterestError>> GetCurrentHip3OpenInterestAsResult(GetCurrentHip3OpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/openinterest/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterest>(),
+            GetCurrentHip3OpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class Hip3BuilderPerpsOpenInterest
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/openinterest/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterestArray>(),
+            GetHip3OpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 open interest history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterestArray"/> of <see cref="GetHip3OpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical open interest data for a HIP-3 Builder Perps coin. Coverage is symbol-specific; inspect <c>/v1/symbols</c> <c>coverage_by_type.oi</c> before choosing a time range.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterestArray, GetHip3OpenInterestError>> GetHip3OpenInterestAsResult(GetHip3OpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/openinterest/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

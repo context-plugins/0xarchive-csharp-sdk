@@ -11,6 +11,7 @@ Accessor: `client.WebhooksCatalogAndLimits` · Source: `src/Xarchive0/Api/Webhoo
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetWebhookLimits(GetWebhookLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseWebhookLimits`
+- **Result**: `Task<ApiResult<ApiResponseWebhookLimits, GetWebhookLimitsError>> GetWebhookLimitsAsResult(GetWebhookLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWebhookLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.WebhooksCatalogAndLimits` · Source: `src/Xarchive0/Api/Webhoo
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListWebhookEventTypes(ListWebhookEventTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseWebhookEventTypeArray`
+- **Result**: `Task<ApiResult<ApiResponseWebhookEventTypeArray, ListWebhookEventTypesError>> ListWebhookEventTypesAsResult(ListWebhookEventTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookEventTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

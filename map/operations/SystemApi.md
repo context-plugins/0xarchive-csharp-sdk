@@ -10,6 +10,7 @@ Accessor: `client.SystemApi` · Source: `src/Xarchive0/Api/SystemApi.cs` · 4 op
 
 - **Signature**: `GetPublicCoverageStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CoverageResponse`
+- **Result**: `Task<ApiResult<CoverageResponse, GetPublicCoverageStatusError>> GetPublicCoverageStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPublicCoverageStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -23,6 +24,7 @@ Accessor: `client.SystemApi` · Source: `src/Xarchive0/Api/SystemApi.cs` · 4 op
 
 - **Signature**: `GetPublicStats(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StatsResponse`
+- **Result**: `Task<ApiResult<StatsResponse, GetPublicStatsError>> GetPublicStatsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPublicStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,6 +38,7 @@ Accessor: `client.SystemApi` · Source: `src/Xarchive0/Api/SystemApi.cs` · 4 op
 
 - **Signature**: `HealthCheck(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `HealthResponse`
+- **Result**: `Task<ApiResult<HealthResponse, RawError>> HealthCheckAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -46,6 +49,7 @@ Accessor: `client.SystemApi` · Source: `src/Xarchive0/Api/SystemApi.cs` · 4 op
 
 - **Signature**: `ListSymbols(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SymbolsResponse`
+- **Result**: `Task<ApiResult<SymbolsResponse, ListSymbolsError>> ListSymbolsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSymbolsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

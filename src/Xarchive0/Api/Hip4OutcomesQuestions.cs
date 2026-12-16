@@ -53,6 +53,32 @@ public sealed class Hip4OutcomesQuestions
             cancellationToken);
 
     /// <summary>
+    /// Get a single HIP-4 question
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip4Question"/> of <see cref="GetHip4QuestionError"/> instance.</returns>
+    /// <remarks>
+    /// Get one HIP-4 question grouping by question ID.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip4Question, GetHip4QuestionError>> GetHip4QuestionAsResult(GetHip4QuestionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/questions/{question_id}"),
+            [new TemplateParam("question_id", request.QuestionId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip4Question>(),
+            GetHip4QuestionError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List HIP-4 questions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class Hip4OutcomesQuestions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/questions"),
+            [],
+            [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip4QuestionArray>(),
+            ListHip4QuestionsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List HIP-4 questions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip4QuestionArray"/> of <see cref="ListHip4QuestionsError"/> instance.</returns>
+    /// <remarks>
+    /// List HIP-4 question groupings. A question groups one or more binary outcome markets. Use cursor pagination for full crawls.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip4QuestionArray, ListHip4QuestionsError>> ListHip4QuestionsAsResult(ListHip4QuestionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/questions"),
             [],
             [new Param("cursor", request.Cursor), new Param("limit", request.Limit)],

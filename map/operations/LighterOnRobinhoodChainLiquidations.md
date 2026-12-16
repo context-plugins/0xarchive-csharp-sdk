@@ -13,6 +13,7 @@ Accessor: `client.LighterOnRobinhoodChainLiquidations` · Source: `src/Xarchive0
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseLighterLiquidationVolumeArray`
+- **Result**: `Task<ApiResult<ApiResponseLighterLiquidationVolumeArray, GetRhLighterLiquidationVolumeError>> GetRhLighterLiquidationVolumeAsResult(GetRhLighterLiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterLiquidationVolumeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.LighterOnRobinhoodChainLiquidations` · Source: `src/Xarchive0
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi`
+- **Result**: `Task<ApiResult<ApiResponseLighterLiquidationArray0XArchiveLighterOnRobinhoodChainLiquidationsApi, GetRhLighterLiquidationsError>> GetRhLighterLiquidationsAsResult(GetRhLighterLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterLiquidationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

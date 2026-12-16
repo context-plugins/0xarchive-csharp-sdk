@@ -13,6 +13,7 @@ Accessor: `client.LighterOnRobinhoodChainOrderBook` · Source: `src/Xarchive0/Ap
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook0XArchiveLighterOnRobinhoodChainOrderBookApi`
+- **Result**: `Task<ApiResult<ApiResponseOrderBook0XArchiveLighterOnRobinhoodChainOrderBookApi, GetRhLighterOrderbookError>> GetRhLighterOrderbookAsResult(GetRhLighterOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterOrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.LighterOnRobinhoodChainOrderBook` · Source: `src/Xarchive0/Ap
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `cursor_seq` ← `CursorSeq`, `limit` ← `Limit`, `depth` ← `Depth`, `granularity` ← `Granularity`
 - **Returns**: `ApiResponseOrderBookArray0XArchiveLighterOnRobinhoodChainOrderBookApi`
+- **Result**: `Task<ApiResult<ApiResponseOrderBookArray0XArchiveLighterOnRobinhoodChainOrderBookApi, GetRhLighterOrderbookHistoryError>> GetRhLighterOrderbookHistoryAsResult(GetRhLighterOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterOrderbookHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

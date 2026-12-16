@@ -13,6 +13,7 @@ Accessor: `client.Hip4OutcomesTrades` · Source: `src/Xarchive0/Api/Hip4Outcomes
   - required: `Symbol`
 - **Query params (wire ← C#)**: `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetHip4RecentTradesError>> GetHip4RecentTradesAsResult(GetHip4RecentTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4RecentTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Hip4OutcomesTrades` · Source: `src/Xarchive0/Api/Hip4Outcomes
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetHip4TradesError>> GetHip4TradesAsResult(GetHip4TradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4TradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

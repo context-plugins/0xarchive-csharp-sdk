@@ -12,6 +12,7 @@ Accessor: `client.Hip4OutcomesConvenience` · Source: `src/Xarchive0/Api/Hip4Out
 - **Signature**: `GetHip4Freshness(GetHip4FreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinFreshness`
+- **Result**: `Task<ApiResult<ApiResponseCoinFreshness, GetHip4FreshnessError>> GetHip4FreshnessAsResult(GetHip4FreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4FreshnessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Hip4OutcomesConvenience` · Source: `src/Xarchive0/Api/Hip4Out
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePriceSnapshotArray`
+- **Result**: `Task<ApiResult<ApiResponsePriceSnapshotArray, GetHip4PriceHistoryError>> GetHip4PriceHistoryAsResult(GetHip4PriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4PriceHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Hip4OutcomesConvenience` · Source: `src/Xarchive0/Api/Hip4Out
 - **Signature**: `GetHip4Summary(GetHip4SummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinSummary`
+- **Result**: `Task<ApiResult<ApiResponseCoinSummary, GetHip4SummaryError>> GetHip4SummaryAsResult(GetHip4SummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4SummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

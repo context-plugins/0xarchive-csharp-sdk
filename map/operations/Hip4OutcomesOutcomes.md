@@ -12,6 +12,7 @@ Accessor: `client.Hip4OutcomesOutcomes` · Source: `src/Xarchive0/Api/Hip4Outcom
 - **Signature**: `GetHip4Outcome(GetHip4OutcomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OutcomeId`
 - **Returns**: `ApiResponseHip4OutcomeAggregate`
+- **Result**: `Task<ApiResult<ApiResponseHip4OutcomeAggregate, GetHip4OutcomeError>> GetHip4OutcomeAsResult(GetHip4OutcomeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4OutcomeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Hip4OutcomesOutcomes` · Source: `src/Xarchive0/Api/Hip4Outcom
 - **Signature**: `GetHip4OutcomeBySlug(GetHip4OutcomeBySlugRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Slug`
 - **Returns**: `ApiResponseHip4OutcomeAggregate`
+- **Result**: `Task<ApiResult<ApiResponseHip4OutcomeAggregate, GetHip4OutcomeBySlugError>> GetHip4OutcomeBySlugAsResult(GetHip4OutcomeBySlugRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4OutcomeBySlugError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -44,6 +46,7 @@ Accessor: `client.Hip4OutcomesOutcomes` · Source: `src/Xarchive0/Api/Hip4Outcom
 - **Signature**: `ListHip4Outcomes(ListHip4OutcomesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `is_settled` ← `IsSettled`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseHip4OutcomeAggregateArray`
+- **Result**: `Task<ApiResult<ApiResponseHip4OutcomeAggregateArray, ListHip4OutcomesError>> ListHip4OutcomesAsResult(ListHip4OutcomesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListHip4OutcomesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

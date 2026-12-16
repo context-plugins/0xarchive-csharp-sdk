@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsLiquidations` · Source: `src/Xarchive0/Api/Hi
   - required: `Symbol`, `Start`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseLiquidationVolumeArray`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationVolumeArray, GetHip3LiquidationVolumeError>> GetHip3LiquidationVolumeAsResult(GetHip3LiquidationVolumeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3LiquidationVolumeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Hip3BuilderPerpsLiquidations` · Source: `src/Xarchive0/Api/Hi
   - required: `Symbol`, `Start`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLiquidationArray`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationArray, GetHip3LiquidationsError>> GetHip3LiquidationsAsResult(GetHip3LiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3LiquidationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -56,6 +56,32 @@ public sealed class LighterConvenience
             cancellationToken);
 
     /// <summary>
+    /// Get Lighter data freshness
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseCoinFreshness"/> of <see cref="GetLighterFreshnessError"/> instance.</returns>
+    /// <remarks>
+    /// Check when data was last updated for each data type for a specific Lighter coin.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseCoinFreshness, GetLighterFreshnessError>> GetLighterFreshnessAsResult(GetLighterFreshnessRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/freshness/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseCoinFreshness>(),
+            GetLighterFreshnessError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter price history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -89,6 +115,38 @@ public sealed class LighterConvenience
             cancellationToken);
 
     /// <summary>
+    /// Get Lighter price history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponsePriceSnapshotArray"/> of <see cref="GetLighterPriceHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get mark/oracle price history. Lightweight projection of open interest data returning only price fields.
+    /// </remarks>
+    public Task<ApiResult<ApiResponsePriceSnapshotArray, GetLighterPriceHistoryError>> GetLighterPriceHistoryAsResult(GetLighterPriceHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/prices/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("interval", request.Interval),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponsePriceSnapshotArray>(),
+            GetLighterPriceHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter market summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -103,6 +161,32 @@ public sealed class LighterConvenience
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/summary/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseCoinSummary>(),
+            GetLighterSummaryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter market summary
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseCoinSummary"/> of <see cref="GetLighterSummaryError"/> instance.</returns>
+    /// <remarks>
+    /// Get a combined market summary including price, funding, and open interest in a single call.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseCoinSummary, GetLighterSummaryError>> GetLighterSummaryAsResult(GetLighterSummaryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/summary/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],

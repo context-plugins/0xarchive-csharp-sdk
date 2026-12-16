@@ -11,6 +11,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetDataQualityCoverage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CoverageResponse`
+- **Result**: `Task<ApiResult<CoverageResponse, GetDataQualityCoverageError>> GetDataQualityCoverageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataQualityCoverageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetDataQualityStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StatusResponse`
+- **Result**: `Task<ApiResult<StatusResponse, GetDataQualityStatusError>> GetDataQualityStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataQualityStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -40,6 +42,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Signature**: `GetExchangeCoverage(GetExchangeCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Exchange`
 - **Returns**: `ExchangeCoverageResponse`
+- **Result**: `Task<ApiResult<ExchangeCoverageResponse, GetExchangeCoverageError>> GetExchangeCoverageAsResult(GetExchangeCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetExchangeCoverageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Signature**: `GetIncident(GetIncidentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `Incident`
+- **Result**: `Task<ApiResult<Incident, GetIncidentError>> GetIncidentAsResult(GetIncidentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIncidentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetLatencyMetrics(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `LatencyResponse`
+- **Result**: `Task<ApiResult<LatencyResponse, GetLatencyMetricsError>> GetLatencyMetricsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLatencyMetricsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Signature**: `GetSlaMetrics(GetSlaMetricsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `year` ← `Year`, `month` ← `Month`
 - **Returns**: `SlaResponse`
+- **Result**: `Task<ApiResult<SlaResponse, GetSlaMetricsError>> GetSlaMetricsAsResult(GetSlaMetricsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSlaMetricsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -104,6 +110,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
   - required: `Exchange`, `Symbol`
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `SymbolCoverageResponse`
+- **Result**: `Task<ApiResult<SymbolCoverageResponse, GetSymbolCoverageError>> GetSymbolCoverageAsResult(GetSymbolCoverageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSymbolCoverageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -121,6 +128,7 @@ Accessor: `client.DataQuality` · Source: `src/Xarchive0/Api/DataQuality.cs` · 
 - **Signature**: `ListIncidents(ListIncidentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`, `exchange` ← `Exchange`, `since` ← `Since`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IncidentsResponse`
+- **Result**: `Task<ApiResult<IncidentsResponse, ListIncidentsError>> ListIncidentsAsResult(ListIncidentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIncidentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.WebhooksSubscriptions` · Source: `src/Xarchive0/Api/WebhooksS
 - **Signature**: `CreateWebhookSubscription(CreateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ApiResponseWebhookSubscription`
+- **Result**: `Task<ApiResult<ApiResponseWebhookSubscription, CreateWebhookSubscriptionError>> CreateWebhookSubscriptionAsResult(CreateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWebhookSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.WebhooksSubscriptions` · Source: `src/Xarchive0/Api/WebhooksS
 - **Signature**: `DeleteWebhookSubscription(DeleteWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookAck`
+- **Result**: `Task<ApiResult<ApiResponseWebhookAck, DeleteWebhookSubscriptionError>> DeleteWebhookSubscriptionAsResult(DeleteWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWebhookSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.WebhooksSubscriptions` · Source: `src/Xarchive0/Api/WebhooksS
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListWebhookSubscriptions(ListWebhookSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseWebhookSubscriptionArray`
+- **Result**: `Task<ApiResult<ApiResponseWebhookSubscriptionArray, ListWebhookSubscriptionsError>> ListWebhookSubscriptionsAsResult(ListWebhookSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListWebhookSubscriptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.WebhooksSubscriptions` · Source: `src/Xarchive0/Api/WebhooksS
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ResumeAllWebhookSubscriptions(ResumeAllWebhookSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseWebhookSubscriptionResumeAll`
+- **Result**: `Task<ApiResult<ApiResponseWebhookSubscriptionResumeAll, ResumeAllWebhookSubscriptionsError>> ResumeAllWebhookSubscriptionsAsResult(ResumeAllWebhookSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeAllWebhookSubscriptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 409, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.WebhooksSubscriptions` · Source: `src/Xarchive0/Api/WebhooksS
 - **Signature**: `ResumeWebhookSubscription(ResumeWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ApiResponseWebhookSubscriptionResume`
+- **Result**: `Task<ApiResult<ApiResponseWebhookSubscriptionResume, ResumeWebhookSubscriptionError>> ResumeWebhookSubscriptionAsResult(ResumeWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResumeWebhookSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 409, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.WebhooksSubscriptions` · Source: `src/Xarchive0/Api/WebhooksS
 - **Signature**: `UpdateWebhookSubscription(UpdateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
 - **Returns**: `ApiResponseWebhookSubscription`
+- **Result**: `Task<ApiResult<ApiResponseWebhookSubscription, UpdateWebhookSubscriptionError>> UpdateWebhookSubscriptionAsResult(UpdateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWebhookSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

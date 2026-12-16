@@ -12,6 +12,7 @@ Accessor: `client.Hip4OutcomesInstruments` · Source: `src/Xarchive0/Api/Hip4Out
 - **Signature**: `GetHip4Instrument(GetHip4InstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseHip4Outcome`
+- **Result**: `Task<ApiResult<ApiResponseHip4Outcome, GetHip4InstrumentError>> GetHip4InstrumentAsResult(GetHip4InstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4InstrumentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Hip4OutcomesInstruments` · Source: `src/Xarchive0/Api/Hip4Out
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListHip4Instruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseHip4OutcomeArray`
+- **Result**: `Task<ApiResult<ApiResponseHip4OutcomeArray, ListHip4InstrumentsError>> ListHip4InstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListHip4InstrumentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

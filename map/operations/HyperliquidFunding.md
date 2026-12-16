@@ -12,6 +12,7 @@ Accessor: `client.HyperliquidFunding` · Source: `src/Xarchive0/Api/HyperliquidF
 - **Signature**: `GetCurrentHyperliquidFunding(GetCurrentHyperliquidFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseFundingRate`
+- **Result**: `Task<ApiResult<ApiResponseFundingRate, GetCurrentHyperliquidFundingError>> GetCurrentHyperliquidFundingAsResult(GetCurrentHyperliquidFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentHyperliquidFundingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.HyperliquidFunding` · Source: `src/Xarchive0/Api/HyperliquidF
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseFundingRateArray`
+- **Result**: `Task<ApiResult<ApiResponseFundingRateArray, GetHyperliquidFundingHistoryError>> GetHyperliquidFundingHistoryAsResult(GetHyperliquidFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidFundingHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

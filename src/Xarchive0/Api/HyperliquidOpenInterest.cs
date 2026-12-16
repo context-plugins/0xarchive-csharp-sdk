@@ -56,6 +56,32 @@ public sealed class HyperliquidOpenInterest
             cancellationToken);
 
     /// <summary>
+    /// Get current Hyperliquid open interest
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterest"/> of <see cref="GetCurrentHyperliquidOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest open interest value and market context.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterest, GetCurrentHyperliquidOpenInterestError>> GetCurrentHyperliquidOpenInterestAsResult(GetCurrentHyperliquidOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/openinterest/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterest>(),
+            GetCurrentHyperliquidOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class HyperliquidOpenInterest
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/openinterest/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOpenInterestArray>(),
+            GetHyperliquidOpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid open interest history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOpenInterestArray"/> of <see cref="GetHyperliquidOpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical open interest data with associated market context (mark price, oracle price, volume, etc.). Data available from May 2023.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOpenInterestArray, GetHyperliquidOpenInterestError>> GetHyperliquidOpenInterestAsResult(GetHyperliquidOpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/openinterest/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

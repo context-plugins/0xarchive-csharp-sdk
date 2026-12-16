@@ -12,6 +12,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
 - **Signature**: `GetCurrentFunding(GetCurrentFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseFundingRate`
+- **Result**: `Task<ApiResult<ApiResponseFundingRate, GetCurrentFundingError>> GetCurrentFundingAsResult(GetCurrentFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentFundingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
 - **Signature**: `GetCurrentOpenInterest(GetCurrentOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseOpenInterest`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterest, GetCurrentOpenInterestError>> GetCurrentOpenInterestAsResult(GetCurrentOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentOpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseFundingRateArray`
+- **Result**: `Task<ApiResult<ApiResponseFundingRateArray, GetFundingHistoryError>> GetFundingHistoryAsResult(GetFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFundingHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
 - **Signature**: `GetInstrument(GetInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseInstrument`
+- **Result**: `Task<ApiResult<ApiResponseInstrument, GetInstrumentError>> GetInstrumentAsResult(GetInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInstrumentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseOpenInterestArray`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterestArray, GetOpenInterestError>> GetOpenInterestAsResult(GetOpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook`
+- **Result**: `Task<ApiResult<ApiResponseOrderBook, GetOrderbookError>> GetOrderbookAsResult(GetOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +118,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseOrderBookArray, GetOrderbookHistoryError>> GetOrderbookHistoryAsResult(GetOrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetOrderbookHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetTradesError>> GetTradesAsResult(GetTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +154,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetTradesCursorError>> GetTradesCursorAsResult(GetTradesCursorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTradesCursorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -161,6 +170,7 @@ Accessor: `client.Legacy` · Source: `src/Xarchive0/Api/Legacy.cs` · 10 operati
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListInstruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseInstrumentArray`
+- **Result**: `Task<ApiResult<ApiResponseInstrumentArray, ListInstrumentsError>> ListInstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListInstrumentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

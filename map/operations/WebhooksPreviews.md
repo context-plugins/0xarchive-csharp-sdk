@@ -12,6 +12,7 @@ Accessor: `client.WebhooksPreviews` · Source: `src/Xarchive0/Api/WebhooksPrevie
 - **Signature**: `DryRunWebhookSubscription(DryRunWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ApiResponseWebhookDryRun`
+- **Result**: `Task<ApiResult<ApiResponseWebhookDryRun, DryRunWebhookSubscriptionError>> DryRunWebhookSubscriptionAsResult(DryRunWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DryRunWebhookSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429, 503, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.WebhooksPreviews` · Source: `src/Xarchive0/Api/WebhooksPrevie
 - **Signature**: `EstimateWebhookSubscription(EstimateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ApiResponseWebhookEstimate`
+- **Result**: `Task<ApiResult<ApiResponseWebhookEstimate, EstimateWebhookSubscriptionError>> EstimateWebhookSubscriptionAsResult(EstimateWebhookSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EstimateWebhookSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 429, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

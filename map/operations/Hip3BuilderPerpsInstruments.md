@@ -12,6 +12,7 @@ Accessor: `client.Hip3BuilderPerpsInstruments` · Source: `src/Xarchive0/Api/Hip
 - **Signature**: `GetHip3Instrument(GetHip3InstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseHip3Instrument`
+- **Result**: `Task<ApiResult<ApiResponseHip3Instrument, GetHip3InstrumentError>> GetHip3InstrumentAsResult(GetHip3InstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3InstrumentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Hip3BuilderPerpsInstruments` · Source: `src/Xarchive0/Api/Hip
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListHip3Instruments(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseHip3InstrumentArray`
+- **Result**: `Task<ApiResult<ApiResponseHip3InstrumentArray, ListHip3InstrumentsError>> ListHip3InstrumentsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListHip3InstrumentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

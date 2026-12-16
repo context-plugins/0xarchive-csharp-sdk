@@ -12,6 +12,7 @@ Accessor: `client.LighterOnRobinhoodChainFunding` · Source: `src/Xarchive0/Api/
 - **Signature**: `GetCurrentRhLighterFunding(GetCurrentRhLighterFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi`
+- **Result**: `Task<ApiResult<ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi, GetCurrentRhLighterFundingError>> GetCurrentRhLighterFundingAsResult(GetCurrentRhLighterFundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentRhLighterFundingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.LighterOnRobinhoodChainFunding` · Source: `src/Xarchive0/Api/
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi`
+- **Result**: `Task<ApiResult<ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi, GetRhLighterFundingHistoryError>> GetRhLighterFundingHistoryAsResult(GetRhLighterFundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterFundingHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

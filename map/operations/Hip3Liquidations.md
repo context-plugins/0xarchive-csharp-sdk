@@ -13,6 +13,7 @@ Accessor: `client.Hip3Liquidations` · Source: `src/Xarchive0/Api/Hip3Liquidatio
   - required: `Symbol`
 - **Query params (wire ← C#)**: `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`, `at` ← `At`
 - **Returns**: `ApiResponseLiquidationLevels`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationLevels, GetHip3LiquidationLevelsError>> GetHip3LiquidationLevelsAsResult(GetHip3LiquidationLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3LiquidationLevelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Hip3Liquidations` · Source: `src/Xarchive0/Api/Hip3Liquidatio
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `summary` ← `Summary`, `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`
 - **Returns**: `ApiResponseLiquidationLevelsHistory`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationLevelsHistory, GetHip3LiquidationLevelsHistoryError>> GetHip3LiquidationLevelsHistoryAsResult(GetHip3LiquidationLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3LiquidationLevelsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

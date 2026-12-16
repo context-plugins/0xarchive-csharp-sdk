@@ -12,6 +12,7 @@ Accessor: `client.Hip4OutcomesOpenInterest` · Source: `src/Xarchive0/Api/Hip4Ou
 - **Signature**: `GetCurrentHip4OpenInterest(GetCurrentHip4OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseHip4OpenInterest`
+- **Result**: `Task<ApiResult<ApiResponseHip4OpenInterest, GetCurrentHip4OpenInterestError>> GetCurrentHip4OpenInterestAsResult(GetCurrentHip4OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentHip4OpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Hip4OutcomesOpenInterest` · Source: `src/Xarchive0/Api/Hip4Ou
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseHip4OpenInterestArray`
+- **Result**: `Task<ApiResult<ApiResponseHip4OpenInterestArray, GetHip4OpenInterestError>> GetHip4OpenInterestAsResult(GetHip4OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip4OpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

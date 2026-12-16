@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsOrderBook` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook`
+- **Result**: `Task<ApiResult<ApiResponseOrderBook, GetHip3OrderbookError>> GetHip3OrderbookAsResult(GetHip3OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Hip3BuilderPerpsOrderBook` · Source: `src/Xarchive0/Api/Hip3B
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseOrderBookArray, GetHip3OrderbookHistoryError>> GetHip3OrderbookHistoryAsResult(GetHip3OrderbookHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OrderbookHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

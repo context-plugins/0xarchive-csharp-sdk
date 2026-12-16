@@ -12,6 +12,7 @@ Accessor: `client.HyperliquidBreadth` · Source: `src/Xarchive0/Api/HyperliquidB
 - **Signature**: `GetBreadthAboveVwap(GetBreadthAboveVwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi`
+- **Result**: `Task<ApiResult<ApiResponseBreadthSnapshotArray0XArchiveHyperliquidBreadthApi, GetBreadthAboveVwapError>> GetBreadthAboveVwapAsResult(GetBreadthAboveVwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBreadthAboveVwapError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.HyperliquidBreadth` · Source: `src/Xarchive0/Api/HyperliquidB
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetBreadthAboveVwapCurrent(GetBreadthAboveVwapCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi`
+- **Result**: `Task<ApiResult<ApiResponseBreadthSnapshot0XArchiveHyperliquidBreadthApi, GetBreadthAboveVwapCurrentError>> GetBreadthAboveVwapCurrentAsResult(GetBreadthAboveVwapCurrentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBreadthAboveVwapCurrentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

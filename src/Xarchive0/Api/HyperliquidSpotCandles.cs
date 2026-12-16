@@ -66,4 +66,42 @@ public sealed class HyperliquidSpotCandles
             _auth.ApiKeyAuth,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Get spot OHLCV candles
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseCandleArray"/> of <see cref="GetSpotCandlesError"/> instance.</returns>
+    /// <remarks>
+    /// Historical OHLCV candle data for a Hyperliquid spot pair, aggregated from archived spot trade data. Coverage matches archived spot trade history, beginning 2025-03-22.
+    /// <para>
+    /// <b>Available Intervals:</b> 1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w
+    /// </para>
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c>.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseCandleArray, GetSpotCandlesError>> GetSpotCandlesAsResult(GetSpotCandlesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/candles/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("interval", request.Interval),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseCandleArray>(),
+            GetSpotCandlesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
 }

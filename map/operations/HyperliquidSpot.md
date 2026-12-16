@@ -12,6 +12,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
 - **Signature**: `GetHyperliquidSpotFreshness(GetHyperliquidSpotFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseSpotFreshness`
+- **Result**: `Task<ApiResult<ApiResponseSpotFreshness, GetHyperliquidSpotFreshnessError>> GetHyperliquidSpotFreshnessAsResult(GetHyperliquidSpotFreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotFreshnessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `V1HyperliquidSpotOrderbookL4DiffsResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidSpotOrderbookL4DiffsResponse, GetHyperliquidSpotL4DiffsError>> GetHyperliquidSpotL4DiffsAsResult(GetHyperliquidSpotL4DiffsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotL4DiffsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseL4OrderBookArray`
+- **Result**: `Task<ApiResult<ApiResponseL4OrderBookArray, GetHyperliquidSpotL4HistoryError>> GetHyperliquidSpotL4HistoryAsResult(GetHyperliquidSpotL4HistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotL4HistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -63,6 +66,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseL4OrderBook`
+- **Result**: `Task<ApiResult<ApiResponseL4OrderBook, GetHyperliquidSpotL4OrderbookError>> GetHyperliquidSpotL4OrderbookAsResult(GetHyperliquidSpotL4OrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotL4OrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +84,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `V1HyperliquidSpotOrdersHistoryResponse`
+- **Result**: `Task<ApiResult<V1HyperliquidSpotOrdersHistoryResponse, GetHyperliquidSpotOrderHistoryError>> GetHyperliquidSpotOrderHistoryAsResult(GetHyperliquidSpotOrderHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotOrderHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -97,6 +102,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `timestamp` ← `Timestamp`, `depth` ← `Depth`
 - **Returns**: `ApiResponseOrderBook`
+- **Result**: `Task<ApiResult<ApiResponseOrderBook, GetHyperliquidSpotOrderbookError>> GetHyperliquidSpotOrderbookAsResult(GetHyperliquidSpotOrderbookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotOrderbookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +120,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
 - **Signature**: `GetHyperliquidSpotPair(GetHyperliquidSpotPairRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseSpotPair`
+- **Result**: `Task<ApiResult<ApiResponseSpotPair, GetHyperliquidSpotPairError>> GetHyperliquidSpotPairAsResult(GetHyperliquidSpotPairRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotPairError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetHyperliquidSpotPairs(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseSpotPairArray`
+- **Result**: `Task<ApiResult<ApiResponseSpotPairArray, GetHyperliquidSpotPairsError>> GetHyperliquidSpotPairsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotPairsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -145,6 +153,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetHyperliquidSpotTradesError>> GetHyperliquidSpotTradesAsResult(GetHyperliquidSpotTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -164,6 +173,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseSpotTwapArray`
+- **Result**: `Task<ApiResult<ApiResponseSpotTwapArray, GetHyperliquidSpotTwapError>> GetHyperliquidSpotTwapAsResult(GetHyperliquidSpotTwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotTwapError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -183,6 +193,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `User`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseSpotTwapArray`
+- **Result**: `Task<ApiResult<ApiResponseSpotTwapArray, GetHyperliquidSpotUserTwapError>> GetHyperliquidSpotUserTwapAsResult(GetHyperliquidSpotUserTwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidSpotUserTwapError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -202,6 +213,7 @@ Accessor: `client.HyperliquidSpot` · Source: `src/Xarchive0/Api/HyperliquidSpot
   - required: `Symbol`
 - **Query params (wire ← C#)**: `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetSpotTradesRecentError>> GetSpotTradesRecentAsResult(GetSpotTradesRecentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSpotTradesRecentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

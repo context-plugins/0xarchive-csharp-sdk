@@ -56,6 +56,32 @@ public sealed class Hip4OutcomesOpenInterest
             cancellationToken);
 
     /// <summary>
+    /// Get current HIP-4 open interest
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip4OpenInterest"/> of <see cref="GetCurrentHip4OpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest per-side open interest value for a HIP-4 outcome side. Mirrors HIP-3 OI shape plus <c>outcome_id</c> and <c>side</c> fields. Note: <c>mark_price</c> for HIP-4 outcomes is an implied probability in [0,1], not a USD price; same field name as perps because Hyperliquid upstream uses <c>markPx</c> for both.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip4OpenInterest, GetCurrentHip4OpenInterestError>> GetCurrentHip4OpenInterestAsResult(GetCurrentHip4OpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/openinterest/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip4OpenInterest>(),
+            GetCurrentHip4OpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 open interest history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class Hip4OutcomesOpenInterest
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/openinterest/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip4OpenInterestArray>(),
+            GetHip4OpenInterestError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 open interest history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip4OpenInterestArray"/> of <see cref="GetHip4OpenInterestError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical per-side open interest data for a HIP-4 outcome side. Mirrors HIP-3 OI shape plus <c>outcome_id</c> and <c>side</c> fields. Display/paired/parity aggregates (sum across both sides, paired-set supply, side-supply parity check) live on <c>/outcomes/{outcome_id}.aggregated_oi</c>, NOT on this endpoint. Note: <c>mark_price</c> for HIP-4 outcomes is an implied probability in [0,1], not a USD price; same field name as perps because Hyperliquid upstream uses <c>markPx</c> for both. Data available from May 2026.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip4OpenInterestArray, GetHip4OpenInterestError>> GetHip4OpenInterestAsResult(GetHip4OpenInterestRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/openinterest/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

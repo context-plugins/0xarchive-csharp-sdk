@@ -56,6 +56,32 @@ public sealed class Hip4OutcomesConvenience
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 data freshness
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseCoinFreshness"/> of <see cref="GetHip4FreshnessError"/> instance.</returns>
+    /// <remarks>
+    /// Check when HIP-4 order book, trade, and outcome-side open-interest data was last updated. The shared freshness envelope can describe funding and liquidations for other families; those buckets are omitted for HIP-4 because HIP-4 has no funding dataset or liquidation endpoint.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseCoinFreshness, GetHip4FreshnessError>> GetHip4FreshnessAsResult(GetHip4FreshnessRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/freshness/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseCoinFreshness>(),
+            GetHip4FreshnessError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 price history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -89,6 +115,38 @@ public sealed class Hip4OutcomesConvenience
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 price history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponsePriceSnapshotArray"/> of <see cref="GetHip4PriceHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get mark/mid price history for a HIP-4 outcome side. Lightweight projection of open interest data. Note: <c>mark_price</c> for HIP-4 outcomes is an implied probability in [0,1], not a USD price; same field name as perps because Hyperliquid upstream uses <c>markPx</c> for both. <c>oracle_price</c> is omitted for HIP-4 (outcomes have no oracle feed).
+    /// </remarks>
+    public Task<ApiResult<ApiResponsePriceSnapshotArray, GetHip4PriceHistoryError>> GetHip4PriceHistoryAsResult(GetHip4PriceHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/prices/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("interval", request.Interval),
+                new Param("limit", request.Limit),
+                new Param("cursor", request.Cursor),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponsePriceSnapshotArray>(),
+            GetHip4PriceHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 market summary
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -103,6 +161,32 @@ public sealed class Hip4OutcomesConvenience
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/summary/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseCoinSummary>(),
+            GetHip4SummaryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 market summary
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseCoinSummary"/> of <see cref="GetHip4SummaryError"/> instance.</returns>
+    /// <remarks>
+    /// Get a combined market summary for a HIP-4 outcome side: latest mark price (implied probability in [0,1] for HIP-4, NOT USD), mid price, outcome-side open interest, and 24h volume. The shared summary schema retains optional funding, premium, oracle-price, and liquidation fields for compatibility across venue families; those fields are omitted for HIP-4 because they are not applicable. HIP-4 has no funding dataset or liquidation endpoint.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseCoinSummary, GetHip4SummaryError>> GetHip4SummaryAsResult(GetHip4SummaryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/summary/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [],

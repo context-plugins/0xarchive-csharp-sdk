@@ -62,6 +62,38 @@ public sealed class Hip4OutcomesOrders
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 order flow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip4OrdersFlowResponse"/> of <see cref="GetHip4OrderFlowError"/> instance.</returns>
+    /// <remarks>
+    /// Get per-minute order flow aggregation for a HIP-4 outcome side. Shows order placement and cancellation rates over time.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip4OrdersFlowResponse, GetHip4OrderFlowError>> GetHip4OrderFlowAsResult(GetHip4OrderFlowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/orders/{symbol}/flow"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("granularity", request.Granularity),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip4OrdersFlowResponse>(),
+            GetHip4OrderFlowError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 order history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +130,41 @@ public sealed class Hip4OutcomesOrders
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 order history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip4OrdersHistoryResponse"/> of <see cref="GetHip4OrderHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get order lifecycle events for a HIP-4 outcome side. Includes order placements, modifications, fills, cancellations, and triggers.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip4OrdersHistoryResponse, GetHip4OrderHistoryError>> GetHip4OrderHistoryAsResult(GetHip4OrderHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/orders/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("status", request.Status),
+                new Param("order_type", request.OrderType),
+                new Param("triggered", request.Triggered),
+                new Param("user", request.User),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip4OrdersHistoryResponse>(),
+            GetHip4OrderHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-4 TP/SL orders
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -112,6 +179,38 @@ public sealed class Hip4OutcomesOrders
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/orders/{symbol}/tpsl"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("user", request.User),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip4OrdersTpslResponse>(),
+            GetHip4TpslError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-4 TP/SL orders
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip4OrdersTpslResponse"/> of <see cref="GetHip4TpslError"/> instance.</returns>
+    /// <remarks>
+    /// Get take-profit and stop-loss order events for a HIP-4 outcome side. Shows TP/SL placements, triggers, and cancellations.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip4OrdersTpslResponse, GetHip4TpslError>> GetHip4TpslAsResult(GetHip4TpslRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/orders/{symbol}/tpsl"),
             [new TemplateParam("symbol", request.Symbol)],
             [

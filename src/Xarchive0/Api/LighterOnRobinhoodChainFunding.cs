@@ -56,6 +56,32 @@ public sealed class LighterOnRobinhoodChainFunding
             cancellationToken);
 
     /// <summary>
+    /// Get current Lighter on Robinhood Chain funding rate
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi"/> of <see cref="GetCurrentRhLighterFundingError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest Lighter on Robinhood Chain funding rate for a perpetual market. <c>funding_rate</c> is a fractional, non-annualized decimal, not percentage points.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi, GetCurrentRhLighterFundingError>> GetCurrentRhLighterFundingAsResult(GetCurrentRhLighterFundingRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/rh-lighter/funding/{symbol}/current"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRate0XArchiveLighterOnRobinhoodChainFundingApi>(),
+            GetCurrentRhLighterFundingError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter on Robinhood Chain funding rate history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,38 @@ public sealed class LighterOnRobinhoodChainFunding
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/rh-lighter/funding/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [new HeaderParam("0xArchive-Version", request.XArchiveVersion0)],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi>(),
+            GetRhLighterFundingHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter on Robinhood Chain funding rate history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi"/> of <see cref="GetRhLighterFundingHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical Lighter on Robinhood Chain funding rates for a perpetual market. <c>funding_rate</c> is a fractional, non-annualized decimal, not percentage points. Data available from August 22, 2026 18:43 UTC.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseFundingRateArray0XArchiveLighterOnRobinhoodChainFundingApi, GetRhLighterFundingHistoryError>> GetRhLighterFundingHistoryAsResult(GetRhLighterFundingHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/rh-lighter/funding/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

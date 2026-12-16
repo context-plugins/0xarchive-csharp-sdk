@@ -56,6 +56,32 @@ public sealed class Hip4OutcomesInstruments
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-4 instrument
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip4Outcome"/> of <see cref="GetHip4InstrumentError"/> instance.</returns>
+    /// <remarks>
+    /// Get a single HIP-4 per-side instrument by coin id (e.g., <c>0</c>, <c>1</c>). The <c>#</c>-prefixed form (<c>#0</c>, <c>#1</c>) is also accepted.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip4Outcome, GetHip4InstrumentError>> GetHip4InstrumentAsResult(GetHip4InstrumentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip4/instruments/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip4Outcome>(),
+            GetHip4InstrumentError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List HIP-4 instruments
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -68,6 +94,30 @@ public sealed class Hip4OutcomesInstruments
     public Task<ApiResponseHip4OutcomeArray> ListHip4Instruments(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip4/instruments"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseHip4OutcomeArray>(),
+            ListHip4InstrumentsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List HIP-4 instruments
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseHip4OutcomeArray"/> of <see cref="ListHip4InstrumentsError"/> instance.</returns>
+    /// <remarks>
+    /// List all HIP-4 outcome-market per-side instruments (one row per <c>#N</c> coin). Each outcome has two sides: side 0 (Yes) and side 1 (No). Coins are <c>#</c>-prefixed.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseHip4OutcomeArray, ListHip4InstrumentsError>> ListHip4InstrumentsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip4/instruments"),
             [],
             [],

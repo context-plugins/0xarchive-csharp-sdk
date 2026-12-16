@@ -62,6 +62,38 @@ public sealed class Hip3BuilderPerpsOrders
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 order flow
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip3OrdersFlowResponse"/> of <see cref="GetHip3OrderFlowError"/> instance.</returns>
+    /// <remarks>
+    /// Get per-minute order flow aggregation for a HIP-3 symbol. Shows order placement and cancellation rates over time.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip3OrdersFlowResponse, GetHip3OrderFlowError>> GetHip3OrderFlowAsResult(GetHip3OrderFlowRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/orders/{symbol}/flow"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("granularity", request.Granularity),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip3OrdersFlowResponse>(),
+            GetHip3OrderFlowError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 order history
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +130,41 @@ public sealed class Hip3BuilderPerpsOrders
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 order history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip3OrdersHistoryResponse"/> of <see cref="GetHip3OrderHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get order lifecycle events for a HIP-3 symbol. Includes order placements, modifications, fills, cancellations, and triggers.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip3OrdersHistoryResponse, GetHip3OrderHistoryError>> GetHip3OrderHistoryAsResult(GetHip3OrderHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/orders/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("status", request.Status),
+                new Param("order_type", request.OrderType),
+                new Param("triggered", request.Triggered),
+                new Param("user", request.User),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip3OrdersHistoryResponse>(),
+            GetHip3OrderHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 TP/SL orders
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -112,6 +179,38 @@ public sealed class Hip3BuilderPerpsOrders
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/orders/{symbol}/tpsl"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("user", request.User),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidHip3OrdersTpslResponse>(),
+            GetHip3TpslError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 TP/SL orders
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidHip3OrdersTpslResponse"/> of <see cref="GetHip3TpslError"/> instance.</returns>
+    /// <remarks>
+    /// Get take-profit and stop-loss order events for a HIP-3 symbol. Shows TP/SL placements, triggers, and cancellations.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidHip3OrdersTpslResponse, GetHip3TpslError>> GetHip3TpslAsResult(GetHip3TpslRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/orders/{symbol}/tpsl"),
             [new TemplateParam("symbol", request.Symbol)],
             [

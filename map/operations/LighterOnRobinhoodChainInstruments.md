@@ -12,6 +12,7 @@ Accessor: `client.LighterOnRobinhoodChainInstruments` · Source: `src/Xarchive0/
 - **Signature**: `GetRhLighterInstrument(GetRhLighterInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseLighterInstrument0XArchiveLighterOnRobinhoodChainInstrumentsApi`
+- **Result**: `Task<ApiResult<ApiResponseLighterInstrument0XArchiveLighterOnRobinhoodChainInstrumentsApi, GetRhLighterInstrumentError>> GetRhLighterInstrumentAsResult(GetRhLighterInstrumentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterInstrumentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.LighterOnRobinhoodChainInstruments` · Source: `src/Xarchive0/
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `ListRhLighterInstruments(ListRhLighterInstrumentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseLighterInstrumentArray0XArchiveLighterOnRobinhoodChainInstrumentsApi`
+- **Result**: `Task<ApiResult<ApiResponseLighterInstrumentArray0XArchiveLighterOnRobinhoodChainInstrumentsApi, ListRhLighterInstrumentsError>> ListRhLighterInstrumentsAsResult(ListRhLighterInstrumentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRhLighterInstrumentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

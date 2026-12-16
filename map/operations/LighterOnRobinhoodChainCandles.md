@@ -13,6 +13,7 @@ Accessor: `client.LighterOnRobinhoodChainCandles` · Source: `src/Xarchive0/Api/
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi`
+- **Result**: `Task<ApiResult<ApiResponseCandleArray0XArchiveLighterOnRobinhoodChainCandlesApi, GetRhLighterCandlesError>> GetRhLighterCandlesAsResult(GetRhLighterCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRhLighterCandlesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

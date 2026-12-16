@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidLiquidations` · Source: `src/Xarchive0/Api/Hyperli
   - required: `Symbol`
 - **Query params (wire ← C#)**: `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`, `at` ← `At`
 - **Returns**: `ApiResponseLiquidationLevels`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationLevels, GetHyperliquidLiquidationLevelsError>> GetHyperliquidLiquidationLevelsAsResult(GetHyperliquidLiquidationLevelsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidLiquidationLevelsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.HyperliquidLiquidations` · Source: `src/Xarchive0/Api/Hyperli
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `summary` ← `Summary`, `range_pct` ← `RangePct`, `buckets` ← `Buckets`, `side` ← `Side`
 - **Returns**: `ApiResponseLiquidationLevelsHistory`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationLevelsHistory, GetHyperliquidLiquidationLevelsHistoryError>> GetHyperliquidLiquidationLevelsHistoryAsResult(GetHyperliquidLiquidationLevelsHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidLiquidationLevelsHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.HyperliquidLiquidations` · Source: `src/Xarchive0/Api/Hyperli
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLiquidationArray`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationArray, GetHyperliquidLiquidationsError>> GetHyperliquidLiquidationsAsResult(GetHyperliquidLiquidationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidLiquidationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.HyperliquidLiquidations` · Source: `src/Xarchive0/Api/Hyperli
   - required: `User`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `symbol` ← `Symbol`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseLiquidationArray`
+- **Result**: `Task<ApiResult<ApiResponseLiquidationArray, GetHyperliquidLiquidationsByUserError>> GetHyperliquidLiquidationsByUserAsResult(GetHyperliquidLiquidationsByUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidLiquidationsByUserError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

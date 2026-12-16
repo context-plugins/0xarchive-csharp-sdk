@@ -13,6 +13,7 @@ Accessor: `client.Hip3BuilderPerpsConvenience` · Source: `src/Xarchive0/Api/Hip
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`
 - **Returns**: `ApiResponseCvdBucketArray`
+- **Result**: `Task<ApiResult<ApiResponseCvdBucketArray, GetHip3CvdError>> GetHip3CvdAsResult(GetHip3CvdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3CvdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Hip3BuilderPerpsConvenience` · Source: `src/Xarchive0/Api/Hip
 - **Signature**: `GetHip3Freshness(GetHip3FreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinFreshness`
+- **Result**: `Task<ApiResult<ApiResponseCoinFreshness, GetHip3FreshnessError>> GetHip3FreshnessAsResult(GetHip3FreshnessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3FreshnessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Hip3BuilderPerpsConvenience` · Source: `src/Xarchive0/Api/Hip
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `ApiResponsePriceSnapshotArray`
+- **Result**: `Task<ApiResult<ApiResponsePriceSnapshotArray, GetHip3PriceHistoryError>> GetHip3PriceHistoryAsResult(GetHip3PriceHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3PriceHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -64,6 +67,7 @@ Accessor: `client.Hip3BuilderPerpsConvenience` · Source: `src/Xarchive0/Api/Hip
 - **Signature**: `GetHip3Summary(GetHip3SummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseCoinSummary`
+- **Result**: `Task<ApiResult<ApiResponseCoinSummary, GetHip3SummaryError>> GetHip3SummaryAsResult(GetHip3SummaryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3SummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Hip3BuilderPerpsOpenInterest` · Source: `src/Xarchive0/Api/Hi
 - **Signature**: `GetCurrentHip3OpenInterest(GetCurrentHip3OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseOpenInterest`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterest, GetCurrentHip3OpenInterestError>> GetCurrentHip3OpenInterestAsResult(GetCurrentHip3OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentHip3OpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Hip3BuilderPerpsOpenInterest` · Source: `src/Xarchive0/Api/Hi
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseOpenInterestArray`
+- **Result**: `Task<ApiResult<ApiResponseOpenInterestArray, GetHip3OpenInterestError>> GetHip3OpenInterestAsResult(GetHip3OpenInterestRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3OpenInterestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

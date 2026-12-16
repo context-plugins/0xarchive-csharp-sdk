@@ -59,6 +59,38 @@ public sealed class LighterLiquidations
             cancellationToken);
 
     /// <summary>
+    /// Get Lighter liquidation volume
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLiquidationVolumeArray"/> of <see cref="GetLighterLiquidationVolumeError"/> instance.</returns>
+    /// <remarks>
+    /// Get aggregated Lighter liquidation volume in time-bucketed intervals. Long/short classification follows Lighter liquidation trade semantics. Explicit endpoint cost is 3 credits per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLiquidationVolumeArray, GetLighterLiquidationVolumeError>> GetLighterLiquidationVolumeAsResult(GetLighterLiquidationVolumeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/liquidations/{symbol}/volume"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLiquidationVolumeArray>(),
+            GetLighterLiquidationVolumeError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter liquidation events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -73,6 +105,37 @@ public sealed class LighterLiquidations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/liquidations/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLighterLiquidationArray>(),
+            GetLighterLiquidationsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter liquidation events
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLighterLiquidationArray"/> of <see cref="GetLighterLiquidationsError"/> instance.</returns>
+    /// <remarks>
+    /// Get Lighter liquidation events in a bounded time range using cursor pagination. Lighter liquidations are available only from the start of live capture; no public historical backfill is available before that window. Explicit endpoint cost is 3 credits per request.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLighterLiquidationArray, GetLighterLiquidationsError>> GetLighterLiquidationsAsResult(GetLighterLiquidationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/liquidations/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

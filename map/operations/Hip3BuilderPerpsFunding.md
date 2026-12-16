@@ -12,6 +12,7 @@ Accessor: `client.Hip3BuilderPerpsFunding` · Source: `src/Xarchive0/Api/Hip3Bui
 - **Signature**: `GetCurrentHip3Funding(GetCurrentHip3FundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Symbol`
 - **Returns**: `ApiResponseFundingRate`
+- **Result**: `Task<ApiResult<ApiResponseFundingRate, GetCurrentHip3FundingError>> GetCurrentHip3FundingAsResult(GetCurrentHip3FundingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrentHip3FundingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Hip3BuilderPerpsFunding` · Source: `src/Xarchive0/Api/Hip3Bui
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseFundingRateArray`
+- **Result**: `Task<ApiResult<ApiResponseFundingRateArray, GetHip3FundingHistoryError>> GetHip3FundingHistoryAsResult(GetHip3FundingHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3FundingHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

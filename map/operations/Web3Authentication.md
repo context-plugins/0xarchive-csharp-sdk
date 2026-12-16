@@ -11,6 +11,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 - **Signature**: `Web3Challenge(Web3ChallengeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Web3ChallengeResponse`
+- **Result**: `Task<ApiResult<Web3ChallengeResponse, Web3ChallengeError>> Web3ChallengeAsResult(Web3ChallengeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<Web3ChallengeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 - **Signature**: `Web3ListKeys(Web3ListKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Web3KeysResponse`
+- **Result**: `Task<ApiResult<Web3KeysResponse, Web3ListKeysError>> Web3ListKeysAsResult(Web3ListKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<Web3ListKeysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 - **Signature**: `Web3RevokeKey(Web3RevokeKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Web3RevokeResponse`
+- **Result**: `Task<ApiResult<Web3RevokeResponse, Web3RevokeKeyError>> Web3RevokeKeyAsResult(Web3RevokeKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<Web3RevokeKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 
 - **Signature**: `Web3Signup(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, Web3SignupError>> Web3SignupAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<Web3SignupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetWeb3ErrorResponse([NotNullWhen(true)] out Web3ErrorResponse? value)` [410] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +75,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 - **Signature**: `Web3Subscribe(Web3SubscribeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Web3SubscribeResponse`
+- **Result**: `Task<ApiResult<Web3SubscribeResponse, Web3SubscribeError>> Web3SubscribeAsResult(Web3SubscribeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<Web3SubscribeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetV1Web3Subscribe402ErrorWeb3Subscribe([NotNullWhen(true)] out V1Web3Subscribe402ErrorWeb3Subscribe? value)` [402] · `TryGetWeb3ErrorResponse([NotNullWhen(true)] out Web3ErrorResponse? value)` [403] · `TryGetError([NotNullWhen(true)] out Error? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -89,6 +94,7 @@ Accessor: `client.Web3Authentication` · Source: `src/Xarchive0/Api/Web3Authenti
 - **Signature**: `Web3Verify(Web3VerifyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `Web3AuthResponse`
+- **Result**: `Task<ApiResult<Web3AuthResponse, Web3VerifyError>> Web3VerifyAsResult(Web3VerifyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<Web3VerifyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetWeb3ErrorResponse([NotNullWhen(true)] out Web3ErrorResponse? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

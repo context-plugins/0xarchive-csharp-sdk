@@ -13,6 +13,7 @@ Accessor: `client.LighterCandles` · Source: `src/Xarchive0/Api/LighterCandles.c
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `interval` ← `Interval`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseCandleArray`
+- **Result**: `Task<ApiResult<ApiResponseCandleArray, GetLighterCandlesError>> GetLighterCandlesAsResult(GetLighterCandlesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLighterCandlesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

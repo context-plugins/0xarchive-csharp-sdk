@@ -12,6 +12,7 @@ Accessor: `client.Hip3BuilderPerpsBreadth` · Source: `src/Xarchive0/Api/Hip3Bui
 - **Signature**: `GetHip3BreadthAboveVwap(GetHip3BreadthAboveVwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`, `interval` ← `Interval`
 - **Returns**: `ApiResponseBreadthSnapshotArray`
+- **Result**: `Task<ApiResult<ApiResponseBreadthSnapshotArray, GetHip3BreadthAboveVwapError>> GetHip3BreadthAboveVwapAsResult(GetHip3BreadthAboveVwapRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3BreadthAboveVwapError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Hip3BuilderPerpsBreadth` · Source: `src/Xarchive0/Api/Hip3Bui
 - **Auth**: `options.ApiKeyAuth`
 - **Signature**: `GetHip3BreadthAboveVwapCurrent(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ApiResponseBreadthSnapshot`
+- **Result**: `Task<ApiResult<ApiResponseBreadthSnapshot, GetHip3BreadthAboveVwapCurrentError>> GetHip3BreadthAboveVwapCurrentAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHip3BreadthAboveVwapCurrentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

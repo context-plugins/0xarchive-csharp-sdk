@@ -62,6 +62,38 @@ public sealed class Hip3BuilderPerpsLiquidations
             cancellationToken);
 
     /// <summary>
+    /// Get HIP-3 aggregated liquidation volume
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLiquidationVolumeArray"/> of <see cref="GetHip3LiquidationVolumeError"/> instance.</returns>
+    /// <remarks>
+    /// Get aggregated liquidation-related volume in time-bucketed intervals for a HIP-3 symbol. total_* covers all liquidation rows; long_* and short_* are directional-family subtotals and may not sum to total when upstream emits unclassified directions. Coverage is symbol-specific; verify the selected market before choosing a time range.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLiquidationVolumeArray, GetHip3LiquidationVolumeError>> GetHip3LiquidationVolumeAsResult(GetHip3LiquidationVolumeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/hip3/liquidations/{symbol}/volume"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+                new Param("interval", request.Interval),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLiquidationVolumeArray>(),
+            GetHip3LiquidationVolumeError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get HIP-3 liquidation events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -76,6 +108,37 @@ public sealed class Hip3BuilderPerpsLiquidations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/hip3/liquidations/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLiquidationArray>(),
+            GetHip3LiquidationsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get HIP-3 liquidation events
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLiquidationArray"/> of <see cref="GetHip3LiquidationsError"/> instance.</returns>
+    /// <remarks>
+    /// Get liquidation-related fills for a HIP-3 symbol. Results can include liquidated-user rows plus counterparty/open-side rows. Coverage is symbol-specific; verify the selected market before choosing a time range.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLiquidationArray, GetHip3LiquidationsError>> GetHip3LiquidationsAsResult(GetHip3LiquidationsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/hip3/liquidations/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

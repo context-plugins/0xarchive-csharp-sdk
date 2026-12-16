@@ -56,6 +56,32 @@ public sealed class LighterTrades
             cancellationToken);
 
     /// <summary>
+    /// Get recent Lighter trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLighterTradeArray0XArchiveLighterTradesApi"/> of <see cref="GetLighterRecentTradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get the most recent trades for a coin, ordered by timestamp descending.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLighterTradeArray0XArchiveLighterTradesApi, GetLighterRecentTradesError>> GetLighterRecentTradesAsResult(GetLighterRecentTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/lighter/trades/{symbol}/recent"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLighterTradeArray0XArchiveLighterTradesApi>(),
+            GetLighterRecentTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Lighter trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -73,6 +99,40 @@ public sealed class LighterTrades
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/lighter/trades/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseLighterTradeArray0XArchiveLighterTradesApi>(),
+            GetLighterTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Lighter trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseLighterTradeArray0XArchiveLighterTradesApi"/> of <see cref="GetLighterTradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical trades (fills) for a coin within a time range. Served fill history begins August 27, 2025; exact starts vary by market.
+    /// <para>
+    /// <b>Pagination:</b> Use the <c>cursor</c> parameter with the value from the previous response's <c>next_cursor</c> for efficient pagination.
+    /// </para>
+    /// </remarks>
+    public Task<ApiResult<ApiResponseLighterTradeArray0XArchiveLighterTradesApi, GetLighterTradesError>> GetLighterTradesAsResult(GetLighterTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/lighter/trades/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [

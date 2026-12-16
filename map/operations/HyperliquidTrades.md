@@ -13,6 +13,7 @@ Accessor: `client.HyperliquidTrades` · Source: `src/Xarchive0/Api/HyperliquidTr
   - required: `Symbol`
 - **Query params (wire ← C#)**: `start` ← `Start`, `end` ← `End`, `cursor` ← `Cursor`, `limit` ← `Limit`
 - **Returns**: `ApiResponseTradeArray`
+- **Result**: `Task<ApiResult<ApiResponseTradeArray, GetHyperliquidTradesError>> GetHyperliquidTradesAsResult(GetHyperliquidTradesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHyperliquidTradesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

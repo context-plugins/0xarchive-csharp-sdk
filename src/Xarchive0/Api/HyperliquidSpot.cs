@@ -56,6 +56,32 @@ public sealed class HyperliquidSpot
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid Spot freshness
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseSpotFreshness"/> of <see cref="GetHyperliquidSpotFreshnessError"/> instance.</returns>
+    /// <remarks>
+    /// Check when Spot order book, trade, L4, orders, and TWAP data was last updated for a Hyperliquid Spot pair.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseSpotFreshness, GetHyperliquidSpotFreshnessError>> GetHyperliquidSpotFreshnessAsResult(GetHyperliquidSpotFreshnessRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/freshness/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseSpotFreshness>(),
+            GetHyperliquidSpotFreshnessError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid Spot L4 order book diffs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,37 @@ public sealed class HyperliquidSpot
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}/l4/diffs"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidSpotOrderbookL4DiffsResponse>(),
+            GetHyperliquidSpotL4DiffsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid Spot L4 order book diffs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidSpotOrderbookL4DiffsResponse"/> of <see cref="GetHyperliquidSpotL4DiffsError"/> instance.</returns>
+    /// <remarks>
+    /// Get per-order diff events for Hyperliquid Spot L4 reconstruction. Diff items may include an optional insert_before field (order ID or null): for a new ALO order granted queue priority, it names the resting order this one is inserted ahead of within its price level. null or absent means tail append. Present on data from 2026-07-21 onward.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidSpotOrderbookL4DiffsResponse, GetHyperliquidSpotL4DiffsError>> GetHyperliquidSpotL4DiffsAsResult(GetHyperliquidSpotL4DiffsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}/l4/diffs"),
             [new TemplateParam("symbol", request.Symbol)],
             [
@@ -120,6 +177,37 @@ public sealed class HyperliquidSpot
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid Spot L4 order book history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseL4OrderBookArray"/> of <see cref="GetHyperliquidSpotL4HistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical Hyperliquid Spot L4 order book reconstruction windows. Within each price level, bids and asks are ordered by true queue priority (ALO priority insertions included), not by placement time. Depth truncation is by order count, so the orders at a depth cut can differ from responses served before 2026-07-21.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseL4OrderBookArray, GetHyperliquidSpotL4HistoryError>> GetHyperliquidSpotL4HistoryAsResult(GetHyperliquidSpotL4HistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}/l4/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseL4OrderBookArray>(),
+            GetHyperliquidSpotL4HistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid Spot L4 order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -134,6 +222,32 @@ public sealed class HyperliquidSpot
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}/l4"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseL4OrderBook>(),
+            GetHyperliquidSpotL4OrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid Spot L4 order book
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseL4OrderBook"/> of <see cref="GetHyperliquidSpotL4OrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// Get the L4 order-level reconstruction checkpoint for a Hyperliquid Spot pair. Within each price level, bids and asks are ordered by true queue priority (ALO priority insertions included), not by placement time. Depth truncation is by order count, so the orders at a depth cut can differ from responses served before 2026-07-21.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseL4OrderBook, GetHyperliquidSpotL4OrderbookError>> GetHyperliquidSpotL4OrderbookAsResult(GetHyperliquidSpotL4OrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}/l4"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
@@ -179,6 +293,37 @@ public sealed class HyperliquidSpot
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid Spot order history
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="V1HyperliquidSpotOrdersHistoryResponse"/> of <see cref="GetHyperliquidSpotOrderHistoryError"/> instance.</returns>
+    /// <remarks>
+    /// Get historical order events for a Hyperliquid Spot pair.
+    /// </remarks>
+    public Task<ApiResult<V1HyperliquidSpotOrdersHistoryResponse, GetHyperliquidSpotOrderHistoryError>> GetHyperliquidSpotOrderHistoryAsResult(GetHyperliquidSpotOrderHistoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/orders/{symbol}/history"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<V1HyperliquidSpotOrdersHistoryResponse>(),
+            GetHyperliquidSpotOrderHistoryError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid Spot order book
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -193,6 +338,32 @@ public sealed class HyperliquidSpot
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseOrderBook>(),
+            GetHyperliquidSpotOrderbookError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid Spot order book
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseOrderBook"/> of <see cref="GetHyperliquidSpotOrderbookError"/> instance.</returns>
+    /// <remarks>
+    /// Get the latest Hyperliquid Spot order book snapshot for a pair, or a historical snapshot when timestamp is supplied.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseOrderBook, GetHyperliquidSpotOrderbookError>> GetHyperliquidSpotOrderbookAsResult(GetHyperliquidSpotOrderbookRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/spot/orderbook/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("timestamp", request.Timestamp), new Param("depth", request.Depth)],
@@ -233,6 +404,32 @@ public sealed class HyperliquidSpot
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid Spot pair metadata
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseSpotPair"/> of <see cref="GetHyperliquidSpotPairError"/> instance.</returns>
+    /// <remarks>
+    /// Get metadata for one Hyperliquid Spot pair.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseSpotPair, GetHyperliquidSpotPairError>> GetHyperliquidSpotPairAsResult(GetHyperliquidSpotPairRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/pairs/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseSpotPair>(),
+            GetHyperliquidSpotPairError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Hyperliquid Spot pairs
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -245,6 +442,30 @@ public sealed class HyperliquidSpot
     public Task<ApiResponseSpotPairArray> GetHyperliquidSpotPairs(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/spot/pairs"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseSpotPairArray>(),
+            GetHyperliquidSpotPairsError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Hyperliquid Spot pairs
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseSpotPairArray"/> of <see cref="GetHyperliquidSpotPairsError"/> instance.</returns>
+    /// <remarks>
+    /// List Hyperliquid Spot pairs available through 0xArchive.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseSpotPairArray, GetHyperliquidSpotPairsError>> GetHyperliquidSpotPairsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/spot/pairs"),
             [],
             [],
@@ -272,6 +493,37 @@ public sealed class HyperliquidSpot
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/spot/trades/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetHyperliquidSpotTradesError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Hyperliquid Spot trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetHyperliquidSpotTradesError"/> instance.</returns>
+    /// <remarks>
+    /// Get bounded historical trades for a Hyperliquid Spot pair.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetHyperliquidSpotTradesError>> GetHyperliquidSpotTradesAsResult(GetHyperliquidSpotTradesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/spot/trades/{symbol}"),
             [new TemplateParam("symbol", request.Symbol)],
             [
@@ -322,6 +574,37 @@ public sealed class HyperliquidSpot
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid Spot TWAP
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseSpotTwapArray"/> of <see cref="GetHyperliquidSpotTwapError"/> instance.</returns>
+    /// <remarks>
+    /// Get TWAP data for a Hyperliquid Spot pair.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseSpotTwapArray, GetHyperliquidSpotTwapError>> GetHyperliquidSpotTwapAsResult(GetHyperliquidSpotTwapRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/twap/{symbol}"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseSpotTwapArray>(),
+            GetHyperliquidSpotTwapError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Hyperliquid Spot user TWAP
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -354,6 +637,37 @@ public sealed class HyperliquidSpot
             cancellationToken);
 
     /// <summary>
+    /// Get Hyperliquid Spot user TWAP
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseSpotTwapArray"/> of <see cref="GetHyperliquidSpotUserTwapError"/> instance.</returns>
+    /// <remarks>
+    /// Get TWAP data scoped to a Hyperliquid user address.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseSpotTwapArray, GetHyperliquidSpotUserTwapError>> GetHyperliquidSpotUserTwapAsResult(GetHyperliquidSpotUserTwapRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/hyperliquid/spot/twap/user/{user}"),
+            [new TemplateParam("user", request.User)],
+            [
+                new Param("start", request.Start),
+                new Param("end", request.End),
+                new Param("cursor", request.Cursor),
+                new Param("limit", request.Limit),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseSpotTwapArray>(),
+            GetHyperliquidSpotUserTwapError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get recent Hyperliquid spot trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -368,6 +682,32 @@ public sealed class HyperliquidSpot
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/hyperliquid/spot/trades/{symbol}/recent"),
+            [new TemplateParam("symbol", request.Symbol)],
+            [new Param("limit", request.Limit)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ApiResponseTradeArray>(),
+            GetSpotTradesRecentError.Response,
+            _auth.ApiKeyAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get recent Hyperliquid spot trades
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ApiResponseTradeArray"/> of <see cref="GetSpotTradesRecentError"/> instance.</returns>
+    /// <remarks>
+    /// Get the most recent trades for a Hyperliquid spot pair, ordered by timestamp descending.
+    /// </remarks>
+    public Task<ApiResult<ApiResponseTradeArray, GetSpotTradesRecentError>> GetSpotTradesRecentAsResult(GetSpotTradesRecentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/hyperliquid/spot/trades/{symbol}/recent"),
             [new TemplateParam("symbol", request.Symbol)],
             [new Param("limit", request.Limit)],
